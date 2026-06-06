@@ -81,9 +81,9 @@ The `run_graph` tool lets the model request graph execution dynamically at runti
 
 ## Compaction
 
-Zinc stores session transcripts as JSONL. When replay context crosses `runtime.compaction_threshold_percent` of the selected model's configured `context_window`, Zinc can run the compaction graph.
+Zinc stores session transcripts as JSONL. When rendered session context crosses `runtime.compaction_threshold_percent` of the selected model's configured `context_window`, Zinc can run the compaction graph.
 
-Compaction is graph-driven. The stock compaction graph summarizes earlier context so the current session can continue without replaying everything.
+Compaction is graph-driven. The stock compaction graph summarizes earlier context so the current session can continue without rendering everything.
 
 ## Recovery
 

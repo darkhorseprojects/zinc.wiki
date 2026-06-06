@@ -88,7 +88,7 @@ Runtime files are allowed to be large or expensive. They are not package source 
 
 ## `sessions/`
 
-Sessions are JSONL transcripts used for continuity, replay, compaction, and recovery:
+Sessions are JSONL transcripts used for continuity, context rendering, compaction, and recovery:
 
 ```text
 .zinc/sessions/<id>.jsonl

@@ -22,7 +22,7 @@ A session records:
 - compaction and recovery records
 - provider usage when available
 
-The transcript lets Zinc replay recent context, recover from compaction, and continue a previous conversation.
+The transcript lets Zinc render recent context, recover from compaction, and continue a previous conversation.
 
 ## Continuing a session
 
@@ -38,17 +38,19 @@ Use a specific session id:
 zn --session <id> "next request"
 ```
 
-## Replay
+## Session context
 
-For an interactive root model resource, Zinc replays bounded session context into the model call.
+For an interactive root model resource, Zinc renders bounded prior session events into inert context text for the next model call.
 
-Replay limits come from runtime config. They prevent old sessions from growing unbounded into every request.
+Historical tool calls and tool results are stored as structured session events, but they are not sent back to the provider as live tool-call protocol messages. Only the current provider response can create executable tool calls.
+
+Session context limits come from runtime config. They prevent old sessions from growing unbounded into every request.
 
 ## Compaction
 
-Compaction runs through a configured graph when replay context crosses a threshold of the selected model's configured `context_window`.
+Compaction runs through a configured graph when session context crosses a threshold of the selected model's configured `context_window`.
 
-The stock compaction graph summarizes older context. Zinc then keeps the summary and newer messages rather than replaying everything.
+The stock compaction graph summarizes older context. Zinc then keeps the summary and newer messages rather than rendering everything.
 
 ## Recovery
 

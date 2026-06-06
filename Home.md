@@ -6,14 +6,14 @@ Circuitry describes the graph. Zinc supplies the runtime boundary: model calls, 
 
 ## Pages
 
-- [Architecture](Architecture.md): what Zinc owns, what Circuitry owns, and how a run moves through the runtime.
-- [Project Layout](Project-Layout.md): every `.zinc/` directory and what belongs there.
-- [Configuration](Configuration.md): model endpoints, project config, and package config.
-- [Graphs](Graphs.md): Circuitry graph shape as Zinc runs it.
-- [Runtime](Runtime.md): resources, URI materialization, model calls, compaction, and execution flow.
-- [Tools](Tools.md): builtins, package tools, handlers, and safety boundaries.
-- [Packages](Packages.md): manifests, install patches, generated wiring, package author rules, and the official optional package repo.
-- [Sessions](Sessions.md): JSONL transcripts, replay, compaction, and recovery.
+- [[Architecture]]: what Zinc owns, what Circuitry owns, and how a run moves through the runtime.
+- [[Project Layout|Project-Layout]]: every `.zinc/` directory and what belongs there.
+- [[Configuration]]: model endpoints, project config, and package config.
+- [[Graphs]]: Circuitry graph shape as Zinc runs it.
+- [[Runtime]]: resources, URI materialization, model calls, compaction, and execution flow.
+- [[Tools]]: builtins, package tools, handlers, and safety boundaries.
+- [[Packages]]: manifests, install patches, generated wiring, package author rules, and the official optional package repo.
+- [[Sessions]]: JSONL transcripts, inert session context, compaction, and recovery.
 
 ## Core vocabulary
 
@@ -27,7 +27,7 @@ Circuitry describes the graph. Zinc supplies the runtime boundary: model calls, 
 | prompt | text resource loaded through `prompt:<id>` |
 | runtime | package working area: venvs, builds, downloaded working files |
 | generated | Zinc-written wiring derived from installed packages |
-| session | JSONL transcript used for replay, compaction, and continuity |
+| session | JSONL transcript used for context, compaction, and continuity |
 
 ## Design rules
 
