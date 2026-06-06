@@ -12,8 +12,7 @@ Circuitry describes the graph. Zinc supplies the runtime boundary: model calls, 
 - [Graphs](Graphs.md): Circuitry graph shape as Zinc runs it.
 - [Runtime](Runtime.md): resources, URI materialization, model calls, compaction, and execution flow.
 - [Tools](Tools.md): builtins, package tools, handlers, and safety boundaries.
-- [Packages](Packages.md): manifests, install patches, generated wiring, and package author rules.
-- [Browser Package](Browser-Package.md): choosing a Chromium-family browser and configuring CDP.
+- [Packages](Packages.md): manifests, install patches, generated wiring, package author rules, and the official optional package repo.
 - [Sessions](Sessions.md): JSONL transcripts, replay, compaction, and recovery.
 
 ## Core vocabulary

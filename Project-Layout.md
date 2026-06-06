@@ -61,20 +61,15 @@ Do not hand-author generated files. Regenerate them by installing, removing, or 
 Project package config lives here:
 
 ```text
-.zinc/config/packages/browser.yaml
-.zinc/config/packages/computer.yaml
+.zinc/config/packages/example.yaml
+.zinc/config/packages/another-package.yaml
 ```
 
-Example browser config:
+Example package config:
 
 ```yaml
-cdp_url: "http://127.0.0.1:9222"
-```
-
-Example alternate browser config:
-
-```yaml
-devtools_active_port: "~/.config/chromium/DevToolsActivePort"
+endpoint: "http://127.0.0.1:9000"
+profile: "default"
 ```
 
 Config is user intent. It should survive package replacement.
@@ -84,9 +79,9 @@ Config is user intent. It should survive package replacement.
 Runtime is a package working area:
 
 ```text
-.zinc/runtime/packages/browser/.venv
-.zinc/runtime/packages/computer/locateanything/.venv
-.zinc/runtime/packages/computer/build/wayland-borrow-input
+.zinc/runtime/packages/example/.venv
+.zinc/runtime/packages/example/build/helper
+.zinc/runtime/packages/another-package/downloads
 ```
 
 Runtime files are allowed to be large or expensive. They are not package source and not user-authored config.

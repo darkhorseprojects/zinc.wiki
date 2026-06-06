@@ -55,8 +55,8 @@ The package manifest declares the tool. The graph model resource decides whether
 Package scripts run through the CLI:
 
 ```bash
-zn pkg exec browser setup
-zn pkg exec browser check
+zn pkg exec example setup
+zn pkg exec example check
 ```
 
 Scripts are for setup, checks, and maintenance. They are not callable by the model unless the package also exposes an explicit tool.
@@ -79,11 +79,11 @@ Tool success is narrow.
 
 Examples:
 
-- A browser input tool can report that input was sent.
-- A computer input tool can report that pointer or keyboard events were sent.
-- A shell command can report exit code `0`.
+- An input tool can report that input was sent.
+- A process tool can report that its command exited `0`.
+- An HTTP tool can report that a request returned `200`.
 
-None of those automatically prove the user's task succeeded. If the task depends on visible UI, browser state, files, or external service state, inspect again after the action.
+None of those automatically prove the user's broader task succeeded. If completion depends on outside state, inspect that state after the action.
 
 ## Safety boundary
 

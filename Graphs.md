@@ -135,7 +135,7 @@ Then package prompt resources are referenced through the imported namespace:
 
 ```yaml
 input:
-  - packages.browser_prompt
+  - packages.example_prompt
 ```
 
 Generated package imports are explicit on purpose. They make installed package context visible in the project graph.

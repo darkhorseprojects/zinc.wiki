@@ -4,6 +4,8 @@ A Zinc package is an installed capability. It can ship prompts, files, graphs, s
 
 Packages are explicit. Installing a package can patch the local loop graph, but the resulting graph still shows which prompts and tools were added.
 
+Official optional packages live in [`darkhorseprojects/zinc-packages`](https://github.com/darkhorseprojects/zinc-packages). Core Zinc installs no optional packages by default.
+
 ## Manifest
 
 Package metadata lives in `zinc.pkg.yaml`:
@@ -65,7 +67,7 @@ resources:
   assistant:
     model:
       input:
-        - packages.browser_prompt
+        - packages.example_prompt
 ```
 
 ## Package layout convention
@@ -111,7 +113,7 @@ github:<owner>/<repo>/<package-path>#<tag-or-branch>
 Example:
 
 ```bash
-zn pkg add --local github:darkhorseprojects/zinc-packages/packages/browser#v0.1.3
+zn pkg add --local github:owner/repo/packages/example#v1.0.0
 ```
 
 Local development path:
@@ -125,8 +127,8 @@ zn pkg add --local --replace /path/to/package
 Scripts are package maintenance commands:
 
 ```bash
-zn pkg exec browser setup
-zn pkg exec browser check
+zn pkg exec example setup
+zn pkg exec example check
 ```
 
 A good package has a `check` script when setup depends on local capabilities.
