@@ -28,7 +28,7 @@ Logs execution commands run inside the REPL loop.
 - `seq`: sequence number.
 - `action`: command text.
 - `status`: execution status.
-- `output_path`: path to truncated logs in `.zinc/tmp/`.
+- `output_path`: path to truncated logs in the OS temporary directory.
 
 ### 4. `approvals`
 Saves authorization decisions for executed commands.

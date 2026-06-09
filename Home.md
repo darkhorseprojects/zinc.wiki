@@ -7,7 +7,7 @@ Zinc loads portable Circuitry actions, prepares inputs, runs a governed REPL loo
 ## Wiki Pages
 
 - [[Architecture]]: The runtime model, responsibility split, and execution flow.
-- [[Project Layout|Project-Layout]]: Workspace layout (`.zinc/`, `state/zinc.db`, `tmp/`).
+- [[Project Layout|Project-Layout]]: Workspace layout (`.zinc/`, `zinc.db`, and OS temporary directories).
 - [[Configuration]]: Interception modes (`inspect`, `open`, `build`) and access scopes (`project`, `home`, `system`).
 - [[Graphs]]: Circuitry 0.6 action-shape format (`takes`, `does`, `gives`).
 - [[Runtime]]: Limbo database state engine, schema, and trace persistence.
