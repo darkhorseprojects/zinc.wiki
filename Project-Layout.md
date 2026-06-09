@@ -1,123 +1,34 @@
-# Project layout
+# Project Layout
 
-A project may have a local `.zinc/` directory. It is Zinc's project workspace.
+Zinc manages state locally within your project workspace or globally in your home directory.
 
-```text
-.zinc/
-  graphs/                          project graphs
-  generated/                       Zinc-written wiring
-  packages/                        installed package code and assets
-  config/                          project and package config
-  runtime/                         package working runtime
-  sessions/                        conversation transcripts
-  logs/                            runtime logs
-  tmp/                             short-lived temporary files
-```
+## Workspace layout
 
-## The four package-facing directories
+A project workspace contains a local `.zinc/` directory:
 
 ```text
-.zinc/packages/<name>/             installed package code/assets
-.zinc/config/packages/<name>.yaml  user/project package config
-.zinc/runtime/packages/<name>/     package-created working files
-.zinc/generated/                   Zinc-created package wiring
+<workspace_root>/
+  .zinc/
+    config.yaml      Local workspace configuration settings
+    zinc.db          Limbo database (runs, approvals, documents)
+    packages/        Symlinks/copies of installed package contents
+    tmp/             Temporary captures of execution outputs
+      runs/
+        <run_id>/
+          stdout     Captured standard output of run actions
+          stderr     Captured standard error of run actions
 ```
 
-This is the important split:
+## Global layout
 
-| Directory | Meaning | User-authored? | Replaceable? |
-| --- | --- | --- | --- |
-| `.zinc/packages/<name>` | installed package source, prompts, tools, scripts, assets | no | yes |
-| `.zinc/config/packages/<name>.yaml` | project choices for a package | yes | no |
-| `.zinc/runtime/packages/<name>` | venvs, builds, local runtime files | no | yes, with setup cost |
-| `.zinc/generated` | files Zinc writes from installed package metadata | no | yes |
-
-The package directory is not a junk drawer. Official packages keep venvs, compiled helpers, and large working files out of `.zinc/packages/<name>`.
-
-## `graphs/`
-
-Project graphs live here:
+When run outside a workspace (or globally), Zinc uses:
 
 ```text
-.zinc/graphs/zinc-loop.circuitry.yaml
+~/.zinc/
+  config.yaml        Global configuration settings
+  zinc.db            Global Limbo database
+  packages/          Globally installed packages
+  tmp/               Global temporary execution captures
 ```
 
-Local package installs may patch this graph so the selected model has package prompts and tools. It remains a project graph and should be reviewable.
-
-## `generated/`
-
-Generated package resources live here:
-
-```text
-.zinc/generated/packages.circuitry.yaml
-```
-
-This file is derived from installed package manifests. It is imported by the local loop graph when packages add prompt or file inputs.
-
-Do not hand-author generated files. Regenerate them by installing, removing, or updating packages.
-
-## `config/`
-
-Project package config lives here:
-
-```text
-.zinc/config/packages/example.yaml
-.zinc/config/packages/another-package.yaml
-```
-
-Example package config:
-
-```yaml
-endpoint: "http://127.0.0.1:9000"
-profile: "default"
-```
-
-Config is user intent. It should survive package replacement.
-
-## `runtime/`
-
-Runtime is a package working area:
-
-```text
-.zinc/runtime/packages/example/.venv
-.zinc/runtime/packages/example/build/helper
-.zinc/runtime/packages/another-package/downloads
-```
-
-Runtime files are allowed to be large or expensive. They are not package source and not user-authored config.
-
-## `sessions/`
-
-Sessions are JSONL transcripts used for continuity, context rendering, compaction, and recovery:
-
-```text
-.zinc/sessions/<id>.jsonl
-.zinc/sessions/last
-```
-
-They are internal storage, not a hand-authored format.
-
-## `tmp/`
-
-Temporary staging goes here:
-
-```text
-.zinc/tmp/
-```
-
-Examples: package clone staging and shell scratch files. These should be disposable.
-
-## Global platform layout
-
-Zinc also has platform config/data locations for installed stock files and global packages:
-
-```text
-Linux config:   $XDG_CONFIG_HOME/zinc/config.yaml or ~/.config/zinc/config.yaml
-Linux data:     $XDG_DATA_HOME/zinc or ~/.local/share/zinc
-macOS config:   ~/Library/Application Support/zinc/config.yaml
-macOS data:     ~/Library/Application Support/zinc
-Windows config: %APPDATA%\zinc\config.yaml
-Windows data:   %APPDATA%\zinc
-```
-
-Project `.zinc/` is separate from platform data. Project package config and runtime should stay local to the project unless there is a deliberate reason to install globally.
+The database file `zinc.db` stores all trace logs, documents, runs, approvals, and packages in a unified Limbo database schema.

@@ -1,39 +1,28 @@
-# Zinc wiki
+# Zinc Wiki
 
-Zinc is a small runtime for Circuitry graphs over OpenAI-compatible chat completion endpoints.
+Zinc is a local runtime and governed execution shell for Circuitry 0.6 action-shapes.
 
-Circuitry describes the graph. Zinc supplies the runtime boundary: model calls, tools, sessions, packages, project layout, and local permissions.
+Zinc loads portable Circuitry actions, prepares inputs, runs a governed REPL loop where environment commands are validated against policy, saves approvals/traces to a Limbo database, and returns outputs.
 
-## Pages
+## Wiki Pages
 
-- [[Architecture]]: what Zinc owns, what Circuitry owns, and how a run moves through the runtime.
-- [[Project Layout|Project-Layout]]: every `.zinc/` directory and what belongs there.
-- [[Configuration]]: model endpoints, project config, and package config.
-- [[Graphs]]: Circuitry graph shape as Zinc runs it.
-- [[Runtime]]: resources, URI materialization, model calls, compaction, and execution flow.
-- [[Tools]]: builtins, package tools, handlers, and safety boundaries.
-- [[Packages]]: manifests, install patches, generated wiring, package author rules, and the official optional package repo.
-- [[Sessions]]: JSONL transcripts, inert session context, compaction, and recovery.
+- [[Architecture]]: The runtime model, responsibility split, and execution flow.
+- [[Project Layout|Project-Layout]]: Workspace layout (`.zinc/`, `state/zinc.db`, `tmp/`).
+- [[Configuration]]: Interception modes (`inspect`, `open`, `build`) and access scopes (`project`, `home`, `system`).
+- [[Graphs]]: Circuitry 0.6 action-shape format (`takes`, `does`, `gives`).
+- [[Runtime]]: Limbo database state engine, schema, and trace persistence.
+- [[Tools]]: The governed REPL shell, command interception, and stock policy configs.
+- [[Packages]]: Package manifests (`zinc.pkg.yaml`), scripts, and shape resolution.
+- [[Sessions]]: Trace logs, run histories, and the `zinc://` URI scheme.
 
-## Core vocabulary
+## Vocabulary
 
 | Term | Meaning |
 | --- | --- |
-| graph | YAML source declaring resources and exports |
-| resource | graph node materialized or executed by Zinc |
-| model | graph resource that calls a configured endpoint |
-| tool | named runtime capability available only when declared by a model |
-| package | installed capability: prompts, tools, graphs, files, and scripts |
-| prompt | text resource loaded through `prompt:<id>` |
-| runtime | package working area: venvs, builds, downloaded working files |
-| generated | Zinc-written wiring derived from installed packages |
-| session | JSONL transcript used for context, compaction, and continuity |
-
-## Design rules
-
-- Graphs are explicit. A model only sees listed inputs and may only call listed tools.
-- Zinc is endpoint-only. It does not download models, build inference engines, or run a default server.
-- Packages are explicit. Installing a package can patch a local loop graph, but prompts and tools still appear in the graph.
-- Installed package directories are code and assets. Runtime files do not belong inside them.
-- Generated files are generated. User-authored graphs stay under `.zinc/graphs`; Zinc-written package wiring lives under `.zinc/generated`.
-- Tool success is not task success. A model should verify meaningful changes by observing or inspecting after actions.
+| shape | YAML source declaring an action card (`takes`, `does`, `gives`) |
+| run | An execution instance of a shape |
+| action | An environment command executed during a run |
+| policy | Rules matching command patterns to decisions (allow/confirm/deny) |
+| approval | A recorded decision allowing specific commands under a policy |
+| workspace | A local folder containing a `.zinc/` directory |
+| Limbo | The Rust-native, SQLite-compatible SQL database engine used by Zinc |
