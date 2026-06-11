@@ -1,17 +1,36 @@
 # Traces & URIs
 
-All executions and assets are indexed via a read-only navigation surface using the custom `zinc://` URI scheme.
+Zinc 0.6 records runs as traces, not chat sessions.
 
-## URI Format
+The `zinc://` URI scheme gives a read surface over stored runtime state and package assets.
 
-The format parses category and ID to resolve runtime state:
+## Run state
 
-- **`zinc://run/<run_id>`**: Inspects a specific run's history and status.
-- **`zinc://run/<run_id>/stdout`**: Resolves the full captured stdout of the run's actions.
-- **`zinc://run/<run_id>/stderr`**: Resolves the full captured stderr of the run's actions.
-- **`zinc://run/<run_id>/artifact/<name>`**: Resolves an output file generated during the run.
-- **`zinc://run/<run_id>/action/<seq>`**: Inspects a specific action command executed in the REPL.
-- **`zinc://doc/<doc_id>`**: Resolves the raw source of an executed shape.
-- **`zinc://package/<name>`**: Resolves the manifest of an installed package.
-- **`zinc://package/<name>/shape/<shape_name>`**: Resolves the shape source code file within a package.
-- **`zinc://approval/<approval_id>`**: Inspects a specific policy approval decision.
+```text
+zinc://run/<run_id>
+zinc://run/<run_id>/action/<seq>
+zinc://run/<run_id>/stdout
+zinc://run/<run_id>/stderr
+zinc://run/<run_id>/artifact/<name>
+```
+
+## Documents
+
+```text
+zinc://doc/<doc_id>
+```
+
+## Packages
+
+```text
+zinc://package/<name>
+zinc://package/<name>/shape/<shape>
+```
+
+## Policy
+
+```text
+zinc://approval/<approval_id>
+```
+
+URIs are for inspection and resolution. They are not a graph language or session protocol.

@@ -1,26 +1,26 @@
 # Configuration
 
-Zinc configuration is declared in `config.yaml` stored either at the local workspace level (`<workspace>/.zinc/config.yaml`) or the global level (`~/.zinc/config.yaml`).
-
-## Schema
+Zinc reads configuration from workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
 
 ```yaml
-mode: build     # Interception mode (inspect, open, build)
-scope: project  # Access scope (project, home, system)
+mode: build
+scope: project
 ```
 
-## Interception Modes
+## Modes
 
-The configuration mode determines how command permissions are handled in the REPL:
+`mode` controls default command policy in the governed shell.
 
-- **`inspect`**: Read-only mode. Standard diagnostic commands (like `pwd`, `ls`, `cat`, `rg`, `git status`) are allowed. Modifying commands are denied by default.
-- **`build`**: Development mode. Building/testing commands (like `zig build`, `npm run build`, `zig build test`) are allowed. Risky/destructive commands (like `rm`, `chmod`, `npm install`) require explicit confirmation.
-- **`open`**: Permissive mode. All commands are allowed by default.
+- `inspect`: read-oriented work; modifying commands are denied by default.
+- `build`: development work; common build/test/read commands are allowed and risky commands require confirmation.
+- `open`: permissive work; commands are still recorded, but policy starts open.
 
 ## Scopes
 
-Scopes define the filesystem boundaries allowed for execution:
+`scope` describes the intended filesystem boundary.
 
-- **`project`**: Actions are restricted to the local workspace folder.
-- **`home`**: Actions are restricted to the home directory.
-- **`system`**: Actions can touch any part of the system.
+- `project`: stay inside the current workspace.
+- `home`: stay inside the user home directory.
+- `system`: allow system-wide work.
+
+Configuration is intentionally small. Zinc 0.6 does not configure graphs, model providers, agents, or tool registries.

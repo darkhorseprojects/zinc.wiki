@@ -1,39 +1,46 @@
 # Packages
 
-Zinc packages provide a way to share reusable Circuitry shapes, prompts, and assets. 
+Zinc packages group reusable Circuitry 0.6 shapes and their supporting files.
 
-Packages are installed into the local workspace (`.zinc/packages/`) or global path (`~/.zinc/packages/`).
+Packages install into workspace `.zinc/packages/` or global `~/.zinc/packages/` state and are indexed in Limbo.
 
-## Manifest: `zinc.pkg.yaml`
+## Manifest
 
-Each package must contain a `zinc.pkg.yaml` file outlining its details:
+A package contains `zinc.pkg.yaml`:
 
 ```yaml
 name: browser
 version: "0.1.0"
-about: Package for browser automation.
+about: Browser action shapes.
 
 shapes:
   observe: shapes/observe.circuitry.yaml
   input: shapes/input.circuitry.yaml
 
 prompts:
-  instructions: prompts/guidance.md
+  guidance: prompts/guidance.md
 
 files:
-  script: scripts/setup.sh
+  setup: scripts/setup.sh
+
+scripts:
+  check: scripts/check.sh
 ```
 
-## Manifest Keys
+## Keys
 
-- **`name`**: Unique identifier for the package.
-- **`version`**: Package version.
-- **`about`** (or `description`): Summary of package features.
-- **`shapes`**: Mapping of short shape names to their relative file paths.
-- **`prompts`**: Mapping of prompt names to markdown assets.
-- **`files`**: Mapping of keys to package asset files.
-- **`scripts`**: Optional lifecycle hooks (`setup`, `check`, `remove`) run during package setup/teardown.
+- `name`: package name.
+- `version`: package version.
+- `about`: short package description.
+- `shapes`: named Circuitry shape files.
+- `prompts`: supporting markdown prompts.
+- `files`: supporting assets.
+- `scripts`: optional lifecycle scripts.
 
-## Resolution
+## References
 
-When a package is installed, its shapes and assets can be referenced and loaded dynamically by the runtime using the `zinc://package/<name>/shape/<shape_name>` URI format.
+Installed package shapes can be resolved with:
+
+```text
+zinc://package/<name>/shape/<shape>
+```

@@ -1,41 +1,41 @@
 # Project Layout
 
-Zinc manages state locally within your project workspace, globally in your home directory, and leverages the OS temporary directory for short-lived execution files.
+Zinc keeps durable state in `.zinc/` and short-lived command output in the operating system temporary directory.
 
-## Workspace layout
-
-A project workspace contains a local `.zinc/` directory:
+## Workspace
 
 ```text
-<workspace_root>/
+<workspace>/
   .zinc/
-    config.yaml      Local workspace configuration settings
-    zinc.db          Limbo database (runs, approvals, documents)
-    packages/        Symlinks/copies of installed package contents
+    config.yaml
+    zinc.db
+    packages/
 ```
 
-## Global layout
+`zinc.db` stores local documents, runs, actions, approvals, and config.
 
-When run outside a workspace (or globally), Zinc uses:
+## Global
 
 ```text
 ~/.zinc/
-  config.yaml        Global configuration settings
-  zinc.db            Global Limbo database
-  packages/          Globally installed packages
+  config.yaml
+  zinc.db
+  packages/
 ```
 
-## Temporary Execution Logs
+The global database stores packages and config that are not tied to one workspace.
 
-Short-lived run execution outputs (such as `stdout`, `stderr`, and artifacts from actions) are stored outside the workspace in the system's temporary directory (e.g., `/tmp/zinc/` on Linux/macOS or `%TEMP%\zinc\` on Windows) to avoid polluting workspaces:
+## Temporary output
+
+Command stdout, stderr, and artifacts are referenced from traces with `zinc://` URIs. Large or short-lived bytes should live in the OS temp area rather than polluting the project tree.
+
+Typical temp layout:
 
 ```text
-<os_temp_dir>/zinc/
+<tmp>/zinc/
   runs/
     <run_id>/
-      stdout         Captured standard output of run actions
-      stderr         Captured standard error of run actions
-      artifacts/     Generated run artifacts
+      stdout
+      stderr
+      artifacts/
 ```
-
-The database file `zinc.db` stores all trace logs, documents, runs, approvals, and packages in a unified Limbo database schema.
