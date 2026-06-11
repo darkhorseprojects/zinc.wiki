@@ -23,6 +23,11 @@ prompts:
 files:
   setup: scripts/setup.sh
 
+source:
+  git: https://git.example.org/team/browser.git
+  ref: main
+  path: .
+
 scripts:
   check: scripts/check.sh
 ```
@@ -35,7 +40,20 @@ scripts:
 - `shapes`: named Circuitry shape files.
 - `prompts`: supporting markdown prompts.
 - `files`: supporting assets.
+- `source.git`: optional provider-neutral git URL used by `zn pkg update`.
+- `source.ref`: optional branch, tag, or commit. Defaults to `main`.
+- `source.path`: optional package subdirectory inside the repository. Defaults to `.`.
 - `scripts`: optional lifecycle scripts.
+
+## Updating
+
+```bash
+zn pkg update browser
+zn pkg update --all
+zn pkg update browser --check
+```
+
+Local packages without a `source.git` entry are skipped by update.
 
 ## References
 
