@@ -1,6 +1,6 @@
 # Traces & URIs
 
-Zinc 0.6 records runs as traces, not chat sessions.
+Zinc records each run as a trace.
 
 The `zinc://` URI scheme gives a read surface over stored runtime state and package assets.
 
@@ -32,5 +32,3 @@ zinc://package/<name>/shape/<shape>
 ```text
 zinc://approval/<approval_id>
 ```
-
-URIs are for inspection and resolution. They are not a graph language or session protocol.

@@ -23,4 +23,4 @@ scope: project
 - `home`: stay inside the user home directory.
 - `system`: allow system-wide work.
 
-Configuration is intentionally small. Zinc 0.6 does not configure graphs, model providers, agents, or tool registries.
+Configuration is intentionally small.

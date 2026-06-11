@@ -8,7 +8,7 @@ When Zinc runs a shape, it opens a governed shell. Commands typed there are inte
 - `confirm`: ask before running.
 - `deny`: block.
 
-## Stock modes
+## Built-in modes
 
 ### `inspect`
 
