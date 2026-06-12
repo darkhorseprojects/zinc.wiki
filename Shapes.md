@@ -1,35 +1,118 @@
-# Circuitry 0.6 Shapes
+# Circuitry 0.6.1 Shapes
 
-Zinc runs Circuitry 0.6 action-shapes. A shape is a small YAML artifact that says what input is needed, what action should happen, and what output should come back.
+Zinc runs Circuitry systems.
 
-```yaml
-circuitry: "0.6"
-name: search-web
-about: Search the web, read sources, and return a cited answer.
+Circuitry owns:
 
-takes:
-  query: text
-
-does: |
-  Search for the query.
-  Open relevant sources.
-  Compare results.
-  Return a grounded answer.
-
-gives:
-  answer: text
-  sources: list
+```text
+circuitry
+name
+about
+takes
+uses
+does
+gives
+$value references
 ```
 
-## Native fields
+Zinc owns:
 
-Circuitry 0.6 owns only:
+```text
+zinc
+@package references
+model
+```
 
-- `circuitry`
-- `name`
-- `about`
-- `takes`
-- `does`
-- `gives`
+## Complete example
 
-Zinc stores the shape source, resolves `takes`, presents `does` as the run guidance, and collects `gives` when the run finishes.
+```yaml
+circuitry: "0.6.1"
+name: cited research answer
+about: Search, read, verify, and answer with citations.
+
+zinc:
+  packages:
+    browser: zinc://package/browser@0.6.1
+    responses: zinc://package/openai-responses@0.1.0
+
+takes:
+  $question: text
+  $current_date: date
+
+does: |
+  Return a grounded answer with citations.
+
+uses:
+  search:
+    shape: @browser.shapes.search-web
+    takes:
+      query: $question
+      current_date: $current_date
+    gives:
+      sources: $sources
+
+  draft:
+    model: fast
+    takes:
+      question: $question
+      sources: $sources
+    does: |
+      Draft the answer from the sources.
+    gives:
+      draft: $draft
+
+  verify:
+    model: careful
+    takes:
+      question: $question
+      draft: $draft
+      sources: $sources
+    does: |
+      Check the draft against the sources.
+    gives:
+      answer: $answer
+      confidence: $confidence
+
+gives:
+  $answer: text
+  $confidence: number
+```
+
+## Execution rules
+
+- top-level `takes` are injected from the command line or host context
+- top-level `gives` are requested outputs
+- each `uses` entry receives only its local `takes`
+- each `uses` entry produces values listed in its local `gives`
+- Zinc derives dependency order from `$` references
+- independent ready parts may run concurrently when config allows
+- a file with no `uses` runs as one implicit action-part using the default model preset
+
+## Shape references
+
+A part can be inline:
+
+```yaml
+uses:
+  summarize:
+    takes:
+      text: $text
+    does: |
+      Summarize the text.
+    gives:
+      summary: $summary
+```
+
+It can reference another Circuitry file:
+
+```yaml
+shape: ./search-web.circuitry.yaml
+```
+
+It can reference a package shape:
+
+```yaml
+shape: @browser.shapes.search-web
+```
+
+If `shape` and `model` both appear, `model` is a Zinc runtime preference for that shape execution.

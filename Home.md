@@ -1,19 +1,37 @@
-# Zinc 0.6
+# Zinc 0.6.9
 
-Zinc is a local runtime boundary for Circuitry 0.6 action-shapes.
+Zinc is the host that runs Circuitry action systems.
 
-It loads a `.circuitry.yaml` shape, prepares its inputs, opens a governed shell for environment work, records traces in Limbo, and settles outputs.
+Circuitry is YAML for action systems. Zinc loads that YAML, resolves package assets and model presets, plans the needed action-parts, runs them, stores typed values, and exposes traces through `zinc://` URIs.
 
 ## The center
 
 ```text
-Circuitry shape -> governed local action -> recorded result
+Circuitry system -> lazy Zinc plan -> part execution -> typed values -> inspectable run
+```
+
+## First target
+
+```bash
+zn run examples/compute-math.circuitry.yaml principal=1000 rate=0.05 years=10
+```
+
+Expected behavior:
+
+```text
+collect top-level takes
+build plan
+run needed uses entry
+store $amount and $interest
+settle gives
+print amount and interest
+print run URI
 ```
 
 ## Pages
 
 - [[Architecture]]
-- [[Circuitry 0.6 Shapes|Shapes]]
+- [[Circuitry 0.6.1 Shapes|Shapes]]
 - [[Configuration]]
 - [[Project Layout|Project-Layout]]
 - [[Runtime]]
@@ -25,10 +43,12 @@ Circuitry shape -> governed local action -> recorded result
 
 | Term | Meaning |
 | --- | --- |
-| shape | A Circuitry 0.6 YAML action-shape with `takes`, `does`, and `gives` |
-| run | One execution record for a shape |
-| action | A local command attempted inside the governed shell |
-| policy | Rules deciding whether actions are allowed, confirmed, or denied |
-| approval | A persisted authorization decision |
-| workspace | A directory with local `.zinc/` state |
-| Limbo | The SQLite-compatible database engine Zinc links through `limbo-zig` |
+| shape | A Circuitry YAML action-shape |
+| system | A shape with `uses` entries |
+| part | One entry under `uses` |
+| value | A `$name` typed value stored by Zinc |
+| package reference | A Zinc-native `@alias.path` asset reference |
+| model preset | A Zinc config entry selected by `model` on a part |
+| run | One execution record for requested top-level `gives` |
+| plan | The lazy dependency frontier needed for a run |
+| artifact | Stored bytes or reasoning associated with a run, part, adapter, or value |

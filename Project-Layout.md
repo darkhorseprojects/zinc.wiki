@@ -1,6 +1,6 @@
 # Project Layout
 
-Zinc keeps durable state in `.zinc/` and short-lived command output in the operating system temporary directory.
+Zinc keeps durable state in `.zinc/` and large or short-lived bytes in the operating system temporary directory.
 
 ## Workspace
 
@@ -12,7 +12,7 @@ Zinc keeps durable state in `.zinc/` and short-lived command output in the opera
     packages/
 ```
 
-`zinc.db` stores local documents, runs, actions, approvals, and config.
+Workspace state stores local documents, runs, plans, parts, values, actions, approvals, and config.
 
 ## Global
 
@@ -23,11 +23,11 @@ Zinc keeps durable state in `.zinc/` and short-lived command output in the opera
   packages/
 ```
 
-The global database stores packages and config that are not tied to one workspace.
+Global state stores installed packages and config that are not tied to one workspace.
 
 ## Temporary output
 
-Command stdout, stderr, and artifacts are referenced from traces with `zinc://` URIs. Large or short-lived bytes should live in the OS temp area rather than polluting the project tree.
+Command stdout, stderr, model artifacts, and large value previews can be referenced from traces with `zinc://` URIs.
 
 Typical temp layout:
 
@@ -37,5 +37,9 @@ Typical temp layout:
     <run_id>/
       stdout
       stderr
+      values/
+      reasoning/
       artifacts/
 ```
+
+The database stores stable metadata and URIs. Large bytes do not need to pollute the project tree.

@@ -1,26 +1,64 @@
 # Configuration
 
-Zinc reads configuration from workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
+Zinc reads workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
 
 ```yaml
 mode: build
 scope: project
+
+runtime:
+  parallel: true
+  max_parallel: 0
+
+models:
+  default: fast
+
+  fast:
+    adapter: @responses.adapters.responses
+    params:
+      model: gpt-4.1-mini
+      temperature: 0.2
+
+  careful:
+    adapter: @responses.adapters.responses
+    params:
+      model: gpt-4.1
+      temperature: 0.1
+      reasoning:
+        effort: medium
 ```
 
-## Modes
+## Runtime
 
-`mode` controls default command policy in the governed shell.
+```yaml
+runtime:
+  parallel: true
+  max_parallel: 0
+```
 
-- `inspect`: read-oriented work; modifying commands are denied by default.
-- `build`: development work; common build/test/read commands are allowed and risky commands require confirmation.
-- `open`: permissive work; commands are still recorded, but policy starts open.
+`max_parallel: 0` means unbounded. `max_parallel: 1` means serial. `parallel: false` means serial.
 
-## Scopes
+## Model presets
 
-`scope` describes the intended filesystem boundary.
+Circuitry files select presets with `model`, but do not define them.
 
-- `project`: stay inside the current workspace.
-- `home`: stay inside the user home directory.
-- `system`: allow system-wide work.
+Zinc config defines what a preset means. The selected adapter receives the part name, preset params, instructions, typed inputs, and expected gives. It returns visible text, optional reasoning, typed gives, and artifacts.
 
-Configuration is intentionally small.
+## Package aliases
+
+A Circuitry file can declare package aliases:
+
+```yaml
+zinc:
+  packages:
+    browser: zinc://package/browser@0.6.1
+    responses: zinc://package/openai-responses@0.1.0
+```
+
+During a run, Zinc merges these aliases into the resolution context so `@browser.shapes.search-web` and `@responses.adapters.responses` can resolve.
+
+## Modes and scopes
+
+`mode` controls governed shell policy. `scope` controls the intended filesystem boundary.
+
+Configuration stays host-owned. Circuitry stays focused on system shape.

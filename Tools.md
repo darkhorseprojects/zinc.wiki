@@ -1,12 +1,16 @@
 # Governed Shell & Policies
 
-When Zinc runs a shape, it opens a governed shell. Commands typed there are intercepted, checked against policy, executed or denied, and recorded as actions.
+Zinc can run local commands through a governed shell, but system execution is not a manual REPL.
+
+`zn run <shape>` should load the Circuitry system, plan needed parts, execute them, store values, and print outputs.
+
+The governed shell remains the policy boundary for package scripts, adapters, local tools, and explicit environment actions.
 
 ## Decisions
 
-- `allow`: run immediately.
-- `confirm`: ask before running.
-- `deny`: block.
+- `allow`: run immediately
+- `confirm`: ask before running
+- `deny`: block
 
 ## Built-in modes
 
@@ -22,8 +26,27 @@ Development-oriented. Allows common build and test commands such as `zig build`,
 
 Permissive. Commands are allowed by default and still recorded.
 
-## Approvals
+## Adapters
 
-A confirmation can be denied, allowed once, allowed for the current run, or persisted for broader reuse depending on policy scope.
+A model adapter receives readable YAML-like data:
 
-Approvals are stored in Limbo so later runs can explain why an action was permitted.
+```yaml
+part: draft
+model: careful
+params:
+  model: gpt-4.1
+  temperature: 0.1
+
+instructions: |
+  Draft the answer.
+
+takes:
+  question:
+    type: text
+    value: What is Zinc?
+
+gives:
+  answer: text
+```
+
+It returns typed gives, optional visible text, optional reasoning, and artifacts.
