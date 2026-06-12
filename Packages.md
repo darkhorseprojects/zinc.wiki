@@ -1,6 +1,6 @@
 # Packages
 
-Zinc packages are local bundles of assets.
+Zinc packages are local bundles of named assets.
 
 ## Manifest
 
@@ -10,17 +10,9 @@ version: "0.6.1"
 about: Browser-backed assets.
 
 assets:
-  search-web:
-    path: shapes/search-web.circuitry.yaml
-    does: circuitry.shape
-
-  harness:
-    path: bin/browser-harness
-    does: program
-
-  readme:
-    path: docs/README.md
-    does: doc
+  search-web: shapes/search-web.circuitry.yaml
+  harness: bin/browser-harness
+  readme: docs/README.md
 
 scripts:
   setup:
@@ -48,7 +40,14 @@ uses:
     shape: browser.search-web
 ```
 
-The field determines the required capability. `shape` resolves an asset that does `circuitry.shape`. Model `adapter` resolves an asset that does `zinc.adapter`.
+Model config uses the same reference style.
+
+```yaml
+models:
+  default: local
+  local:
+    adapter: browser.harness
+```
 
 ## Soft dependencies
 
@@ -57,4 +56,4 @@ soft_dependencies:
   browser: browser-tools@0.1.0
 ```
 
-Zinc reports soft dependencies during package inspect and install. It never installs them automatically.
+Zinc reports soft dependencies during package inspect and install. References to missing soft dependencies fail when used.

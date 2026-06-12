@@ -15,13 +15,13 @@ A shape part can point to a package asset:
 ```yaml
 zinc:
   packages:
-    responses: openai-responses@0.1.5
+    responses: openai-responses@0.1.7
 
 uses:
   answer:
     shape: responses.short-answer
 ```
 
-Package shape assets declare `does: circuitry.shape` in their manifest.
+Package shape assets are named paths in the package manifest.
 
 Nested shape runs receive only the values named in the parent part's local `takes`, and return only the values wired by the parent part's local `gives`.

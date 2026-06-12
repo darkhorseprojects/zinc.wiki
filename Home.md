@@ -3,7 +3,7 @@
 Zinc runs `.circuitry.yaml` systems.
 
 ```text
-file -> lazy plan -> part execution -> stored values -> zinc:// run state
+file -> parse -> normalize -> store document facts -> plan from DB -> execute -> store payload blobs
 ```
 
 ## Core commands
@@ -19,10 +19,11 @@ zn config
 
 ## Runtime features
 
-- lazy dependency planning from `$` values
+- normalized Circuitry document facts in the local database
+- dependency planning from stored values, parts, and bindings
 - deterministic result commits
 - bounded parallel ready waves
 - local shape execution
-- package asset execution
+- package asset execution through named paths
 - model adapter execution
 - inspectable run values, plans, reasoning, and artifacts
