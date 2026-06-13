@@ -1,21 +1,30 @@
 # Traces and URIs
 
-Zinc records each run as inspectable state.
+Zinc records each run as inspectable DB state.
 
 ```text
-zinc://run/<run_id>
-zinc://run/<run_id>/plan
-zinc://run/<run_id>/part/<part_name>
-zinc://run/<run_id>/value/<value_name>
-zinc://run/<run_id>/reasoning/<part_name>
-zinc://run/<run_id>/artifact/<artifact_name>
-zinc://package/<name>
-zinc://package/<name>@<version>
+zinc://runs/<run_id>
+zinc://runs/<run_id>/plan
+zinc://runs/<run_id>/parts/<part_path>
+zinc://runs/<run_id>/values/<value_name>
+zinc://runs/<run_id>/reasoning/<part_path>
+zinc://runs/<run_id>/artifacts/<part_path>/response/raw
+zinc://runs/<run_id>/actions/<seq>/stdout
+zinc://packages/<name>
+zinc://packages/<name>/<asset_path>
+zinc://docs/<doc_id>/source
 ```
 
 Use:
 
 ```bash
-zn inspect zinc://run/<run_id>
-zn read 'zinc://run/<run_id>/value/$answer'
+zn inspect zinc://runs/<run_id>
+zn read zinc://runs/<run_id>/values/answer
+```
+
+Dot notation is the same navigation rendered for prose or tabular contexts:
+
+```text
+runs.<run_id>.values.answer
+packages.openai-responses.shapes.short_answer
 ```

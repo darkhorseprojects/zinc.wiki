@@ -1,18 +1,23 @@
 # Packages
 
-Zinc packages are local bundles of named assets.
+Zinc packages are local bundles of arbitrary software assets. A package is described by `zinc.pkg.yaml`; asset names are paths in a navigable tree, not Zinc-specific asset types.
 
 ## Manifest
 
 ```yaml
 name: browser
-version: "0.6.1"
+version: "0.7.0"
 about: Browser-backed assets.
 
 assets:
-  search-web: shapes/search-web.circuitry.yaml
-  harness: bin/browser-harness
-  readme: docs/README.md
+  shapes:
+    search_web:
+      path: shapes/search-web.circuitry.yaml
+  adapter:
+    path: bin/browser-harness
+  docs:
+    readme:
+      path: docs/README.md
 
 scripts:
   setup:
@@ -28,16 +33,16 @@ scripts:
 
 ## Asset references
 
-Authored YAML uses `alias.asset`.
+Authored YAML uses `alias.path.to.asset`.
 
 ```yaml
 zinc:
   packages:
-    browser: browser@0.6.1
+    browser: browser@0.7.0
 
 uses:
   search:
-    shape: browser.search-web
+    shape: browser.shapes.search_web
 ```
 
 Model config uses the same reference style.
@@ -46,8 +51,10 @@ Model config uses the same reference style.
 models:
   default: local
   local:
-    adapter: browser.harness
+    adapter: browser.adapter
 ```
+
+`shape:` and `adapter:` describe how the resolved package file is used. They do not create special package asset classes.
 
 ## Soft dependencies
 

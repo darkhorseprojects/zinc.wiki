@@ -15,11 +15,11 @@ A shape part can point to a package asset:
 ```yaml
 zinc:
   packages:
-    responses: openai-responses@0.1.7
+    responses: openai-responses@0.1.8
 
 uses:
   answer:
-    shape: responses.short-answer
+    shape: responses.shapes.short_answer
 ```
 
 Package shape assets are named paths in the package manifest.

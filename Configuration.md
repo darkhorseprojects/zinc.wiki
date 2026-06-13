@@ -4,7 +4,7 @@ Zinc reads workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
 
 ```yaml
 packages:
-  responses: openai-responses@0.1.7
+  responses: openai-responses@0.1.8
 
 runtime:
   parallel: true
@@ -14,7 +14,7 @@ models:
   default: local-llama
 
   local-llama:
-    adapter: responses.responses
+    adapter: responses.adapter
     params:
       endpoint: http://127.0.0.1:30000
       endpoint_kind: chat_completions

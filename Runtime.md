@@ -8,11 +8,14 @@ The global database lives at `~/.zinc/zinc.db`. A workspace database lives at `<
 
 1. Load the input file.
 2. Parse, confirm, and normalize the Circuitry document.
-3. Store document values, parts, bindings, and diagnostics.
-4. Load a plan from stored facts.
-5. Build the needed frontier from requested outputs.
+3. Store document values, parts, bindings, and diagnostics with paths.
+4. Store the run inputs.
+5. Store plan steps.
 6. Execute ready parts.
-7. Store values, plans, reasoning, artifacts, and child traces as payload blobs.
+7. Commit part values, statuses, reasoning, artifacts, adapter request/response text, and action output as DB rows.
+8. Store final outputs.
+
+Filesystem files are source material or external-process transport. The database owns run state and trace state.
 
 ## Parallel execution
 
@@ -26,4 +29,11 @@ Graph-level `zinc.runtime` can override config settings for one document. Worker
 
 ## Values
 
-Run values are stored with their value name, type label, and blob payload. They can be read through `zinc://run/<run_id>/value/$name`.
+Run values are stored under `values/<name>` paths. Circuitry `$` value names drop the `$` in paths.
+
+```text
+zinc://runs/<run_id>/values/answer
+zinc://runs/<run_id>/parts/answer
+zinc://runs/<run_id>/reasoning/answer
+zinc://runs/<run_id>/artifacts/answer/response/raw
+```
