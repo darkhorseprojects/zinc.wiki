@@ -1,66 +1,84 @@
 # Packages
 
-Zinc packages are local bundles of arbitrary software assets. A package is described by `zinc.pkg.yaml`; asset names are paths in a navigable tree, not Zinc-specific asset types.
+A Zinc package is an arbitrary self-contained software directory described by `zinc.pkg.yaml`.
+
+Zinc stores only the package root in Limbo:
+
+```text
+packages(package, root)
+```
+
+The manifest remains the navigable source of truth. Package internals stay in the package.
 
 ## Manifest
 
 ```yaml
-name: browser
-version: "0.7.0"
-about: Browser-backed assets.
+name: openai-responses
+version: "0.2.0"
+about: OpenAI Responses-shaped model adapter package.
 
-assets:
-  shapes:
-    search_web:
-      path: shapes/search-web.circuitry.yaml
-  adapter:
-    path: bin/browser-harness
-  docs:
-    readme:
-      path: docs/README.md
+source:
+  git: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
+  ref: main
+  path: openai-responses
 
-scripts:
-  setup:
-    linux: scripts/setup
-    macos: scripts/setup
-  check:
-    linux: scripts/check
-    macos: scripts/check
-  remove:
-    linux: scripts/remove
-    macos: scripts/remove
+adapter: adapters/responses.py
+
+shapes:
+  short_answer: shapes/short-answer.circuitry.yaml
+
+config:
+  models: config/zinc.models.yaml
+
+setup:
+  linux: scripts/setup
+check:
+  linux: scripts/check
+remove:
+  linux: scripts/remove
 ```
 
-## Asset references
+## References
 
-Authored YAML uses `alias.path.to.asset`.
+References are manifest paths:
 
-```yaml
-zinc:
-  packages:
-    browser: browser@0.7.0
-
-uses:
-  search:
-    shape: browser.shapes.search_web
+```text
+openai-responses.adapter
+openai-responses.config.models
+openai-responses.shapes.short_answer
 ```
 
-Model config uses the same reference style.
+`shape:` and model `adapter:` decide how the resolved file is used. Dot and slash navigation both walk the package manifest lazily.
 
-```yaml
-models:
-  default: local
-  local:
-    adapter: browser.adapter
+## Package boundary
+
+Packages own:
+
+```text
+adapters
+tools
+providers
+shell behavior
+OS behavior
+setup/check/remove hooks
+package config interpretation
+package request/result shape
 ```
 
-`shape:` and `adapter:` describe how the resolved package file is used. They do not create special package asset classes.
+Zinc owns:
+
+```text
+package root registration
+manifest walking
+config loading
+exact request byte routing
+choice lookup
+fragment storage
+assembly
+```
+
+A package request can be YAML, JSON, argv, a file path, or another byte format. That is the package contract, not a Zinc core schema.
 
 ## Soft dependencies
 
-```yaml
-soft_dependencies:
-  browser: browser-tools@0.1.0
-```
-
-Zinc reports soft dependencies during package inspect and install. References to missing soft dependencies fail when used.
+`soft_dependencies` names Zinc packages. They are resolved when referenced by package behavior or manifest paths.

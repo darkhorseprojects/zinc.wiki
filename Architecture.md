@@ -1,31 +1,74 @@
 # Architecture
 
-Zinc is a host runtime.
+Zinc is a small executor over three boundaries:
+
+```text
+Circuitry draws the shape.
+Packages perform capabilities.
+Limbo is the open fragment fabric.
+Zinc assembles fragments.
+```
 
 ## Boundaries
 
-- CLI commands parse user intent and load settings.
-- Circuitry input is parsed, confirmed, normalized, and materialized into document facts.
-- Runtime planning chooses needed parts from stored value and binding facts.
-- Package resolution maps `alias.path.to.asset` to stored package asset paths.
-- The store records document facts, runs, parts, values, text payloads, actions, action outputs, package installs, and package assets.
+- Circuitry owns language semantics: `takes`, `uses`, `does`, `gives`, bindings, composition, diagnostics, and normalization.
+- Packages own adapters, tools, providers, shells, OS behavior, setup/check/remove hooks, and config interpretation.
+- Zinc resolves package refs, loads config, binds current values, forms exact package requests, chooses fragments, and writes assembly fragments.
+- Limbo stores the visible execution surface.
 
-## Addressing
+## Core fabric
 
-Zinc state is DB-first and path-addressed. Domain tables keep their normal relational shape, and rows that should be navigable carry a `path` column.
-
-Examples:
+The foundational Limbo shape is only:
 
 ```text
-runs.<run_id>.values.answer
-zinc://runs/<run_id>/values/answer
-
-packages.responses.shapes.short_answer
-zinc://packages/responses/shapes/short_answer
+packages(package, root)
+fragments(fragment, target, request, result, time)
+choices(choice, fragment)
+config(key, value)
 ```
 
-Dots and slashes are two views of the same tree. Zinc does not maintain a generic address graph.
+A fragment is completed work:
 
-## Determinism
+```text
+target + request -> result
+```
 
-Parallel workers return result drafts. The parent commits drafts in plan order and serializes database writes.
+Identity is byte identity at the Zinc/package boundary:
+
+```text
+choice   = hash(target + request)
+fragment = hash(target + request + result)
+```
+
+A choice is current memory. It says which fragment answers a target/request pair now.
+
+## Assembly
+
+A substrate or assembly is not a table. It is a fragment:
+
+```text
+target  = zinc.assembly
+request = source path + run args
+result  = assembled output/material
+```
+
+Package work is also a fragment:
+
+```text
+target  = package adapter identity
+request = exact bytes Zinc handed to the package
+result  = exact bytes the package returned
+```
+
+Zinc does not multiply runtime tables around work. Runtime interpretation comes from fragments and choices.
+
+## Execution
+
+`zn run` prepares an assembly fragment and advances it:
+
+```text
+prepare(source, args) -> assembly fragment
+advance(assembly)     -> advanced(path) | complete(result) | waiting
+```
+
+Repeated equivalent package work uses the existing choice. Changed input or instruction material produces a different choice.

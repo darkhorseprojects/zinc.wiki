@@ -1,39 +1,53 @@
 # Runtime
 
-Zinc stores runtime state in Limbo through `limbo-zig`.
+Zinc runtime state is an open Limbo fragment fabric.
 
-The global database lives at `~/.zinc/zinc.db`. A workspace database lives at `<workspace>/.zinc/zinc.db` when Zinc finds a workspace.
+```text
+~/.zinc/zinc.db
+```
+
+The core tables are:
+
+```text
+packages(package, root)
+fragments(fragment, target, request, result, time)
+choices(choice, fragment)
+config(key, value)
+```
 
 ## Run flow
 
-1. Load the input file.
-2. Parse, confirm, and normalize the Circuitry document.
-3. Store document values, parts, bindings, and diagnostics with paths.
-4. Store the run inputs.
-5. Store plan steps.
-6. Execute ready parts.
-7. Commit part values, statuses, reasoning, artifacts, adapter request/response text, and action output as DB rows.
-8. Store final outputs.
+1. Load config.
+2. Resolve package refs from registered package roots and package manifests.
+3. Load and confirm the Circuitry file through `circuitry-zig`.
+4. Prepare an assembly fragment for the source path and run args.
+5. Advance the assembly.
+6. For each ready package boundary, build the exact package input bytes.
+7. Compute `choice = hash(target + request)`.
+8. Use the chosen fragment if one exists.
+9. Otherwise call the package, store `fragment = hash(target + request + result)`, and write the choice.
+10. Complete the assembly with the final result material.
 
-Filesystem files are source material or external-process transport. The database owns run state and trace state.
+## Reuse and adjustment
 
-## Parallel execution
+Repeated equivalent work selects the existing fragment:
 
-```yaml
-runtime:
-  parallel: true
-  max_parallel: 2
+```text
+same target + same request -> same choice -> chosen fragment -> no package call
 ```
 
-Graph-level `zinc.runtime` can override config settings for one document. Workers collect part results. The parent run commits them in plan order.
+Changing input, instruction material, model adapter, params, or package target changes the request or target and therefore changes the choice.
+
+Fragments are durable completed work. Choices are current memory.
 
 ## Values
 
-Run values are stored under `values/<name>` paths. Circuitry `$` value names drop the `$` in paths.
+Values are not a table. Values exist in assembly material and package request/result material.
 
-```text
-zinc://runs/<run_id>/values/answer
-zinc://runs/<run_id>/parts/answer
-zinc://runs/<run_id>/reasoning/answer
-zinc://runs/<run_id>/artifacts/answer/response/raw
-```
+Zinc does not classify payload media or schema in the database. Packages interpret their own request/result bytes.
+
+## Composition
+
+A `shape:` part maps parent values into the child shape, runs child package boundaries, maps child output values back to the parent, and records the child shape work as fragment material too.
+
+Nested structure is material inside assembly/shape fragments, not a separate placement table.

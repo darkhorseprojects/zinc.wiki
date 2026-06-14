@@ -1,30 +1,63 @@
 # Traces and URIs
 
-Zinc records each run as inspectable DB state.
+Zinc's trace is the open Limbo fragment fabric: packages, fragments, choices, and config.
+
+Current surfaces:
 
 ```text
-zinc://runs/<run_id>
-zinc://runs/<run_id>/plan
-zinc://runs/<run_id>/parts/<part_path>
-zinc://runs/<run_id>/values/<value_name>
-zinc://runs/<run_id>/reasoning/<part_path>
-zinc://runs/<run_id>/artifacts/<part_path>/response/raw
-zinc://runs/<run_id>/actions/<seq>/stdout
+zinc://packages
 zinc://packages/<name>
-zinc://packages/<name>/<asset_path>
-zinc://docs/<doc_id>/source
+zinc://packages/<name>/<manifest_path>
+zinc://fragments
+zinc://fragments/<fragment>
+zinc://choices
+zinc://choices/<choice>
+zinc://config
+zinc://config/<key>
 ```
 
-Use:
+Examples:
 
 ```bash
-zn inspect zinc://runs/<run_id>
-zn read zinc://runs/<run_id>/values/answer
+zn inspect zinc://packages
+zn inspect zinc://fragments
+zn inspect zinc://choices
+zn read zinc://packages/openai-responses/config/models
+zn read zinc://fragments/<fragment>
+zn read zinc://choices/<choice>
 ```
 
-Dot notation is the same navigation rendered for prose or tabular contexts:
+## Fragment trace
+
+A fragment records durable completed work:
 
 ```text
-runs.<run_id>.values.answer
-packages.openai-responses.shapes.short_answer
+fragment
+target
+request
+result
+time
 ```
+
+Identity:
+
+```text
+fragment = hash(target + request + result)
+```
+
+## Choice trace
+
+A choice records current memory:
+
+```text
+choice
+fragment
+```
+
+Identity:
+
+```text
+choice = hash(target + request)
+```
+
+Changing a choice changes future assembly while preserving past fragments. Fragments do not need a separate call, run, value, placement, or note table to remain addressable.
