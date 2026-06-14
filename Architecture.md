@@ -1,74 +1,75 @@
-# Architecture
+# Architecture ✦
 
-Zinc is a small executor over three boundaries:
+Zinc sits between Circuitry and package software.
+
+Circuitry confirms shaped YAML. Packages do the work. Zinc keeps the facts about package identity, exact byte work, and current pointers.
+
+## ◌ Shape of the system
 
 ```text
-Circuitry draws the shape.
-Packages perform capabilities.
-Limbo is the open fragment fabric.
-Zinc assembles fragments.
+Circuitry
+  confirms shaped YAML
+  exposes variables and shape facts
+
+Zinc
+  stores exact bytes
+  stores package identity
+  stores heads
+  navigates manifests
+
+Packages
+  define software
+  define settings
+  define their own request/result meanings
 ```
 
-## Boundaries
-
-- Circuitry owns language semantics: `takes`, `uses`, `does`, `gives`, bindings, composition, diagnostics, and normalization.
-- Packages own adapters, tools, providers, shells, OS behavior, setup/check/remove hooks, and config interpretation.
-- Zinc resolves package refs, loads config, binds current values, forms exact package requests, chooses fragments, and writes assembly fragments.
-- Limbo stores the visible execution surface.
-
-## Core fabric
-
-The foundational Limbo shape is only:
+## ✦ The boundary
 
 ```text
-packages(package, root)
+Circuitry confirms the shape
+        │
+        ▼
+Zinc stores exact request bytes
+        │
+        ▼
+Package software runs
+        │
+        ▼
+Zinc stores exact result bytes
+```
+
+Zinc does not interpret the result as a type, a lifecycle, or a native model output.
+
+## ▣ Zinc-owned tables
+
+```text
+packages(package, version, root, source_git, source_ref, source_path)
 fragments(fragment, target, request, result, time)
-choices(choice, fragment)
+heads(head, fragment)
 config(key, value)
 ```
 
-A fragment is completed work:
+## ⟡ Package-owned facts
 
 ```text
-target + request -> result
+software
+settings
+docs
+shapes
+commands
+scripts
 ```
 
-Identity is byte identity at the Zinc/package boundary:
+Those names are just manifest paths unless a package gives them meaning.
 
-```text
-choice   = hash(target + request)
-fragment = hash(target + request + result)
-```
+## ↯ Why the split is useful
 
-A choice is current memory. It says which fragment answers a target/request pair now.
+- Circuitry stays about shape and variable visibility.
+- Zinc stays about exact byte memory and package navigation.
+- Packages stay about their own behavior.
 
-## Assembly
+## ✧ Read next
 
-A substrate or assembly is not a table. It is a fragment:
-
-```text
-target  = zinc.assembly
-request = source path + run args
-result  = assembled output/material
-```
-
-Package work is also a fragment:
-
-```text
-target  = package adapter identity
-request = exact bytes Zinc handed to the package
-result  = exact bytes the package returned
-```
-
-Zinc does not multiply runtime tables around work. Runtime interpretation comes from fragments and choices.
-
-## Execution
-
-`zn run` prepares an assembly fragment and advances it:
-
-```text
-prepare(source, args) -> assembly fragment
-advance(assembly)     -> advanced(path) | complete(result) | waiting
-```
-
-Repeated equivalent package work uses the existing choice. Changed input or instruction material produces a different choice.
+- [Fragments and Heads](https://github.com/darkhorseprojects/zinc/wiki/Fragments-and-Heads)
+- [Packages](https://github.com/darkhorseprojects/zinc/wiki/Packages)
+- [Executor](https://github.com/darkhorseprojects/zinc/wiki/Executor)

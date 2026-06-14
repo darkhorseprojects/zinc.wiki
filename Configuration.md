@@ -1,51 +1,46 @@
-# Configuration
+# Configuration ⌁
 
-Zinc reads workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
+Zinc config is a small ref table.
 
-Configuration is YAML. Model profiles name package adapters and pass package-owned params.
+```text
+config(key, value)
+```
+
+Zinc reads:
+
+```text
+.zinc/config.yaml
+~/.zinc/config.yaml
+```
+
+It does not interpret the YAML as native behavior.
+
+## ◌ Example
 
 ```yaml
-models:
-  default: local-llama
-
-  local-llama:
-    adapter: openai-responses.adapter
-    params:
-      endpoint: http://127.0.0.1:30000
-      endpoint_kind: chat_completions
-      model: local-gemma-4-e4b-it
-      temperature: 0.2
+defaults:
+  run: openai-responses.software.responses
 ```
 
-## Model profiles
+`defaults.run` is an opaque package ref. Zinc does not open it and decide what model, provider, shell, mode, or policy it means. Package software and package settings decide meaning.
 
-A model profile has:
+## ✦ Package-owned settings
 
 ```text
-adapter  package ref or local executable path
-params   package-owned adapter parameters
+openai-responses.settings.models
+unix-bash.settings.defaults
+unix-bash.settings.policy
+powershell.settings.defaults
+powershell.settings.policy
 ```
 
-Zinc does not interpret provider params. It passes them into the exact package request bytes.
+These live in packages unless a human explicitly copies or references them.
 
-## Package refs
+## ▣ Inspect
 
-Package refs walk `zinc.pkg.yaml` lazily:
-
-```text
-openai-responses.adapter
-openai-responses.config.models
-openai-responses.shapes.short_answer
+```bash
+zn inspect zinc://config
+zn read zinc://config/defaults.run
 ```
 
-Installed packages are stored only as:
-
-```text
-packages(package, root)
-```
-
-Version, docs, hooks, config examples, and package paths live in the package manifest and package files.
-
-## Runtime knobs
-
-The fragment fabric does not have runtime parallelism config. `zn run` prepares and advances assembly through fragments and choices. Package behavior belongs to packages.
+`zn config` shows Zinc-maintained config facts. It does not load package-specific behavior.

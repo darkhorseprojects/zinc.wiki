@@ -1,50 +1,74 @@
-# Shapes
+# Shapes ⌁
 
-Zinc runs Circuitry shape files and nested shape parts.
+Circuitry owns shapes. Zinc stores exact shape bytes and uses confirmed shape facts to walk a run.
 
-Circuitry owns shape semantics:
+```yaml
+circuitry: "0.7.1"
+name: cited answer
+
+takes:
+  - $question
+  - $notes
+
+uses:
+  answer:
+    takes:
+      question: $question
+      notes: $notes
+    does: |
+      Answer from the notes and cite lines.
+    gives:
+      answer: $answer
+      citations: $citations
+
+gives:
+  - $answer
+  - $citations
+```
+
+## ◌ Variable visibility
 
 ```text
-takes
-uses
-does
-gives
-bindings
-composition
-diagnostics
-normalized material
+$question  visible across a shape boundary
+question   local name inside this shape or part
 ```
 
-Zinc consumes normalized material from `circuitry-zig` and stores it as fragment material. Zinc should not reconstruct Circuitry semantics from partial structs.
+A part receives only the values its local `takes` names.
 
-## Local shape part
+## ✦ Zinc's role
+
+Zinc:
+
+```text
+stores raw shape bytes
+confirms the shape
+walks uses
+stores package request bytes
+stores package result bytes
+```
+
+Zinc stores raw shape bytes, package request bytes, and package result bytes. It does not impose JSON, universal types, type labels, or package semantics on shape bytes.
+
+## ▣ Package software
+
+A part without `shape` names package software:
 
 ```yaml
-uses:
-  answer:
-    shape: ./parts/short-answer.circuitry.yaml
-    takes:
-      question: $question
-    gives:
-      answer: $answer
+uses.answer:
+  run: openai-responses.software.responses
+  takes:
+    question: $question
+  gives:
+    answer: $answer
 ```
 
-## Package shape part
+A part with `shape` names another Circuitry file:
 
 ```yaml
-uses:
-  answer:
-    shape: openai-responses.shapes.short_answer
-    takes:
-      question: $question
-    gives:
-      answer: $answer
+uses.search:
+  shape: ./search-web.circuitry.yaml
+  takes:
+    query: $question
+  gives:
+    sources: $sources
 ```
-
-Package shape refs are manifest paths. Zinc resolves the package root, walks `zinc.pkg.yaml`, and reads the target file.
-
-## Nested execution
-
-Nested shapes receive only values named in the parent part's local `takes` and return only values wired by the parent part's local `gives`.
-
-Nested shape work is remembered as fragments. It is not a separate run table.

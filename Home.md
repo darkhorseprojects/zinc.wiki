@@ -1,58 +1,79 @@
-# Zinc
+# Zinc ✦
 
-Zinc runs `.circuitry.yaml` systems through package capabilities.
+Zinc is the small memory and navigation layer for this stack.
 
-```text
-Circuitry describes the system.
-Packages perform capabilities.
-Zinc coordinates execution.
-Limbo stores the open fragment fabric.
-```
-
-Current Zinc release: `v0.7.0`.
-
-## Core commands
-
-```bash
-zn run <shape> [name=value ...]
-zn inspect <uri-or-file>
-zn read <uri-or-file>
-zn pkg install <package-dir> [--global|--workspace]
-zn pkg list
-zn pkg check <name>
-zn pkg update <name|--all> [--check]
-zn pkg remove <name>
-zn config
-zn update --check
-zn update
-```
-
-## Runtime fabric
-
-Zinc keeps only four foundational relations in Limbo:
+It stores exact byte work, keeps package identity facts, and moves the current pointer for a target/request pair.
 
 ```text
-packages(package, root)
+Circuitry confirms shaped YAML
+        │
+        ▼
+Zinc forms exact package request bytes
+        │
+        ▼
+Package software does the work
+        │
+        ▼
+Zinc stores result bytes as a fragment
+        │
+        ▼
+The head moves to that fragment
+```
+
+## ◌ What this wiki is for
+
+This wiki is a boundary guide.
+
+It explains what Zinc owns, what it does not own, and how the pieces fit together.
+
+## ✦ Core idea
+
+Zinc does not try to understand every kind of software.
+
+It remembers the work that was done.
+
+```text
+target + request + result
+```
+
+That is the whole point.
+
+## ▣ Official terms
+
+| Term | Meaning |
+| --- | --- |
+| **fragment** | Exact byte work for a target, request, and result. |
+| **head** | The current pointer for a target/request pair. |
+| **package** | A directory with a manifest and its own files. |
+| **config** | Opaque key/value facts Zinc stores for itself. |
+| **manifest** | The package file Zinc reads to find paths inside the package. |
+
+## ⟡ Zinc-owned facts
+
+```text
+packages(package, version, root, source_git, source_ref, source_path)
 fragments(fragment, target, request, result, time)
-choices(choice, fragment)
+heads(head, fragment)
 config(key, value)
 ```
 
-A fragment is completed work. A choice points from exact request identity to the fragment currently chosen for that request.
+## ↯ Zinc does not own
 
-```text
-choice   = hash(target + request)
-fragment = hash(target + request + result)
-```
+- shell behavior
+- provider behavior
+- model behavior
+- package internals
+- package policy rules
+- type systems
+- lifecycle states
+- JSON as a required output
 
-## Inspectable surfaces
+Those belong to packages.
 
-```bash
-zn inspect zinc://packages
-zn inspect zinc://fragments
-zn inspect zinc://choices
-zn inspect zinc://config
-zn read zinc://packages/openai-responses/config/models
-```
+## ✧ What to read next
 
-No separate run board or watch mode is needed. Watchability comes from the open Limbo records.
+- [Architecture](https://github.com/darkhorseprojects/zinc/wiki/Architecture)
+- [Fragments and Heads](https://github.com/darkhorseprojects/zinc/wiki/Fragments-and-Heads)
+- [Packages](https://github.com/darkhorseprojects/zinc/wiki/Packages)
+- [Executor](https://github.com/darkhorseprojects/zinc/wiki/Executor)
+- [URI Reference](https://github.com/darkhorseprojects/zinc/wiki/URI-Reference)

@@ -1,100 +1,103 @@
-# Packages
+# Packages ▣
 
-A Zinc package is an arbitrary self-contained software directory described by `zinc.pkg.yaml`.
-
-Zinc stores only the package root in Limbo:
+A package is a self-contained directory with a manifest.
 
 ```text
-packages(package, root)
+my-package/
+  zinc.pkg.yaml
+  software/
+  settings/
+  shapes/
+  docs/
 ```
 
-The manifest remains the navigable source of truth. Package internals stay in the package.
+Zinc records package identity and root. It does not catalog the package internals.
 
-## Manifest
+## ◌ What Zinc records
+
+```text
+name
+version
+root
+source.git
+source.ref
+source.path
+```
+
+Those are the package facts Zinc keeps.
+
+## ✦ What the package owns
+
+```text
+software
+settings
+docs
+shapes
+commands
+scripts
+```
+
+Those are package-owned paths.
+
+Zinc does not give them native meaning.
+
+## ▣ Example manifest
 
 ```yaml
-name: openai-responses
-version: "0.2.0"
-about: OpenAI Responses-shaped model adapter package.
+name: unix-bash
+version: "0.1.0"
+about: Unix Bash command package.
 
 source:
   git: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
-  ref: main
-  path: openai-responses
+  ref: unix-bash-v0.1.0
+  path: unix-bash
 
-adapter: adapters/responses.py
+software:
+  run: software/run.py
 
-shapes:
-  short_answer: shapes/short-answer.circuitry.yaml
+settings:
+  defaults: settings/defaults.yaml
+  policy: settings/policy.yaml
 
-config:
-  models: config/zinc.models.yaml
-
-setup:
-  linux: scripts/setup
-check:
-  linux: scripts/check
-remove:
-  linux: scripts/remove
+docs:
+  readme: docs/README.md
 ```
 
-## References
-
-References are manifest paths:
+## ⟡ Navigation
 
 ```text
-openai-responses.adapter
-openai-responses.config.models
-openai-responses.shapes.short_answer
+zinc://packages/<package>/manifest/<path>
+zinc://packages/<package>/files/<relative/path>
 ```
 
-`shape:` and model `adapter:` decide how the resolved file is used. Dot and slash navigation both walk the package manifest lazily.
+Examples:
 
-## Package boundary
-
-Packages own:
-
-```text
-adapters
-tools
-providers
-shell behavior
-OS behavior
-setup/check/remove hooks
-package config interpretation
-package request/result shape
+```bash
+zn read zinc://packages/unix-bash/manifest/software/run
+zn read zinc://packages/unix-bash/files/software/run.py
 ```
 
-Zinc owns:
+`manifest/<path>` reads a manifest node.
+`files/<relative/path>` reads a package file.
 
-```text
-package root registration
-manifest walking
-config loading
-exact request byte routing
-choice lookup
-fragment storage
-assembly
+Zinc does not guess that every manifest string is a file path.
+
+## ↯ Commands
+
+```bash
+zn pkg install <package-dir> [--global|--workspace]
+zn pkg remove <name>
+zn pkg list
+zn pkg check <name>
+zn pkg update <name|--all> [--check]
 ```
 
-A package request can be YAML, JSON, argv, a file path, or another byte format. That is the package contract, not a Zinc core schema.
+Install and remove stay easy.
 
-## Releases
+Zinc does not silently run package setup, check, or remove code.
 
-Package repositories can contain many independently versioned packages. Tags should be package-scoped:
+## ✧ Read next
 
-```text
-<package-name>-v<package-version>
-```
-
-Example:
-
-```text
-openai-responses-v0.2.0
-```
-
-A release should validate that the tag package and version match `zinc.pkg.yaml`, run package checks, and attach a package archive plus checksum.
-
-## Soft dependencies
-
-`soft_dependencies` names Zinc packages. They are resolved when referenced by package behavior or manifest paths.
+- [Package Software](https://github.com/darkhorseprojects/zinc/wiki/Package-Software)
+- [Manifest Navigation](https://github.com/darkhorseprojects/zinc/wiki/Manifest-Navigation)

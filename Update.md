@@ -1,26 +1,25 @@
-# Update
+# Update ↯
 
-Check the installed and latest versions:
+Zinc self-update is an external package update flow.
 
 ```bash
 zn update --check
-```
-
-Update the current binary:
-
-```bash
 zn update
 ```
 
-The update command prints stage-based progress:
-
 ```text
-Zinc update
-  current -> latest
-
-  resolve   [########################] 100% latest
-  download  [########################] 100% zn-x86_64-linux
-  verify    [########################] 100% sha256
-  prepare   [########################] 100% permissions
-  install   [########################] 100% binary
+current Zinc package
+        │
+        ▼
+check newer package ref
+        │
+        ▼
+install package
+        │
+        ▼
+move Zinc head
 ```
+
+`update --check` reports whether a newer Zinc package is available. `update` installs it into the global package root and moves the Zinc head to the new package.
+
+Zinc does not reinterpret package internals during update. Package behavior stays in the package.
