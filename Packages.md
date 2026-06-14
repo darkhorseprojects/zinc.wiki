@@ -79,6 +79,22 @@ assembly
 
 A package request can be YAML, JSON, argv, a file path, or another byte format. That is the package contract, not a Zinc core schema.
 
+## Releases
+
+Package repositories can contain many independently versioned packages. Tags should be package-scoped:
+
+```text
+<package-name>-v<package-version>
+```
+
+Example:
+
+```text
+openai-responses-v0.2.0
+```
+
+A release should validate that the tag package and version match `zinc.pkg.yaml`, run package checks, and attach a package archive plus checksum.
+
 ## Soft dependencies
 
 `soft_dependencies` names Zinc packages. They are resolved when referenced by package behavior or manifest paths.

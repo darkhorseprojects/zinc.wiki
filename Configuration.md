@@ -2,19 +2,14 @@
 
 Zinc reads workspace `.zinc/config.yaml` and global `~/.zinc/config.yaml`.
 
+Configuration is YAML. Model profiles name package adapters and pass package-owned params.
+
 ```yaml
-packages:
-  responses: openai-responses@0.1.8
-
-runtime:
-  parallel: true
-  max_parallel: 2
-
 models:
   default: local-llama
 
   local-llama:
-    adapter: responses.adapter
+    adapter: openai-responses.adapter
     params:
       endpoint: http://127.0.0.1:30000
       endpoint_kind: chat_completions
@@ -22,8 +17,35 @@ models:
       temperature: 0.2
 ```
 
-`max_parallel: 0` uses the host CPU count.
+## Model profiles
 
-A Circuitry document can include `zinc.runtime` for sparse run-specific overrides. Package inclusions stay with the document when the document needs package assets.
+A model profile has:
 
-A model preset names an adapter asset and passes params to it. The adapter receives the part name, params, instructions, typed inputs, and expected outputs.
+```text
+adapter  package ref or local executable path
+params   package-owned adapter parameters
+```
+
+Zinc does not interpret provider params. It passes them into the exact package request bytes.
+
+## Package refs
+
+Package refs walk `zinc.pkg.yaml` lazily:
+
+```text
+openai-responses.adapter
+openai-responses.config.models
+openai-responses.shapes.short_answer
+```
+
+Installed packages are stored only as:
+
+```text
+packages(package, root)
+```
+
+Version, docs, hooks, config examples, and package paths live in the package manifest and package files.
+
+## Runtime knobs
+
+The fragment fabric does not have runtime parallelism config. `zn run` prepares and advances assembly through fragments and choices. Package behavior belongs to packages.
