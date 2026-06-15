@@ -1,17 +1,6 @@
 # Packages
 
-A package is a directory with `zinc.pkg.yaml`.
-
-## Recorded facts
-
-| Fact | Purpose |
-| --- | --- |
-| `name` | Package identity. |
-| `version` | Package version. |
-| `root` | Installed root path. |
-| `source.git` | Source repository, when installed from source. |
-| `source.ref` | Source ref, such as a package release tag. |
-| `source.path` | Path inside the source repository. |
+A package is a directory with a `zinc.pkg.yaml` manifest file.
 
 ## Manifest
 
@@ -38,8 +27,29 @@ docs:
   readme: docs/README.md
 ```
 
-Zinc treats manifest paths as navigation data. Package software, settings, shapes, scripts, and docs belong to the package.
+## Recorded facts
+
+Zinc records enough to locate a package and read its manifest:
+
+| Field | Purpose |
+| --- | --- |
+| `name` | Package identifier. |
+| `version` | Package version string. |
+| `root` | Installed path on disk. |
+| `source.git` | Source repository URL. |
+| `source.ref` | Source git ref. |
+| `source.path` | Path within the source repository. |
+
+## Managing packages
+
+```bash
+zn pkg install ./openai-responses --global
+zn pkg list
+zn pkg check openai-responses
+zn pkg update openai-responses
+zn pkg remove openai-responses
+```
 
 ## Boundary note
 
-Zinc records enough to find a package and read its manifest. The package owns the rest.
+Zinc records enough to find a package and read its manifest. The package owns software behavior, settings interpretation, and output schemas.

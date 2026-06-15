@@ -14,7 +14,7 @@ Zinc stores those bytes as a fragment
 ```yaml
 shape:
   path: examples/local-llama-answer.circuitry.yaml
-  circuitry: "0.7.1"
+  circuitry: "0.7.4"
   name: local llama answer
   takes:
     - $question

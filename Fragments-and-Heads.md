@@ -1,31 +1,42 @@
 # Fragments and Heads
 
-Zinc stores exact byte work as fragments and points heads at those fragments.
+Zinc stores exact work bytes as fragments and tracks where each target currently points with heads.
 
 ## Terms
 
 | Term | Meaning |
 | --- | --- |
-| `target` | The thing being advanced, such as a shape path or package shape reference. |
-| `request` | Exact request bytes for one advance step. |
-| `result` | Exact result bytes returned by package software. |
-| `fragment` | Stored target, request, result, and time. |
-| `head` | Current fragment pointer for a target/request identity. |
+| **target** | The shape path and input identity. |
+| **request** | The exact bytes sent to package software. |
+| **result** | The exact bytes returned by package software. |
+| **fragment** | An immutable record of one unit of work: target + request + result + time. |
+| **head** | A mutable pointer from a target/request identity to its current fragment. |
 
 ## Identities
 
 ```text
-head = hash(target + request)
+head     = hash(target + request)
 fragment = hash(target + request + result)
 ```
 
-## Store shape
+A head answers: *where does this target/request currently point?*
+
+A fragment answers: *what exact bytes were used and returned for this work?*
+
+## Storage
 
 ```text
-heads(head, fragment)
 fragments(fragment, target, request, result, time)
+heads(head, fragment)
+```
+
+## Inspecting
+
+```bash
+zn inspect zinc://fragments
+zn inspect zinc://heads
 ```
 
 ## Boundary note
 
-A head answers where a target/request currently points. A fragment answers what exact bytes were used and returned.
+Zinc stores byte-exact records. It does not interpret request or result content — that belongs to the package.

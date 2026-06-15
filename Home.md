@@ -2,7 +2,7 @@
 
 Zinc stores package facts, exact work bytes, and current pointers.
 
-It sits over Limbo and works with Circuitry and packages:
+It sits over [Limbo](https://github.com/darkhorseprojects/limbo-zig) and works with [Circuitry](https://github.com/darkhorseprojects/circuitry) and packages:
 
 | Layer | Responsibility |
 | --- | --- |
@@ -13,16 +13,16 @@ It sits over Limbo and works with Circuitry and packages:
 
 ## Main pages
 
-| Page | Purpose |
+| Page | Use it for |
 | --- | --- |
-| [Architecture](Architecture.md) | Boundary between Zinc, Circuitry, packages, and Limbo. |
-| [Fragments and Heads](Fragments-and-Heads.md) | Exact byte records and current pointers. |
-| [Packages](Packages.md) | Package identity, roots, and manifest navigation. |
-| [Package Software](Package-Software.md) | Package request and result boundary. |
-| [Shapes](Shapes.md) | Raw shape bytes and confirmed shape facts. |
-| [Executor](Executor.md) | How `zn run` advances work. |
-| [URI Reference](URI-Reference.md) | `zinc://` read paths. |
-| [Update](Update.md) | Zinc self-update. |
+| [Architecture](Architecture) | How the layers fit together. |
+| [Fragments and Heads](Fragments-and-Heads) | What Zinc stores and why. |
+| [Packages](Packages) | Package identity and manifest facts. |
+| [Package Software](Package-Software) | How packages run through a file boundary. |
+| [Shapes](Shapes) | How Zinc stores and confirms shape files. |
+| [Executor](Executor) | The run loop that advances work. |
+| [URI Reference](URI-Reference) | `zinc://` paths for reading store and package facts. |
+| [Update](Update) | Checking for and applying Zinc updates. |
 
 ## Boundary
 
