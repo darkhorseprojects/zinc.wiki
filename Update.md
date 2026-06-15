@@ -7,10 +7,4 @@ zn update --check
 zn update
 ```
 
-## Why this design exists
-
-Zinc is a small core. Self-update keeps installation and maintenance simple without requiring package managers to understand Zinc internals.
-
-## Design reason
-
-Update behavior belongs to Zinc because it changes the Zinc binary. Package behavior belongs to packages.
+Update behavior changes the Zinc binary, so it belongs to Zinc. Package behavior belongs to packages.

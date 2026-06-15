@@ -2,21 +2,19 @@
 
 Zinc stores raw shape bytes and uses Circuitry to confirm shape facts.
 
-A Circuitry file is YAML. Zinc does not require JSON, universal values, type labels, or package-specific output formats.
+## Stored bytes
 
-## Shape bytes
+A run stores:
 
-When Zinc runs a shape, it stores:
+- shape file bytes as request bytes
+- package result bytes as result bytes
+- fragment identity for that exact work
 
-- the shape file bytes as request bytes
-- the package result bytes as result bytes
-- the fragment identity for that exact work
-
-## Confirmed shape facts
+## Confirmed facts
 
 Circuitry can confirm:
 
-- the format field
+- format field
 - required shape fields
 - visible values requested by the shape
 - visible values produced by the shape
@@ -25,14 +23,6 @@ Circuitry can confirm:
 - duplicate producers
 - cycles in the value flow
 
-Zinc stores the raw bytes and uses those facts to build package requests.
+## Boundary note
 
-## Why this design exists
-
-Shape syntax and variable visibility belong to Circuitry. Zinc should not reinterpret those facts as package behavior.
-
-Keeping the bytes intact makes inspection straightforward: the same file that was confirmed is the same file Zinc stored.
-
-## Design reason
-
-Circuitry confirms shaped YAML. Zinc stores exact bytes and package request facts.
+Circuitry confirms shaped YAML. Zinc stores exact bytes and uses shape facts to build package requests.

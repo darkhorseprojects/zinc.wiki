@@ -1,8 +1,6 @@
 # Executor
 
-Zinc advances work through package software.
-
-The executor does not maintain a separate lifecycle table. It prepares a fragment, advances it by running package software, and stores the resulting fragment.
+Zinc advances work by running package software.
 
 ## Flow
 
@@ -11,7 +9,7 @@ prepare(source, args) -> assembly_fragment
 advance(assembly_fragment) -> assembly_fragment
 ```
 
-If an advance step cannot move, it returns an error. It does not return a fake progress value.
+If an advance step cannot move, it returns an error.
 
 ## Run loop
 
@@ -27,12 +25,6 @@ move head
 repeat while more parts remain
 ```
 
-## Why this design exists
+## Boundary note
 
-A small executor is easier to inspect than a progress table with many named steps.
-
-Zinc does not need fake lifecycle words. It only needs to know whether the next package software call can move the work forward.
-
-## Design reason
-
-Advance either moves the fragment or returns an error. Completion is detected from result bytes, not from a progress field.
+Advance either moves the fragment or returns an error. Completion is detected from result bytes.

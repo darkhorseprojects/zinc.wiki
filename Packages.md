@@ -1,10 +1,8 @@
 # Packages
 
-A package is a directory with a `zinc.pkg.yaml` manifest.
+A package is a directory with `zinc.pkg.yaml`.
 
-Zinc records package identity and roots. It does not catalog every package file into its database. Package files are read from the package root when requested.
-
-## Package facts Zinc records
+## Recorded facts
 
 | Fact | Purpose |
 | --- | --- |
@@ -15,9 +13,7 @@ Zinc records package identity and roots. It does not catalog every package file 
 | `source.ref` | Source ref, such as a package release tag. |
 | `source.path` | Path inside the source repository. |
 
-## Package manifest
-
-The manifest is package-owned YAML.
+## Manifest
 
 ```yaml
 name: openai-responses
@@ -42,14 +38,8 @@ docs:
   readme: docs/README.md
 ```
 
-Zinc treats `software`, `shapes`, `settings`, and `docs` as manifest navigation paths. It does not assign special behavior to those keys.
+Zinc treats manifest paths as navigation data. Package software, settings, shapes, scripts, and docs belong to the package.
 
-## Why this design exists
+## Boundary note
 
-Package internals vary by package. One package may contain Python software, another may contain shell settings, and another may contain documentation only.
-
-Zinc keeps package installation easy while staying neutral about package internals.
-
-## Design reason
-
-Zinc records enough to find a package and navigate its manifest. The package owns the rest.
+Zinc records enough to find a package and read its manifest. The package owns the rest.

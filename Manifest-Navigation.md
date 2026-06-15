@@ -1,6 +1,6 @@
 # Manifest Navigation
 
-Zinc can read package manifests and package files through `zinc://` paths.
+Zinc reads package manifests and package files through `zinc://` paths.
 
 ## Package facts
 
@@ -24,12 +24,6 @@ zn read zinc://packages/openai-responses/files/software/responses.py
 
 This reads the file from the installed package root.
 
-## Why this design exists
+## Boundary note
 
-Package files should be easy to inspect without copying them into Zinc's database.
-
-Zinc records the package root and manifest facts, then reads files from the package when asked.
-
-## Design reason
-
-Manifest navigation keeps package inspection simple and direct.
+Zinc records the package root and manifest facts. Files are read from the package when requested.

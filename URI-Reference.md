@@ -34,11 +34,3 @@ Example:
 ```text
 zinc://packages/openai-responses/files/software/responses.py
 ```
-
-## Why this design exists
-
-A small URI surface is easier to remember than a large command-specific API.
-
-## Design reason
-
-`zinc://` paths expose store facts and package navigation without importing package internals.

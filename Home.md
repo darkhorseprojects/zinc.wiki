@@ -1,41 +1,38 @@
 # Home
 
-Zinc is a small memory and navigation layer for shaped work.
+Zinc stores package facts, exact work bytes, and current pointers.
 
-It stores package identity, package roots, exact request and result bytes, current heads, and opaque configuration values. Zinc does not interpret package behavior. Packages decide what their software, settings, models, scripts, and documents mean.
+It sits over Limbo and works with Circuitry and packages:
 
-## What Zinc is for
-
-Use Zinc when you want a stable record of work without making the core responsible for every kind of software behavior.
-
-- Remember which packages are installed.
-- Read package manifests and files by URI.
-- Store exact request and result bytes as fragments.
-- Move a target/request head to the fragment that produced the result.
-- Keep configuration values opaque.
-- Run package software through a simple file-based request boundary.
-
-## What Zinc is not for
-
-Zinc is not a package execution layer, model execution layer, shell layer, policy engine, or output type system.
-
-That is intentional. Package behavior changes often and varies by provider, platform, and human preference. Zinc stays small by remembering facts and moving pointers instead of owning package semantics.
+| Layer | Responsibility |
+| --- | --- |
+| Circuitry | Confirms shaped YAML and variable flow. |
+| Zinc | Stores package facts, fragments, heads, and config. |
+| Packages | Provide software, settings, shapes, scripts, and docs. |
+| Limbo | Stores rows and bytes. |
 
 ## Main pages
 
-| Page | Use it for |
+| Page | Purpose |
 | --- | --- |
-| [Architecture](Architecture.md) | How Zinc fits with Circuitry, packages, and Limbo. |
+| [Architecture](Architecture.md) | Boundary between Zinc, Circuitry, packages, and Limbo. |
 | [Fragments and Heads](Fragments-and-Heads.md) | Exact byte records and current pointers. |
-| [Packages](Packages.md) | Package identity, manifests, and installation facts. |
-| [Package Software](Package-Software.md) | How Zinc runs package software without owning its behavior. |
-| [Shapes](Shapes.md) | How Circuitry shape bytes are stored and used. |
+| [Packages](Packages.md) | Package identity, roots, and manifest navigation. |
+| [Package Software](Package-Software.md) | Package request and result boundary. |
+| [Shapes](Shapes.md) | Raw shape bytes and confirmed shape facts. |
 | [Executor](Executor.md) | How `zn run` advances work. |
 | [URI Reference](URI-Reference.md) | `zinc://` read paths. |
-| [Update](Update.md) | Zinc self-update behavior. |
+| [Update](Update.md) | Zinc self-update. |
 
-## Design reason
+## Boundary
 
-Zinc's strongest opinion is also its smallest: remember exact bytes and move heads.
+Zinc remembers:
 
-That keeps the core understandable. A fragment is a record of one piece of work. A head is the current pointer for a target and request. Packages interpret bytes however they need.
+- package name, version, root, and source facts
+- raw shape bytes
+- package request bytes
+- package result bytes
+- fragment and head identities
+- opaque config values
+
+Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or output schemas.

@@ -2,28 +2,22 @@
 
 Zinc reads opaque configuration values.
 
-Configuration files are read from:
+## Locations
 
 ```text
 .zinc/config.yaml
 ~/.zinc/config.yaml
 ```
 
-## Common configuration
+## Example
 
 ```yaml
 defaults:
   run: openai-responses.software.responses
 ```
 
-The value is a package reference. Zinc does not interpret it as shell behavior, model behavior, provider behavior, or package policy.
+The value is a package reference. Package software and package settings decide what it means.
 
-## Why this design exists
-
-Configuration should help Zinc find a package reference without forcing Zinc to understand every package setting.
-
-Package settings belong in packages. Zinc keeps its own configuration small and opaque.
-
-## Design reason
+## Boundary note
 
 Zinc stores configuration values. Packages decide what their settings mean.
