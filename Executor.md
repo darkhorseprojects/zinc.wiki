@@ -1,73 +1,38 @@
-# Executor ↯
+# Executor
 
-Zinc advances one fragment at a time.
+Zinc advances work through package software.
 
-## ◌ Contract
+The executor does not maintain a separate lifecycle table. It prepares a fragment, advances it by running package software, and stores the resulting fragment.
+
+## Flow
 
 ```text
 prepare(source, args) -> assembly_fragment
 advance(assembly_fragment) -> assembly_fragment
 ```
 
-`advance` returns a new assembly fragment when it moves. If it cannot move, it errors.
+If an advance step cannot move, it returns an error. It does not return a fake progress value.
 
-## ✦ Prepare
+## Run loop
 
-`prepare` stores source and args as an assembly fragment.
-
-```text
-target: zinc.assembly
-request:
-  source: examples/answer.circuitry.yaml
-  args: [question="what is zinc?"]
-result:
-  source: examples/answer.circuitry.yaml
-```
-
-## ▣ Advance
-
-`advance` loads the assembly fragment and walks Circuitry `uses`.
+`zn run` loops until the assembly fragment contains final result bytes.
 
 ```text
-assembly fragment
-      │
-      ▼
+read shape
 confirm shape
-      │
-      ▼
-for each use ─► package request bytes ─► head lookup
-                                      │
-                                      ├─ hit: apply stored result
-                                      │
-                                      └─ miss: run package software
-                                               │
-                                               ▼
-                                         store fragment
-                                         move head
-                                         apply outputs
+prepare request
+run package software
+store result
+move head
+repeat while more parts remain
 ```
 
-## ⟡ Package request
+## Why this design exists
 
-A package request is YAML bytes:
+A small executor is easier to inspect than a progress table with many named steps.
 
-```yaml
-run: openai-responses.software.responses
-part: answer
-part_yaml: |
-  does: |
-    Answer in one short sentence.
-  gives:
-    answer: answer
-takes:
-  question: |
-    What is Zinc?
-gives:
-  answer: answer
-```
+Zinc does not need fake lifecycle words. It only needs to know whether the next package software call can move the work forward.
 
-Zinc sends a request file path to the resolved program.
+## Design reason
 
-## ↯ Completion
-
-Zinc does not use execution-state words in its API. `advance` returns a new assembly fragment when it moves. If it cannot move, it errors. `zn run` loops until the assembly fragment contains final result bytes.
+Advance either moves the fragment or returns an error. Completion is detected from result bytes, not from a progress field.

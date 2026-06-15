@@ -1,25 +1,16 @@
-# Update ↯
+# Update
 
-Zinc self-update is an external package update flow.
+Zinc can check for and apply updates to itself.
 
 ```bash
 zn update --check
 zn update
 ```
 
-```text
-current Zinc package
-        │
-        ▼
-check newer package ref
-        │
-        ▼
-install package
-        │
-        ▼
-move Zinc head
-```
+## Why this design exists
 
-`update --check` reports whether a newer Zinc package is available. `update` installs it into the global package root and moves the Zinc head to the new package.
+Zinc is a small core. Self-update keeps installation and maintenance simple without requiring package managers to understand Zinc internals.
 
-Zinc does not reinterpret package internals during update. Package behavior stays in the package.
+## Design reason
+
+Update behavior belongs to Zinc because it changes the Zinc binary. Package behavior belongs to packages.

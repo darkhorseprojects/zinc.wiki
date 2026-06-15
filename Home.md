@@ -1,79 +1,41 @@
-# Zinc ✦
+# Home
 
-Zinc is the small memory and navigation layer for this stack.
+Zinc is a small memory and navigation layer for shaped work.
 
-It stores exact byte work, keeps package identity facts, and moves the current pointer for a target/request pair.
+It stores package identity, package roots, exact request and result bytes, current heads, and opaque configuration values. Zinc does not interpret package behavior. Packages decide what their software, settings, models, scripts, and documents mean.
 
-```text
-Circuitry confirms shaped YAML
-        │
-        ▼
-Zinc forms exact package request bytes
-        │
-        ▼
-Package software does the work
-        │
-        ▼
-Zinc stores result bytes as a fragment
-        │
-        ▼
-The head moves to that fragment
-```
+## What Zinc is for
 
-## ◌ What this wiki is for
+Use Zinc when you want a stable record of work without making the core responsible for every kind of software behavior.
 
-This wiki is a boundary guide.
+- Remember which packages are installed.
+- Read package manifests and files by URI.
+- Store exact request and result bytes as fragments.
+- Move a target/request head to the fragment that produced the result.
+- Keep configuration values opaque.
+- Run package software through a simple file-based request boundary.
 
-It explains what Zinc owns, what it does not own, and how the pieces fit together.
+## What Zinc is not for
 
-## ✦ Core idea
+Zinc is not a package execution layer, model execution layer, shell layer, policy engine, or output type system.
 
-Zinc does not try to understand every kind of software.
+That is intentional. Package behavior changes often and varies by provider, platform, and human preference. Zinc stays small by remembering facts and moving pointers instead of owning package semantics.
 
-It remembers the work that was done.
+## Main pages
 
-```text
-target + request + result
-```
-
-That is the whole point.
-
-## ▣ Official terms
-
-| Term | Meaning |
+| Page | Use it for |
 | --- | --- |
-| **fragment** | Exact byte work for a target, request, and result. |
-| **head** | The current pointer for a target/request pair. |
-| **package** | A directory with a manifest and its own files. |
-| **config** | Opaque key/value facts Zinc stores for itself. |
-| **manifest** | The package file Zinc reads to find paths inside the package. |
+| [Architecture](Architecture.md) | How Zinc fits with Circuitry, packages, and Limbo. |
+| [Fragments and Heads](Fragments-and-Heads.md) | Exact byte records and current pointers. |
+| [Packages](Packages.md) | Package identity, manifests, and installation facts. |
+| [Package Software](Package-Software.md) | How Zinc runs package software without owning its behavior. |
+| [Shapes](Shapes.md) | How Circuitry shape bytes are stored and used. |
+| [Executor](Executor.md) | How `zn run` advances work. |
+| [URI Reference](URI-Reference.md) | `zinc://` read paths. |
+| [Update](Update.md) | Zinc self-update behavior. |
 
-## ⟡ Zinc-owned facts
+## Design reason
 
-```text
-packages(package, version, root, source_git, source_ref, source_path)
-fragments(fragment, target, request, result, time)
-heads(head, fragment)
-config(key, value)
-```
+Zinc's strongest opinion is also its smallest: remember exact bytes and move heads.
 
-## ↯ Zinc does not own
-
-- shell behavior
-- provider behavior
-- model behavior
-- package internals
-- package policy rules
-- type systems
-- lifecycle states
-- JSON as a required output
-
-Those belong to packages.
-
-## ✧ What to read next
-
-- [Architecture](https://github.com/darkhorseprojects/zinc/wiki/Architecture)
-- [Fragments and Heads](https://github.com/darkhorseprojects/zinc/wiki/Fragments-and-Heads)
-- [Packages](https://github.com/darkhorseprojects/zinc/wiki/Packages)
-- [Executor](https://github.com/darkhorseprojects/zinc/wiki/Executor)
-- [URI Reference](https://github.com/darkhorseprojects/zinc/wiki/URI-Reference)
+That keeps the core understandable. A fragment is a record of one piece of work. A head is the current pointer for a target and request. Packages interpret bytes however they need.

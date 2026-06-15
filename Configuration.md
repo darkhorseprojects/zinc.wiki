@@ -1,46 +1,29 @@
-# Configuration ⌁
+# Configuration
 
-Zinc config is a small ref table.
+Zinc reads opaque configuration values.
 
-```text
-config(key, value)
-```
-
-Zinc reads:
+Configuration files are read from:
 
 ```text
 .zinc/config.yaml
 ~/.zinc/config.yaml
 ```
 
-It does not interpret the YAML as native behavior.
-
-## ◌ Example
+## Common configuration
 
 ```yaml
 defaults:
   run: openai-responses.software.responses
 ```
 
-`defaults.run` is an opaque package ref. Zinc does not open it and decide what model, provider, shell, mode, or policy it means. Package software and package settings decide meaning.
+The value is a package reference. Zinc does not interpret it as shell behavior, model behavior, provider behavior, or package policy.
 
-## ✦ Package-owned settings
+## Why this design exists
 
-```text
-openai-responses.settings.models
-unix-bash.settings.defaults
-unix-bash.settings.policy
-powershell.settings.defaults
-powershell.settings.policy
-```
+Configuration should help Zinc find a package reference without forcing Zinc to understand every package setting.
 
-These live in packages unless a human explicitly copies or references them.
+Package settings belong in packages. Zinc keeps its own configuration small and opaque.
 
-## ▣ Inspect
+## Design reason
 
-```bash
-zn inspect zinc://config
-zn read zinc://config/defaults.run
-```
-
-`zn config` shows Zinc-maintained config facts. It does not load package-specific behavior.
+Zinc stores configuration values. Packages decide what their settings mean.

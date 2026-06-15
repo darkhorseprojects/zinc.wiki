@@ -1,63 +1,35 @@
-# Manifest Navigation ◌
+# Manifest Navigation
 
-Zinc resolves package refs by walking `zinc.pkg.yaml`.
+Zinc can read package manifests and package files through `zinc://` paths.
 
-## Official term
+## Package facts
 
-**manifest** — the package file Zinc reads to find paths inside the package.
-
-## ◌ Example
-
-```text
-openai-responses.software.responses
+```bash
+zn read zinc://packages
 ```
 
-means:
-
-```text
-manifest key: software.responses
-manifest node: software/responses.py
-resolved file: <package-root>/software/responses.py
-```
-
-## ◌ Node shapes
-
-A manifest node can be a string path:
-
-```yaml
-software:
-  responses: software/responses.py
-```
-
-Or a mapping with `path`:
-
-```yaml
-software:
-  responses:
-    path: software/responses.py
-```
-
-## ✦ URI forms
-
-```text
-zinc://packages/<package>/manifest/<path>
-zinc://packages/<package>/files/<relative/path>
-```
-
-Examples:
+## Manifest paths
 
 ```bash
 zn read zinc://packages/openai-responses/manifest/software/responses
+```
+
+This reads the manifest node at `software.responses`.
+
+## File paths
+
+```bash
 zn read zinc://packages/openai-responses/files/software/responses.py
 ```
 
-## ▣ What Zinc does not do
+This reads the file from the installed package root.
 
-Zinc does not interpret the key name.
+## Why this design exists
 
-`software`, `settings`, `docs`, `shapes`, `commands`, `models`, and `scripts` are all just manifest paths unless a package decides otherwise.
+Package files should be easy to inspect without copying them into Zinc's database.
 
-## ✧ Read next
+Zinc records the package root and manifest facts, then reads files from the package when asked.
 
-- [Packages](https://github.com/darkhorseprojects/zinc/wiki/Packages)
-- [Package Software](https://github.com/darkhorseprojects/zinc/wiki/Package-Software)
+## Design reason
+
+Manifest navigation keeps package inspection simple and direct.

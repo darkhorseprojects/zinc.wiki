@@ -1,50 +1,37 @@
-# Examples ✧
+# Examples
 
-## ▣ Inspect package facts
+## Run a math shape
 
 ```bash
-zn inspect zinc://packages
-zn inspect zinc://packages/openai-responses
+zn run examples/compute-math.circuitry.yaml a=2 b=3
 ```
 
-Output shape:
-
-```text
-package openai-responses
-  version: 0.3.0
-  root: ...
-  source: ...@openai-responses-v0.3.0
-```
-
-## ▣ Inspect fragments and heads
+## Inspect stored fragments
 
 ```bash
 zn inspect zinc://fragments
-zn inspect zinc://heads
 ```
 
-## ↯ Read a package file
+## Move a head
+
+Running a shape with the same target and request updates the matching head to the fragment that contains the result.
 
 ```bash
-zn read zinc://packages/unix-bash/files/software/run.py
+zn run examples/local-llama-answer.circuitry.yaml question="What is Zinc?"
 ```
 
-## ⟡ Read a manifest node
+## Read a package manifest node
 
 ```bash
-zn read zinc://packages/unix-bash/manifest/software/run
+zn read zinc://packages/openai-responses/manifest/software/responses
 ```
 
-Output:
-
-```text
-software/run.py
-```
-
-## ↯ Run a shape
+## Read a package file
 
 ```bash
-zn run examples/local-llama-answer.circuitry.yaml question="what is zinc?"
+zn read zinc://packages/openai-responses/files/software/responses.py
 ```
 
-Zinc stores exact request and result bytes as fragments and moves heads as the run advances.
+## Why examples are small
+
+Examples show the smallest useful behavior. Zinc is intentionally small, so examples stay close to the core: run, inspect, read, and manage packages.

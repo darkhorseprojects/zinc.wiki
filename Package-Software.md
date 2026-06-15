@@ -1,78 +1,56 @@
-# Package Software ▣
+# Package Software
 
-Shell, provider, model, and OS behavior live in packages.
+Zinc runs package software at a simple boundary.
+
+The package receives a request file path and returns result bytes. Zinc does not decide how the package reads settings, calls a model, uses a shell, or formats its answer.
+
+## Run boundary
 
 ```text
-openai-responses.software.responses
-unix-bash.software.run
-powershell.software.run
+Zinc writes request bytes to a file
+Package software reads that file
+Package software writes result bytes
+Zinc stores those bytes as a fragment
 ```
 
-Zinc only resolves the manifest path, runs the program with a request file path, and stores the resulting bytes.
+## Package request
 
-## ◌ Bash package
-
-`unix-bash` owns Bash command execution.
+A package request contains the information Zinc can provide:
 
 ```yaml
-uses.shell:
-  run: unix-bash.software.run
-  command: pwd
+shape:
+  path: examples/local-llama-answer.circuitry.yaml
+  circuitry: "0.7.1"
+  name: local llama answer
+  takes:
+    - $question
   gives:
-    output: $out
+    - $answer
+
+variables:
+  question: "What is Zinc?"
+
+part:
+  name: answer
+  run: openai-responses.software.responses
+  request:
+    question: "What is Zinc?"
 ```
 
-The package reads request bytes, checks its own package settings, and runs:
+The package decides what fields it needs and how to interpret them.
 
-```bash
-bash -lc '<command>'
-```
+## Package result
 
-## ✦ PowerShell package
+A package result is bytes.
 
-`powershell` owns PowerShell command execution.
+For a model package, those bytes may be YAML with visible text, reasoning, and produced values. For a shell package, those bytes may describe command output and metadata. Zinc stores the bytes without assigning a universal schema.
 
-```yaml
-uses.shell:
-  run: powershell.software.run
-  command: Get-Location
-  gives:
-    output: $out
-```
+## Why this boundary exists
 
-The package reads request bytes, checks its own package settings, and runs PowerShell with the selected command.
+Package behavior is where variation lives. Providers change, shells differ, settings differ, and command formats differ.
 
-## ▣ Ownership
+A file-based request boundary keeps Zinc small and keeps package behavior easy to inspect.
 
-Package-owned concepts include:
+## Design reason
 
-```text
-commands
-shell selection
-cwd
-environment
-timeouts
-stdout
-stderr
-mode
-scope
-policy allow/deny/ask
-provider params
-model settings
-docs
-```
-
-Zinc-owned concepts remain:
-
-```text
-packages
-manifest paths
-fragments
-heads
-config refs
-```
-
-## ✧ Read next
-
-- [Packages](https://github.com/darkhorseprojects/zinc/wiki/Packages)
-- [Configuration](https://github.com/darkhorseprojects/zinc/wiki/Configuration)
+Zinc runs package software. It does not own package software.

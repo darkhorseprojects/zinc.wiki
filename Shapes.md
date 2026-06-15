@@ -1,74 +1,38 @@
-# Shapes ⌁
+# Shapes
 
-Circuitry owns shapes. Zinc stores exact shape bytes and uses confirmed shape facts to walk a run.
+Zinc stores raw shape bytes and uses Circuitry to confirm shape facts.
 
-```yaml
-circuitry: "0.7.1"
-name: cited answer
+A Circuitry file is YAML. Zinc does not require JSON, universal values, type labels, or package-specific output formats.
 
-takes:
-  - $question
-  - $notes
+## Shape bytes
 
-uses:
-  answer:
-    takes:
-      question: $question
-      notes: $notes
-    does: |
-      Answer from the notes and cite lines.
-    gives:
-      answer: $answer
-      citations: $citations
+When Zinc runs a shape, it stores:
 
-gives:
-  - $answer
-  - $citations
-```
+- the shape file bytes as request bytes
+- the package result bytes as result bytes
+- the fragment identity for that exact work
 
-## ◌ Variable visibility
+## Confirmed shape facts
 
-```text
-$question  visible across a shape boundary
-question   local name inside this shape or part
-```
+Circuitry can confirm:
 
-A part receives only the values its local `takes` names.
+- the format field
+- required shape fields
+- visible values requested by the shape
+- visible values produced by the shape
+- local values used by each action-part
+- unresolved references
+- duplicate producers
+- cycles in the value flow
 
-## ✦ Zinc's role
+Zinc stores the raw bytes and uses those facts to build package requests.
 
-Zinc:
+## Why this design exists
 
-```text
-stores raw shape bytes
-confirms the shape
-walks uses
-stores package request bytes
-stores package result bytes
-```
+Shape syntax and variable visibility belong to Circuitry. Zinc should not reinterpret those facts as package behavior.
 
-Zinc stores raw shape bytes, package request bytes, and package result bytes. It does not impose JSON, universal types, type labels, or package semantics on shape bytes.
+Keeping the bytes intact makes inspection straightforward: the same file that was confirmed is the same file Zinc stored.
 
-## ▣ Package software
+## Design reason
 
-A part without `shape` names package software:
-
-```yaml
-uses.answer:
-  run: openai-responses.software.responses
-  takes:
-    question: $question
-  gives:
-    answer: $answer
-```
-
-A part with `shape` names another Circuitry file:
-
-```yaml
-uses.search:
-  shape: ./search-web.circuitry.yaml
-  takes:
-    query: $question
-  gives:
-    sources: $sources
-```
+Circuitry confirms shaped YAML. Zinc stores exact bytes and package request facts.

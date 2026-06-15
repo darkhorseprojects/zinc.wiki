@@ -1,53 +1,44 @@
-# URI Reference ◌
+# URI Reference
 
-Zinc URIs expose store facts and package navigation.
+Zinc reads store and package facts with `zinc://` paths.
 
-## ◌ Store
+## Store paths
+
+| Path | Returns |
+| --- | --- |
+| `zinc://packages` | Installed package facts. |
+| `zinc://fragments` | Stored fragment records. |
+| `zinc://heads` | Current head pointers. |
+| `zinc://config` | Opaque config values. |
+
+## Package manifest paths
 
 ```text
-zinc://packages
-zinc://packages/<package>
 zinc://packages/<package>/manifest/<path>
-zinc://packages/<package>/files/<relative/path>
-
-zinc://fragments
-zinc://fragments/<fragment>
-
-zinc://heads
-zinc://heads/<head>
-
-zinc://config
-zinc://config/<key>
 ```
 
-## ↯ Read
-
-```bash
-zn read zinc://packages/openai-responses/manifest/software/responses
-zn read zinc://packages/openai-responses/files/software/responses.py
-zn read zinc://fragments/<fragment>
-zn read zinc://heads/<head>
-zn read zinc://config/defaults.run
-```
-
-## ▣ Inspect
-
-```bash
-zn inspect zinc://packages
-zn inspect zinc://packages/openai-responses
-zn inspect zinc://fragments
-zn inspect zinc://heads
-zn inspect zinc://config
-```
-
-## ⟡ Output meaning
+Example:
 
 ```text
-fragments/<fragment>  exact result bytes
-heads/<head>          pointed fragment id
-config/<key>          opaque value bytes
-packages/.../files    package file bytes
-packages/.../manifest scalar manifest node text
+zinc://packages/openai-responses/manifest/software/responses
 ```
 
-Zinc does not use URIs to execute package behavior. URIs only expose facts and navigation.
+## Package file paths
+
+```text
+zinc://packages/<package>/files/<relative/path>
+```
+
+Example:
+
+```text
+zinc://packages/openai-responses/files/software/responses.py
+```
+
+## Why this design exists
+
+A small URI surface is easier to remember than a large command-specific API.
+
+## Design reason
+
+`zinc://` paths expose store facts and package navigation without importing package internals.

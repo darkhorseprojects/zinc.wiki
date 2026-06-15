@@ -1,79 +1,49 @@
-# Fragments and Heads ⟡
+# Fragments and Heads
 
-Zinc stores exact byte work as **fragments** and moves the current pointer as **heads**.
+Zinc stores exact byte work as fragments and moves heads to those fragments.
 
-## Official terms
+## Terms
 
 | Term | Meaning |
 | --- | --- |
-| **head** | The current pointer for a target/request pair. |
-| **fragment** | Exact work for a target/request/result. |
-| **target** | The thing Zinc is moving toward. |
-| **request** | The exact bytes Zinc sent across the package boundary. |
-| **result** | The exact bytes Zinc received back. |
+| `target` | The thing being advanced, such as a shape path or package shape reference. |
+| `request` | The exact request bytes used for one advance step. |
+| `result` | The exact result bytes returned by package software. |
+| `fragment` | A stored record of target, request, result, and time. |
+| `head` | The current fragment pointer for a target and request identity. |
 
-## ◌ Head
+## Identities
+
+A head is the identity of the target and request:
 
 ```text
 head = hash(target + request)
 ```
 
-A head answers:
-
-> For this target and this request, which fragment is current?
-
-A head is not a lifecycle. It is not a state machine. It is just the pointer.
-
-## ✦ Fragment
+A fragment is the identity of the target, request, and result:
 
 ```text
 fragment = hash(target + request + result)
 ```
 
-A fragment answers:
+This makes repeated work predictable. If the same target, request, and result are produced again, Zinc stores or reuses the same fragment identity.
 
-> What exact work happened for this target, request, and result?
+## Why heads exist
 
-A fragment stores:
+A head answers a practical question: where is this target/request currently pointing?
 
-```text
-target   why the work was requested
-request  exact bytes sent
-result   exact bytes returned
-time     when Zinc stored it
-```
+That is enough for Zinc. It does not need a separate table for package-specific progress vocabulary.
 
-## ⟡ How they move
+## Why fragments exist
 
-```text
-same target + same request -> same head
-changed result             -> same head can point to a new fragment
-changed request            -> new head
-```
+A fragment answers a different question: what exact bytes were used and returned for this piece of work?
 
-## ▣ Inspect
+The answer is stored directly. Zinc does not need to interpret those bytes as JSON, universal values, package settings, model responses, shell output, or any other package-specific format.
 
-```bash
-zn inspect zinc://fragments
-zn inspect zinc://heads
-```
+## Design reason
 
-## ↯ Read
+The split is simple:
 
-```bash
-zn read zinc://fragments/<fragment>
-zn read zinc://heads/<head>
-```
-
-Fragment reads return result bytes. Head reads return the pointed fragment id.
-
-## ✧ Why this matters
-
-Zinc does not invent lifecycle states for this.
-
-It either stores another fragment or it errors.
-
-## ✧ Read next
-
-- [Architecture](https://github.com/darkhorseprojects/zinc/wiki/Architecture)
-- [Executor](https://github.com/darkhorseprojects/zinc/wiki/Executor)
+- `head` points to the current fragment.
+- `fragment` stores exact bytes.
+- Zinc does not add hidden meaning to either one.

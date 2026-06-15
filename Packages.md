@@ -1,103 +1,55 @@
-# Packages ▣
+# Packages
 
-A package is a self-contained directory with a manifest.
+A package is a directory with a `zinc.pkg.yaml` manifest.
 
-```text
-my-package/
-  zinc.pkg.yaml
-  software/
-  settings/
-  shapes/
-  docs/
-```
+Zinc records package identity and roots. It does not catalog every package file into its database. Package files are read from the package root when requested.
 
-Zinc records package identity and root. It does not catalog the package internals.
+## Package facts Zinc records
 
-## ◌ What Zinc records
+| Fact | Purpose |
+| --- | --- |
+| `name` | Package identity. |
+| `version` | Package version. |
+| `root` | Installed root path. |
+| `source.git` | Source repository, when installed from source. |
+| `source.ref` | Source ref, such as a package release tag. |
+| `source.path` | Path inside the source repository. |
 
-```text
-name
-version
-root
-source.git
-source.ref
-source.path
-```
+## Package manifest
 
-Those are the package facts Zinc keeps.
-
-## ✦ What the package owns
-
-```text
-software
-settings
-docs
-shapes
-commands
-scripts
-```
-
-Those are package-owned paths.
-
-Zinc does not give them native meaning.
-
-## ▣ Example manifest
+The manifest is package-owned YAML.
 
 ```yaml
-name: unix-bash
-version: "0.1.0"
-about: Unix Bash command package.
+name: openai-responses
+version: "0.3.3"
+about: OpenAI Responses-shaped model package.
 
 source:
   git: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
-  ref: unix-bash-v0.1.0
-  path: unix-bash
+  ref: openai-responses-v0.3.3
+  path: openai-responses
 
 software:
-  run: software/run.py
+  responses: software/responses.py
+
+shapes:
+  short_answer: shapes/short-answer.circuitry.yaml
 
 settings:
-  defaults: settings/defaults.yaml
-  policy: settings/policy.yaml
+  models: settings/models.yaml
 
 docs:
   readme: docs/README.md
 ```
 
-## ⟡ Navigation
+Zinc treats `software`, `shapes`, `settings`, and `docs` as manifest navigation paths. It does not assign special behavior to those keys.
 
-```text
-zinc://packages/<package>/manifest/<path>
-zinc://packages/<package>/files/<relative/path>
-```
+## Why this design exists
 
-Examples:
+Package internals vary by package. One package may contain Python software, another may contain shell settings, and another may contain documentation only.
 
-```bash
-zn read zinc://packages/unix-bash/manifest/software/run
-zn read zinc://packages/unix-bash/files/software/run.py
-```
+Zinc keeps package installation easy while staying neutral about package internals.
 
-`manifest/<path>` reads a manifest node.
-`files/<relative/path>` reads a package file.
+## Design reason
 
-Zinc does not guess that every manifest string is a file path.
-
-## ↯ Commands
-
-```bash
-zn pkg install <package-dir> [--global|--workspace]
-zn pkg remove <name>
-zn pkg list
-zn pkg check <name>
-zn pkg update <name|--all> [--check]
-```
-
-Install and remove stay easy.
-
-Zinc does not silently run package setup, check, or remove code.
-
-## ✧ Read next
-
-- [Package Software](https://github.com/darkhorseprojects/zinc/wiki/Package-Software)
-- [Manifest Navigation](https://github.com/darkhorseprojects/zinc/wiki/Manifest-Navigation)
+Zinc records enough to find a package and navigate its manifest. The package owns the rest.
