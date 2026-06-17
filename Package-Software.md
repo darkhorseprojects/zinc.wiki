@@ -13,16 +13,13 @@ Zinc stores those bytes as lineage output
 
 ```yaml
 software: openai-responses.responses
-fields:
-  model: local-llama
-part:
-  name: answer
-  does: |
-    Answer in one short sentence.
-  takes:
-    question: "What is Zinc?"
-  gives:
-    answer: "$answer"
+model: local-llama
+does: |
+  Answer in one short sentence.
+takes:
+  question: "What is Zinc?"
+gives:
+  answer: "$answer"
 ```
 
 The package decides which fields it reads and what they mean.

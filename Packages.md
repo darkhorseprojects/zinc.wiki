@@ -6,12 +6,12 @@ A package is a directory with a `zinc.pkg.yaml` manifest file.
 
 ```yaml
 name: openai-responses
-version: "0.3.5"
+version: "0.3.10"
 about: OpenAI Responses-shaped model package.
 
 source:
   uri: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
-  ref: openai-responses-v0.3.5
+  ref: openai-responses-v0.3.10
   path: openai-responses
 
 software:

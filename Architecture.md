@@ -21,7 +21,7 @@ Limbo      →  rows and bytes
 ## Storage schema
 
 ```text
-packages(package, version, root, source_git, source_ref, source_path)
+packages(package, version, root, source_uri, source_ref, source_path)
 fragments(fragment, target, request, result, time)
 heads(head, fragment)
 config(key, value)
