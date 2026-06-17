@@ -1,34 +1,28 @@
 # Package Software
 
-Zinc runs package software through a file-based request boundary.
+Zinc runs package software by placing the selected request bytes on the process surface described by the package manifest.
 
 ```text
-Zinc writes request bytes to a file
-Package software reads that file
+Zinc builds request bytes from the execution context
+Zinc passes those bytes to the selected software
 Package software writes result bytes
-Zinc stores those bytes as a fragment
+Zinc stores those bytes as lineage output
 ```
 
 ## Package request
 
 ```yaml
-shape:
-  path: examples/local-llama-answer.circuitry.yaml
-  circuitry: "0.7.4"
-  name: local llama answer
-  takes:
-    - $question
-  gives:
-    - $answer
-
-variables:
-  question: "What is Zinc?"
-
+software: openai-responses.responses
+fields:
+  model: local-llama
 part:
   name: answer
-  run: openai-responses.software.responses
-  request:
+  does: |
+    Answer in one short sentence.
+  takes:
     question: "What is Zinc?"
+  gives:
+    answer: "$answer"
 ```
 
 The package decides which fields it reads and what they mean.

@@ -13,7 +13,7 @@ Zinc reads opaque configuration values.
 
 ```yaml
 defaults:
-  run: openai-responses.software.responses
+  software: openai-responses.responses
 ```
 
 The value is a package reference. Package software and package settings decide what it means.

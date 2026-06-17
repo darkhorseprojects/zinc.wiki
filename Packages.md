@@ -6,12 +6,12 @@ A package is a directory with a `zinc.pkg.yaml` manifest file.
 
 ```yaml
 name: openai-responses
-version: "0.3.3"
+version: "0.3.5"
 about: OpenAI Responses-shaped model package.
 
 source:
-  git: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
-  ref: openai-responses-v0.3.3
+  uri: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
+  ref: openai-responses-v0.3.5
   path: openai-responses
 
 software:
@@ -36,7 +36,7 @@ Zinc records enough to locate a package and read its manifest:
 | `name` | Package identifier. |
 | `version` | Package version string. |
 | `root` | Installed path on disk. |
-| `source.git` | Source repository URL. |
+| `source.uri` | Source URI Zinc can resolve. |
 | `source.ref` | Source git ref. |
 | `source.path` | Path within the source repository. |
 
@@ -45,8 +45,6 @@ Zinc records enough to locate a package and read its manifest:
 ```bash
 zn pkg install ./openai-responses --global
 zn pkg list
-zn pkg check openai-responses
-zn pkg update openai-responses
 zn pkg remove openai-responses
 ```
 
