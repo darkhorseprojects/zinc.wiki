@@ -11,15 +11,15 @@ zn read zinc://packages
 ## Manifest paths
 
 ```bash
-zn read zinc://packages/openai-responses/manifest/software/responses
+zn read zinc://packages/openai-responses/manifest/surfaces/responses
 ```
 
-This reads the manifest node at `software.responses`.
+This reads the manifest node at `surface.responses`.
 
 ## File paths
 
 ```bash
-zn read zinc://packages/openai-responses/files/software/responses.py
+zn read zinc://packages/openai-responses/files/surfaces/responses.py
 ```
 
 This reads the file from the installed package root.

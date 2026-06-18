@@ -18,7 +18,7 @@ zinc://packages/<package>/manifest/<path>
 Example:
 
 ```text
-zinc://packages/openai-responses/manifest/software/responses
+zinc://packages/openai-responses/manifest/surfaces/responses
 ```
 
 ## Package file paths
@@ -30,5 +30,5 @@ zinc://packages/<package>/files/<relative/path>
 Example:
 
 ```text
-zinc://packages/openai-responses/files/software/responses.py
+zinc://packages/openai-responses/files/surfaces/responses.py
 ```

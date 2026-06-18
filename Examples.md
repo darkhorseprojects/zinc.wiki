@@ -15,20 +15,20 @@ zn run examples/local-llama-answer.circuitry.yaml question="What is Zinc?"
 ## Read a package manifest node
 
 ```bash
-zn read zinc://packages/openai-responses/manifest/software/responses
+zn read zinc://packages/openai-responses/manifest/surfaces/responses
 ```
 
 ## Read a package file
 
 ```bash
-zn read zinc://packages/openai-responses/files/software/responses.py
+zn read zinc://packages/openai-responses/files/surfaces/responses.py
 ```
 
 ## Manage packages
 
 ```bash
 zn pkg list
-zn pkg links
+zn pkg requirements
 zn pkg update all --dry-run
 ```
 

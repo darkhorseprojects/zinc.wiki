@@ -9,11 +9,11 @@ read shape
 parse with Circuitry
 seed state from CLI inputs
 for each root/use action:
-  resolve package software
+  resolve package surfaces
   build selected context
   run package command with context on stdin
   map package output into Circuitry values
-  store request/output bytes as a lineage node
+  store request/response bytes as a lineage node
   move the matching head
 write requested shape outputs
 ```
@@ -24,7 +24,7 @@ Circuitry variables are visible names such as `$answer`. Package requests use lo
 
 ## Errors
 
-An action fails when required input is missing, package software cannot run, requested package output cannot be selected through the software entry's `gives` boundary, or lineage cannot be written.
+An action fails when required input is missing, package surfaces cannot run, requested package output cannot be selected through the surface entry's `response` boundary, or lineage cannot be written.
 
 ## Boundary
 

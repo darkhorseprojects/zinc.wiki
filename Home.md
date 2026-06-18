@@ -7,8 +7,8 @@ It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), pac
 | Layer | Responsibility |
 | --- | --- |
 | Circuitry | Confirms shaped YAML and variable flow. |
-| Zinc | Resolves package software, builds context, and records lineage. |
-| Packages | Provide software, settings, shapes, scripts, docs, and output meaning. |
+| Zinc | Resolves package surfaces, builds context, and records lineage. |
+| Packages | Provide surface, settings, shapes, scripts, docs, and output meaning. |
 | Limbo | Stores rows and bytes. |
 
 ## Main pages
@@ -16,8 +16,8 @@ It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), pac
 | Page | Use it for |
 | --- | --- |
 | [Architecture](Architecture) | How the layers fit together. |
-| [Packages](Packages) | Package identity, sources, links, and manifests. |
-| [Package Software](Package-Software) | How Zinc runs package software. |
+| [Packages](Packages) | Package identity, sources, requirements, and manifests. |
+| [Package Surfaces](Package-Surfaces) | How Zinc runs package surfaces. |
 | [Shapes](Shapes) | How Zinc uses Circuitry shape facts. |
 | [Executor](Executor) | The run loop that advances work. |
 | [URI Reference](URI-Reference) | `zinc://` paths for reading store and package facts. |
@@ -27,10 +27,10 @@ It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), pac
 
 Zinc remembers:
 
-- package name, version, root, source facts, and soft links
-- selected context sent to package software
+- package name, version, root, source facts, and soft requirements
+- selected context sent to package surfaces
 - package output bytes
 - immutable lineage nodes
 - opaque config values
 
-Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or package output schemas.
+Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or package response schemas.
