@@ -7,8 +7,6 @@ Zinc reads store and package facts with `zinc://` paths.
 | Path | Returns |
 | --- | --- |
 | `zinc://packages` | Installed package facts. |
-| `zinc://fragments` | Stored fragment records. |
-| `zinc://heads` | Current head pointers. |
 | `zinc://config` | Opaque config values. |
 
 ## Package manifest paths

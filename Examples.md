@@ -12,13 +12,6 @@ zn run examples/compute-math.circuitry.yaml a=2 b=3
 zn run examples/local-llama-answer.circuitry.yaml question="What is Zinc?"
 ```
 
-## Inspect lineage
-
-```bash
-zn inspect zinc://fragments
-zn inspect zinc://heads
-```
-
 ## Read a package manifest node
 
 ```bash
@@ -41,4 +34,4 @@ zn pkg update all --dry-run
 
 ## Why examples are small
 
-Examples stay close to Zinc's core: run shaped work, inspect lineage, read package material, and manage packages.
+Examples stay close to Zinc's core: run shaped work, read package material, and manage packages.

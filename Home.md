@@ -7,7 +7,7 @@ It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), pac
 | Layer | Responsibility |
 | --- | --- |
 | Circuitry | Confirms shaped YAML and variable flow. |
-| Zinc | Resolves package software, builds context, records lineage, and moves heads. |
+| Zinc | Resolves package software, builds context, and records lineage. |
 | Packages | Provide software, settings, shapes, scripts, docs, and output meaning. |
 | Limbo | Stores rows and bytes. |
 
@@ -16,7 +16,6 @@ It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), pac
 | Page | Use it for |
 | --- | --- |
 | [Architecture](Architecture) | How the layers fit together. |
-| [Fragments and Heads](Fragments-and-Heads) | How Zinc records lineage. |
 | [Packages](Packages) | Package identity, sources, links, and manifests. |
 | [Package Software](Package-Software) | How Zinc runs package software. |
 | [Shapes](Shapes) | How Zinc uses Circuitry shape facts. |
@@ -32,7 +31,6 @@ Zinc remembers:
 - selected context sent to package software
 - package output bytes
 - immutable lineage nodes
-- movable heads
 - opaque config values
 
 Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or package output schemas.
