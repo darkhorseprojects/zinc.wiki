@@ -40,7 +40,7 @@ Zinc records enough to locate a package and read its manifest:
 | `version` | Package version string. |
 | `root` | Installed path on disk. |
 | `source.uri` | Source URI Zinc can resolve. |
-| `source.ref` | Source git ref. |
+| `source.ref` | Source ref Zinc resolves within `source.uri`. |
 | `source.path` | Path within the source repository. |
 | `links` | Optional soft package links Zinc reports but does not install automatically. |
 
