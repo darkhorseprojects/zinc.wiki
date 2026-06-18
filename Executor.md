@@ -24,7 +24,7 @@ Circuitry variables are visible names such as `$answer`. Package requests use lo
 
 ## Errors
 
-An action fails when required input is missing, package software cannot run, package output cannot be mapped through the manifest interface, or lineage cannot be written.
+An action fails when required input is missing, package software cannot run, requested package output cannot be selected through the software entry's `gives` boundary, or lineage cannot be written.
 
 ## Boundary
 
