@@ -1,28 +1,26 @@
 # Shapes
 
-Zinc stores raw shape bytes and uses Circuitry to confirm shape facts.
+Zinc reads Circuitry shape files and uses Circuitry to confirm variable flow.
+
+## What Zinc uses
+
+Circuitry gives Zinc enough facts to run each action:
+
+- visible inputs declared by the shape
+- action parts inside `uses`
+- local input names for each action
+- instructions in `does`
+- local output names and visible variables in `gives`
+- generic host fields such as `software` or `model`
 
 ## Stored bytes
 
-A run stores:
+For each package action, Zinc stores:
 
-- shape file bytes as request bytes
-- package result bytes as result bytes
-- fragment identity for that exact work
+- the selected context sent to package software
+- the package output bytes
+- the lineage node that connects them
 
-## Confirmed facts
+## Boundary
 
-Circuitry can confirm:
-
-- format field
-- required shape fields
-- visible values requested by the shape
-- visible values produced by the shape
-- local values used by each action-part
-- unresolved references
-- duplicate producers
-- cycles in the value flow
-
-## Boundary note
-
-Circuitry confirms shaped YAML. Zinc stores exact bytes and uses shape facts to build package requests.
+Circuitry confirms shaped YAML. Zinc uses those facts to build package context and record lineage. Packages decide what the context means.

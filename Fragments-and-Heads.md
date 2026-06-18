@@ -1,34 +1,26 @@
 # Fragments and Heads
 
-Zinc stores exact work bytes as fragments and tracks where each target currently points with heads.
+Zinc records lineage as immutable nodes and mutable heads.
 
 ## Terms
 
 | Term | Meaning |
 | --- | --- |
-| **target** | The shape path and input identity. |
-| **request** | The exact bytes sent to package software. |
-| **result** | The exact bytes returned by package software. |
-| **fragment** | An immutable record of one unit of work: target + request + result + time. |
-| **head** | A mutable pointer from a target/request identity to its current fragment. |
-
-## Identities
-
-```text
-head     = hash(target + request)
-fragment = hash(target + request + result)
-```
-
-A head answers: *where does this target/request currently point?*
-
-A fragment answers: *what exact bytes were used and returned for this work?*
+| **blob** | Exact bytes stored inline when small or by hash/path when large. |
+| **node** | Immutable lineage record: kind, key, parent, request blob, output blob, and time. |
+| **head** | Mutable pointer from a `(kind, key)` pair to its current node. |
+| **request** | Exact context bytes Zinc sent to package software. |
+| **output** | Exact bytes package software returned. |
 
 ## Storage
 
 ```text
-fragments(fragment, target, request, result, time)
-heads(head, fragment)
+lineage_blobs(id, size, bytes, path, at)
+lineage_nodes(id, kind, key, parent, request, output, at)
+lineage_heads(kind, key, node, at)
 ```
+
+Nodes do not change. Heads move as work advances. A revert is a head move to an existing node, not a new node.
 
 ## Inspecting
 
@@ -37,6 +29,6 @@ zn inspect zinc://fragments
 zn inspect zinc://heads
 ```
 
-## Boundary note
+## Boundary
 
-Zinc stores byte-exact records. It does not interpret request or result content — that belongs to the package.
+Zinc stores byte-exact records. It does not interpret request or output content; that belongs to the package.

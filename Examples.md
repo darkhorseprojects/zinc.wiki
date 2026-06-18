@@ -6,18 +6,17 @@
 zn run examples/compute-math.circuitry.yaml a=2 b=3
 ```
 
-## Inspect stored fragments
-
-```bash
-zn inspect zinc://fragments
-```
-
-## Move a head
-
-Running a shape with the same target and request updates the matching head to the fragment that contains the result.
+## Run a local model shape
 
 ```bash
 zn run examples/local-llama-answer.circuitry.yaml question="What is Zinc?"
+```
+
+## Inspect lineage
+
+```bash
+zn inspect zinc://fragments
+zn inspect zinc://heads
 ```
 
 ## Read a package manifest node
@@ -32,6 +31,14 @@ zn read zinc://packages/openai-responses/manifest/software/responses
 zn read zinc://packages/openai-responses/files/software/responses.py
 ```
 
+## Manage packages
+
+```bash
+zn pkg list
+zn pkg links
+zn pkg update all --dry-run
+```
+
 ## Why examples are small
 
-Examples show the smallest useful behavior. Zinc is intentionally small, so examples stay close to the core: run, inspect, read, and manage packages.
+Examples stay close to Zinc's core: run shaped work, inspect lineage, read package material, and manage packages.

@@ -16,7 +16,7 @@ defaults:
   software: openai-responses.responses
 ```
 
-The value is a package reference. Package software and package settings decide what it means.
+The value is a package ref. Package software and package settings decide what it means.
 
 ## Boundary note
 

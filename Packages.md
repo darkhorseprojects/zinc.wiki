@@ -1,13 +1,15 @@
 # Packages
 
-A package is a directory with a `zinc.pkg.yaml` manifest file.
+A package is a directory with a `zinc.pkg.yaml` manifest.
+
+Zinc records where the package lives and reads manifest paths. The package owns its software, settings, docs, and output meaning.
 
 ## Manifest
 
 ```yaml
 name: openai-responses
 version: "0.3.11"
-about: OpenAI Responses-shaped model package.
+about: OpenAI Responses model package.
 
 source:
   uri: https://github.com/darkhorseprojects/darkhorseprojects-packages.git
@@ -17,8 +19,14 @@ source:
 links:
   unix-bash: "0.1.3"
 
+interface:
+  request: context
+  output:
+    answer: gives.answer
+
 software:
-  responses: software/responses.py
+  responses:
+    python: software/responses.py
 
 shapes:
   short_answer: shapes/short-answer.circuitry.yaml
@@ -32,8 +40,6 @@ docs:
 
 ## Recorded facts
 
-Zinc records enough to locate a package and read its manifest:
-
 | Field | Purpose |
 | --- | --- |
 | `name` | Package identifier. |
@@ -41,8 +47,8 @@ Zinc records enough to locate a package and read its manifest:
 | `root` | Installed path on disk. |
 | `source.uri` | Source URI Zinc can resolve. |
 | `source.ref` | Source ref Zinc resolves within `source.uri`. |
-| `source.path` | Path within the source repository. |
-| `links` | Optional soft package links Zinc reports but does not install automatically. |
+| `source.path` | Package path inside the source. |
+| `links` | Optional soft package links Zinc reports but does not install. |
 
 ## Managing packages
 
@@ -50,10 +56,14 @@ Zinc records enough to locate a package and read its manifest:
 zn pkg install ./openai-responses --global
 zn pkg list
 zn pkg links
+zn pkg links --missing
 zn pkg update openai-responses --dry-run
+zn pkg update all --dry-run
 zn pkg remove openai-responses
 ```
 
-## Boundary note
+`links` are informational. Zinc reports them; it does not install them automatically.
 
-Zinc records enough to find a package and read its manifest. The package owns software behavior, settings interpretation, and output schemas.
+## Boundary
+
+Zinc can locate a package and read its manifest. Package behavior remains package-owned.

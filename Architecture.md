@@ -1,44 +1,48 @@
 # Architecture
 
-Zinc is a memory and navigation layer between packages and storage.
+Zinc is the runtime and lineage layer between Circuitry shapes, package software, and Limbo storage.
 
 ```text
-Circuitry  →  shape facts
-Zinc       →  package facts, fragments, heads, config
-Packages   →  software and settings
-Limbo      →  rows and bytes
+Circuitry  -> shape facts
+Zinc       -> package resolution, execution context, lineage, heads
+Packages   -> software behavior and output meaning
+Limbo      -> rows and byte blobs
 ```
 
 ## Layer responsibilities
 
 | Layer | What it owns |
 | --- | --- |
-| Circuitry | Shape bytes, variable flow, diagnostics |
-| Zinc | Package identity, request/result bytes, head pointers, config |
-| Packages | Software behavior, settings interpretation, model calls |
-| Limbo | Row storage, byte blobs |
+| Circuitry | Shape fields, variable flow, diagnostics, and host-field preservation. |
+| Zinc | Package identity, selected context, request/output bytes, lineage nodes, heads, and config. |
+| Packages | Software behavior, settings interpretation, model calls, command policy, and output schemas. |
+| Limbo | Row storage and byte blobs. |
 
-## Storage schema
+## Storage shape
 
-```text
-packages(package, version, root, source_uri, source_ref, source_path)
-fragments(fragment, target, request, result, time)
-heads(head, fragment)
-config(key, value)
-```
-
-## How a run flows
+Zinc stores lineage in four tables:
 
 ```text
-shape bytes
-  → confirmed shape (Circuitry)
-  → package request (Zinc builds)
-  → package software (runs the request)
-  → result bytes
-  → fragment (Zinc stores)
-  → head (Zinc moves)
+lineage_meta(key, value)
+lineage_blobs(id, size, bytes, path, at)
+lineage_nodes(id, kind, key, parent, request, output, at)
+lineage_heads(kind, key, node, at)
 ```
 
-## Boundary note
+Nodes are immutable. Heads move. Reverting means moving a head to an existing node.
 
-Zinc keeps package behavior outside the core. Packages define software and settings; Zinc records facts and moves pointers.
+## Run flow
+
+```text
+shape file
+  -> Circuitry facts
+  -> selected package software
+  -> selected context on stdin
+  -> package output bytes
+  -> lineage node
+  -> moved head
+```
+
+## Boundary
+
+Zinc keeps package behavior outside the core. Packages define software, settings, and output meaning; Zinc records the bytes and moves pointers.

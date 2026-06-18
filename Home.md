@@ -1,14 +1,14 @@
 # Home
 
-Zinc stores package facts, exact work bytes, and current pointers.
+Zinc runs shaped work through packages and records the lineage.
 
-It sits over [Limbo](https://github.com/darkhorseprojects/limbo-zig) and works with [Circuitry](https://github.com/darkhorseprojects/circuitry) and packages:
+It sits between [Circuitry](https://github.com/darkhorseprojects/circuitry), packages, and [Limbo](https://github.com/darkhorseprojects/limbo-zig):
 
 | Layer | Responsibility |
 | --- | --- |
 | Circuitry | Confirms shaped YAML and variable flow. |
-| Zinc | Stores package facts, fragments, heads, and config. |
-| Packages | Provide software, settings, shapes, scripts, and docs. |
+| Zinc | Resolves package software, builds context, records lineage, and moves heads. |
+| Packages | Provide software, settings, shapes, scripts, docs, and output meaning. |
 | Limbo | Stores rows and bytes. |
 
 ## Main pages
@@ -16,10 +16,10 @@ It sits over [Limbo](https://github.com/darkhorseprojects/limbo-zig) and works w
 | Page | Use it for |
 | --- | --- |
 | [Architecture](Architecture) | How the layers fit together. |
-| [Fragments and Heads](Fragments-and-Heads) | What Zinc stores and why. |
-| [Packages](Packages) | Package identity and manifest facts. |
-| [Package Software](Package-Software) | How packages run through a file boundary. |
-| [Shapes](Shapes) | How Zinc stores and confirms shape files. |
+| [Fragments and Heads](Fragments-and-Heads) | How Zinc records lineage. |
+| [Packages](Packages) | Package identity, sources, links, and manifests. |
+| [Package Software](Package-Software) | How Zinc runs package software. |
+| [Shapes](Shapes) | How Zinc uses Circuitry shape facts. |
 | [Executor](Executor) | The run loop that advances work. |
 | [URI Reference](URI-Reference) | `zinc://` paths for reading store and package facts. |
 | [Update](Update) | Checking for and applying Zinc updates. |
@@ -28,11 +28,11 @@ It sits over [Limbo](https://github.com/darkhorseprojects/limbo-zig) and works w
 
 Zinc remembers:
 
-- package name, version, root, and source facts
-- raw shape bytes
-- package request bytes
-- package result bytes
-- fragment and head identities
+- package name, version, root, source facts, and soft links
+- selected context sent to package software
+- package output bytes
+- immutable lineage nodes
+- movable heads
 - opaque config values
 
-Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or output schemas.
+Zinc does not interpret package settings, model responses, shell behavior, provider behavior, or package output schemas.

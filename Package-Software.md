@@ -1,15 +1,23 @@
 # Package Software
 
-Zinc runs package software by placing the selected request bytes on the process surface described by the package manifest.
+Zinc runs package software named by a package ref such as `openai-responses.responses` or `unix-bash.bash`.
 
-```text
-Zinc builds request bytes from the execution context
-Zinc passes those bytes to the selected software
-Package software writes result bytes
-Zinc stores those bytes as lineage output
+The package manifest says what part of Zinc's execution context the software wants and how Zinc should name the values it gives back.
+
+```yaml
+interface:
+  request: context
+  output:
+    answer: gives.answer
+
+software:
+  responses:
+    python: software/responses.py
 ```
 
-## Package request
+## Selected context
+
+For each action, Zinc builds a small package-facing context and sends it on stdin.
 
 ```yaml
 software: openai-responses.responses
@@ -22,12 +30,22 @@ gives:
   answer: "$answer"
 ```
 
-The package decides which fields it reads and what they mean.
+Host fields such as `model` stay opaque to Zinc. The package decides whether to read them and what they mean.
 
-## Package result
+## Package output
 
-A package result is bytes. Zinc stores those bytes without assigning a universal schema.
+Package output is package-defined bytes. The manifest maps selectors from that output to local names Zinc can use in the Circuitry flow.
 
-## Boundary note
+```yaml
+interface:
+  output:
+    output: output
+    error: error
+    exit: exit
+```
 
-Zinc runs package software. It does not own package behavior.
+Zinc stores the original output bytes in lineage and maps only the requested local names into the current run state.
+
+## Boundary
+
+Zinc selects and runs package software. Packages own behavior, settings, provider details, command policy, and output schemas.
