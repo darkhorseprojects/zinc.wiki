@@ -14,7 +14,7 @@ zn update --check
 zn update
 ```
 
-This changes the Zinc binary only.
+This changes the Zinc binary only when Zinc was installed as a standalone release binary. If the current binary is owned by a package manager, Zinc refuses self-replacement and prints the manager command to use instead. Detected managers include pacman with paru/yay guidance, apt/dpkg, dnf/rpm, zypper/rpm, Homebrew, npm, Scoop, Chocolatey, and winget.
 
 ## Update packages
 
@@ -47,4 +47,4 @@ would update openai-responses 0.4.3 up to date at 0.4.3
 
 ## No automatic neighbor installs
 
-Package `neighbors` are inspection metadata only. `zn pkg neighbors` never downloads or installs anything.
+Package `neighbors` are raw manifest data. Zinc never downloads, installs, updates, resolves, or orders execution from neighbors.

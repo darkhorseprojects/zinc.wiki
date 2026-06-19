@@ -10,7 +10,7 @@ For each executable entry, Zinc:
 
 1. reads `surface` from the entry
 2. resolves the installed package and surface
-3. builds a YAML request from entry fields, `in`, and `out`
+3. builds a YAML request from entry fields, recursively resolved `$value` references, `in`, and `out`
 4. invokes the package surface
 5. selects requested response fields from package stdout
 6. writes those fields back into the active run values
@@ -42,6 +42,20 @@ batch:
 ```
 
 `final` cannot run until `left` exists.
+
+## Run sources
+
+`zn run` accepts local YAML, Markdown front matter, package references, and stdin:
+
+```bash
+zn run file.circuitry.yaml
+zn run file.circuitry.md
+zn run zinc://packages/zinc-chat/files/shapes/chat.circuitry.yaml
+cat graph.circuitry.yaml | zn run -
+cat graph.circuitry.yaml | zn run --report -
+```
+
+`--report` emits structured YAML for package-owned orchestration while normal `zn run` keeps direct shape output.
 
 ## Events
 

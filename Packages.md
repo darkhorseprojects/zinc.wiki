@@ -4,8 +4,8 @@ A package is a directory with a `zinc.pkg.yaml` manifest.
 
 Zinc installs the package root, reads the manifest, and exposes two things:
 
-1. package-owned surfaces
-2. package-owned material reachable through `zinc://`
+1. typed package-owned surfaces
+2. raw package-owned material reachable through `zinc://`
 
 ## Manifest
 
@@ -27,21 +27,15 @@ The package version comes from the URI tag. Do not include `version` in the mani
 
 ## `neighbors`
 
-`neighbors` records package relationships for inspection.
+`neighbors` is package-owned manifest data. Zinc does not parse it, resolve it, install it, update it, or use it for execution ordering.
+
+Read it as raw YAML:
 
 ```bash
-zn pkg neighbors
-zn pkg neighbors --missing
+zn read zinc://packages/openai-responses/manifest/neighbors
 ```
 
-Example output:
-
-```text
-unix-bash -> openai-responses@0.4.4 installed 0.4.4
-powershell -> openai-responses@0.4.4 missing
-```
-
-`neighbors` never triggers installs or updates. Zinc only installs what the user asks it to install, and only updates packages the user asks it to update.
+Packages may interpret simple maps, grouped `any` sets, platform preferences, or no neighbor data at all.
 
 ## `surfaces`
 
