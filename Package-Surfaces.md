@@ -4,8 +4,8 @@ A package manifest exposes surfaces:
 
 ```yaml
 name: unix-bash
-version: "0.2.2"
-uri: git+https://github.com/darkhorseprojects/darkhorseprojects-packages.git@unix-bash-v0.2.2//unix-bash
+version: "0.2.3"
+uri: git+https://github.com/darkhorseprojects/darkhorseprojects-packages.git@unix-bash-v0.2.3//unix-bash
 
 surfaces:
   bash:

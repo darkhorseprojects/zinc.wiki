@@ -1,6 +1,6 @@
 # Shapes
 
-Zinc reads Circuitry files and uses Circuitry to confirm value flow.
+Zinc reads `.yaml` / `.yml` Circuitry files directly. It also accepts `.md` / `.markdown` files with leading YAML front matter and passes only that front matter to Circuitry.
 
 Circuitry discovers mappings with `in` or `out`. Zinc executes a discovered mapping when its host fields include `surface`:
 
