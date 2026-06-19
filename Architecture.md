@@ -1,12 +1,10 @@
 # Architecture
 
-Zinc is the conductor between Circuitry, packages, and history.
+Zinc has three boundaries.
 
-## The three ownership boundaries
+## Circuitry
 
-### Circuitry
-
-Circuitry owns the YAML shape:
+Circuitry owns the reusable shape:
 
 ```text
 circuitry
@@ -17,55 +15,44 @@ out
 $value references
 ```
 
-It flattens grouped `in` and `out` references so Zinc sees the value boundaries.
+It defines value flow. It does not know packages, surfaces, runtime config, packet limits, or history.
 
-Circuitry does not know about:
+## Zinc
+
+Zinc owns environment-native execution:
 
 ```text
-packages
-surface
-preserve
+shape loading
+package records
+surface resolution
+process invocation
+YAML request construction
+YAML field routing
 runtime.parallel
-packet_limit
+packet limits
+run history
+package install/update
+binary update
 ```
 
-Those are Zinc concepts.
+Zinc runs only explicit `surface` entries.
 
-### Packages
+## Packages
 
-Packages own behavior.
-
-A package can expose:
+Packages own extension behavior:
 
 ```text
 surfaces
-settings
-docs
-scripts
-shapes
-assets
 software
+settings
+policy
+prompts
+docs
+orchestration
+relationship semantics
 ```
 
-Package surfaces receive YAML and return YAML. Package settings stay package-owned unless a user explicitly copies or references them elsewhere.
-
-### Zinc
-
-Zinc owns the host runtime:
-
-```text
-package install records
-URI resolution
-surface navigation
-process invocation
-request construction
-response field selection
-runtime.parallel
-per-package packet limits
-event and packet history
-```
-
-Zinc does not infer default surfaces. If an entry should call a package surface, the entry says so with `surface`.
+A package surface receives YAML and returns YAML.
 
 ## Execution flow
 
@@ -73,10 +60,10 @@ Zinc does not infer default surfaces. If an entry should call a package surface,
 shape file
   -> Circuitry parse
   -> Zinc ready-wave executor
-  -> package surface YAML request
-  -> package surface YAML response
+  -> package surface request
+  -> package surface response
   -> active run values
-  -> event and packet history
+  -> runs / steps / packets
 ```
 
-Markdown files enter through the same path after Zinc extracts YAML front matter.
+Markdown files enter the same path after Zinc extracts YAML front matter.

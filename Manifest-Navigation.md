@@ -2,15 +2,15 @@
 
 Installed packages are readable through `zinc://packages`.
 
-Zinc records the installed package root and source URI. It does not store every package file in the database. File reads go back to the installed package directory when requested.
+Zinc records the installed package root and source URI. File reads go back to the installed package directory.
 
-## List installed packages
+## List packages
 
 ```bash
 zn read zinc://packages
 ```
 
-## Read a package manifest
+## Read a manifest
 
 ```bash
 zn read zinc://packages/openai-responses/manifest
@@ -21,10 +21,9 @@ zn read zinc://packages/openai-responses/manifest
 ```bash
 zn read zinc://packages/openai-responses/manifest/neighbors
 zn read zinc://packages/openai-responses/manifest/surfaces/responses
-zn read zinc://packages/unix-bash/manifest/settings/defaults
 ```
 
-The path after `manifest/` is navigated through the installed `zinc.pkg.yaml`.
+The path after `manifest/` is navigated through `zinc.pkg.yaml`.
 
 ## Read a package file
 
@@ -34,6 +33,6 @@ zn read zinc://packages/openai-responses/files/surfaces/responses.py
 
 The path after `files/` is joined under the installed package root. Zinc rejects `.` and `..` segments.
 
-## Boundary note
+## Boundary
 
-Manifest navigation is for reading package facts and files. It does not install missing packages and does not resolve package neighbors.
+Manifest navigation reads package facts and files. It does not install missing packages or resolve neighbors.

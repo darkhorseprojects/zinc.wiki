@@ -2,21 +2,23 @@
 
 Zinc has two update paths:
 
-1. update the `zn` binary
-2. update installed packages
+```text
+zn update       updates the Zinc binary
+zn pkg update   updates installed packages
+```
 
-They are separate. Updating Zinc does not update packages. Updating packages does not update Zinc.
+They are separate.
 
-## Update Zinc
+## Zinc binary
 
 ```bash
 zn update --check
 zn update
 ```
 
-This changes the Zinc binary only when Zinc was installed as a standalone release binary. If the current binary is owned by a package manager, Zinc refuses self-replacement and prints the manager command to use instead. Detected managers include pacman with paru/yay guidance, apt/dpkg, dnf/rpm, zypper/rpm, Homebrew, npm, Scoop, Chocolatey, and winget.
+Standalone release binaries can self-update. Package-manager-owned binaries refuse self-replacement and print the manager command to use instead.
 
-## Update packages
+## Packages
 
 ```bash
 zn pkg update openai-responses --dry-run
@@ -24,27 +26,22 @@ zn pkg update openai-responses --global --yes
 zn pkg update all --global --yes
 ```
 
-Package update uses the installed package URI.
+Package update uses installed package URIs.
 
-For git package URIs, Zinc:
+For git package URIs, Zinc checks matching package tags and updates only explicitly requested packages.
 
-1. reads the installed package record
-2. checks the remote repository for newer matching package tags
-3. compares the installed version to the newest matching tag
-4. updates only the package you asked for
-
-Example dry run:
+Example:
 
 ```text
 would update openai-responses 0.4.3 -> 0.4.4 openai-responses-v0.4.4
 ```
 
-If the package is already current:
+If current:
 
 ```text
-would update openai-responses 0.4.3 up to date at 0.4.3
+would update openai-responses 0.4.4 up to date at 0.4.4
 ```
 
-## No automatic neighbor installs
+## Neighbors
 
-Package `neighbors` are raw manifest data. Zinc never downloads, installs, updates, resolves, or orders execution from neighbors.
+`neighbors` is package-owned data. Zinc never installs, updates, resolves, or orders from it.

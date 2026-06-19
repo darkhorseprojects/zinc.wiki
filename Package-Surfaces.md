@@ -1,10 +1,10 @@
 # Package Surfaces
 
-A package surface is a package-owned program that receives YAML on stdin and returns YAML on stdout.
+A package surface is package-owned software with a YAML boundary.
 
-Zinc owns the call contract. The package owns the behavior.
+Zinc owns the call shape. The package owns behavior.
 
-## Surface manifest
+## Manifest entry
 
 ```yaml
 surfaces:
@@ -13,7 +13,7 @@ surfaces:
     python: surfaces/run.py
 ```
 
-Today a surface must provide either:
+A surface currently provides either:
 
 ```yaml
 python: surfaces/run.py
@@ -25,11 +25,11 @@ or:
 command: ./run
 ```
 
-Optional surface fields include `args`, `cwd`, and `env`.
+Optional fields include `args`, `cwd`, and `env`.
 
-## Zinc request
+## Request
 
-When a Circuitry entry names `surface`, Zinc builds a YAML request:
+When a shape entry names `surface`, Zinc builds YAML for stdin:
 
 ```yaml
 surface: unix-bash.bash
@@ -40,7 +40,7 @@ out:
   exit: $exit
 ```
 
-Any other host fields on the entry are passed through as package-owned request fields:
+Other host fields pass through as package-owned request fields.
 
 ```yaml
 answer:
@@ -52,27 +52,16 @@ answer:
     answer: $answer
 ```
 
-The package receives:
+## Response
 
-```yaml
-surface: openai-responses.responses
-model: local-llama
-in:
-  question: What is Zinc?
-out:
-  answer: $answer
-```
-
-## Package response
-
-Package stdout must be direct YAML fields. Zinc does not expect a wrapper such as `output:` or `exit:` around the response.
+Package stdout is direct YAML fields:
 
 ```yaml
 answer: |
-  Zinc coordinates Circuitry execution through package surfaces.
+  Zinc runs package surfaces from Circuitry value flow.
 ```
 
-Zinc maps only the fields requested by the Circuitry entry. Missing requested fields fail the entry.
+Zinc maps only requested fields. Missing requested fields fail the entry.
 
 ## Surface refs
 
@@ -80,4 +69,4 @@ Zinc maps only the fields requested by the Circuitry entry. Missing requested fi
 package.surface
 ```
 
-The package part resolves an installed package. The surface part selects an entry under `surfaces` in that package manifest.
+The package part resolves an installed package. The surface part selects a manifest surface.

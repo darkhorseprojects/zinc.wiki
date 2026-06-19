@@ -1,11 +1,8 @@
 # Packages
 
-A package is a directory with a `zinc.pkg.yaml` manifest.
+A package is a directory with `zinc.pkg.yaml`.
 
-Zinc installs the package root, reads the manifest, and exposes two things:
-
-1. typed package-owned surfaces
-2. raw package-owned material reachable through `zinc://`
+Zinc installs a package root, records its URI, and invokes named surfaces.
 
 ## Manifest
 
@@ -15,7 +12,7 @@ about: OpenAI Responses model package.
 uri: git+https://github.com/darkhorseprojects/darkhorseprojects-packages.git@openai-responses-v0.4.4//openai-responses
 
 neighbors:
-  unix-bash: "0.2.4"
+  unix-bash: git+https://github.com/darkhorseprojects/darkhorseprojects-packages.git@unix-bash-v0.2.4//unix-bash
 
 surfaces:
   responses:
@@ -23,23 +20,17 @@ surfaces:
     python: surfaces/responses.py
 ```
 
-The package version comes from the URI tag. Do not include `version` in the manifest.
+Zinc types only:
 
-## `neighbors`
-
-`neighbors` is package-owned manifest data. Zinc does not parse it, resolve it, install it, update it, or use it for execution ordering.
-
-Read it as raw YAML:
-
-```bash
-zn read zinc://packages/openai-responses/manifest/neighbors
+```text
+name
+uri
+surfaces
 ```
 
-Packages may interpret simple maps, grouped `any` sets, platform preferences, or no neighbor data at all.
+The package version comes from the URI tag. Do not include `version` in the manifest.
 
-## `surfaces`
-
-`surfaces` names package-owned entry points.
+## Surfaces
 
 ```yaml
 surfaces:
@@ -48,29 +39,30 @@ surfaces:
     python: surfaces/run.py
 ```
 
-Zinc invokes a surface by name:
+Surface refs are dot-shaped:
 
 ```text
 unix-bash.bash
 openai-responses.responses
-powershell.powershell
 ```
 
-See [Package Surfaces](Package-Surfaces) for the request/response contract.
+See [Package Surfaces](Package-Surfaces).
 
-## Navigable package material
+## Neighbors
 
-Anything else in the manifest can be read through Zinc:
+`neighbors` is package-owned data. Zinc does not parse, resolve, install, update, or order from it.
 
 ```bash
 zn read zinc://packages/openai-responses/manifest/neighbors
-zn read zinc://packages/openai-responses/manifest/surfaces/responses
 ```
 
-Package files are also reachable:
+## Package material
+
+Manifest data and package files are readable:
 
 ```bash
+zn read zinc://packages/openai-responses/manifest/surfaces/responses
 zn read zinc://packages/openai-responses/files/surfaces/responses.py
 ```
 
-Zinc records the installed package root and URI. It does not copy every package file into the database.
+Zinc records the root and URI. It does not copy every package file into the database.

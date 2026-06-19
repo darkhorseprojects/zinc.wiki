@@ -1,31 +1,27 @@
 # URI Reference
 
-Package source is one URI.
+Zinc uses two reference forms:
 
-## Git package source
+```text
+zinc://...       runtime, package, and history objects
+package.surface executable package surfaces
+```
+
+## Package source URI
 
 ```text
 git+https://github.com/org/repo.git@package-v0.1.0//package-name
 ```
 
-The package version comes from the URI tag. For example:
+The version comes from the tag:
 
 ```text
-openai-responses-v0.4.4
+openai-responses-v0.4.4 -> 0.4.4
 ```
 
-means the installed package version is `0.4.4`.
+Local sources are paths or `file://` URIs.
 
-## Local package source
-
-```text
-file:///home/colin/dev/package
-/home/colin/dev/package
-```
-
-Local package sources install a symlink to the directory. They do not provide a remote version tag.
-
-## Installed package refs
+## Installed packages
 
 ```text
 zinc://packages
@@ -34,4 +30,17 @@ zinc://packages/openai-responses/manifest/neighbors
 zinc://packages/openai-responses/files/surfaces/responses.py
 ```
 
-Installed package refs read records and files from the installed package location. They do not install anything.
+Package refs read installed package records and files. They do not install anything.
+
+## Run history
+
+```text
+zinc://runs
+zinc://runs/<id>
+zinc://runs/<id>/current
+zinc://runs/<id>/steps
+zinc://steps/<id>
+zinc://packets/<id>
+```
+
+These read Zinc runtime history from `~/.zinc/zinc.db`.

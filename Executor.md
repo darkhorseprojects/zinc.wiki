@@ -1,51 +1,44 @@
 # Executor
 
-The executor advances Circuitry entries whose host fields include `surface`.
+The executor runs Circuitry entries whose host fields include `surface`.
 
-It does not own provider behavior, shell policy, prompt meaning, or response meaning. It only prepares the package call and routes the YAML result.
+It does not own provider behavior, shell policy, prompt meaning, or response meaning.
 
-## What Zinc does
+## Per executable entry
 
-For each executable entry, Zinc:
+Zinc:
 
-1. reads `surface` from the entry
-2. resolves the installed package and surface
-3. builds a YAML request from entry fields, recursively resolved `$value` references, `in`, and `out`
-4. invokes the package surface
-5. selects requested response fields from package stdout
-6. writes those fields back into the active run values
-7. records the event and packet history
+1. reads `surface`
+2. resolves the installed package surface
+3. builds a YAML request
+4. invokes the package process
+5. selects requested response fields
+6. writes those fields into active run values
+7. records the ready wave as a step
 
 ## Ready waves
 
-Zinc keeps active run values in memory while a shape runs.
-
-An entry is ready when every input it references is already present. Zinc advances ready entries in waves. `runtime.parallel` controls how many ready entries may run at once in a wave.
-
-Dependent entries wait:
+An entry is ready when all referenced inputs exist. Zinc runs ready entries in waves. `runtime.parallel` limits how many entries may run in one wave.
 
 ```yaml
-batch:
-  left:
-    surface: unix-bash.bash
-    in:
-      command: $a
-    out:
-      output: $left
+left:
+  surface: unix-bash.bash
+  in:
+    command: $a
+  out:
+    output: $left
 
-  final:
-    surface: unix-bash.bash
-    in:
-      left: $left
-    out:
-      output: $done
+final:
+  surface: unix-bash.bash
+  in:
+    left: $left
+  out:
+    output: $done
 ```
 
-`final` cannot run until `left` exists.
+`final` waits for `$left`.
 
 ## Run sources
-
-`zn run` accepts local YAML, Markdown front matter, package references, and stdin:
 
 ```bash
 zn run file.circuitry.yaml
@@ -55,8 +48,34 @@ cat graph.circuitry.yaml | zn run -
 cat graph.circuitry.yaml | zn run --report -
 ```
 
-`--report` emits structured YAML for package-owned orchestration while normal `zn run` keeps direct shape output.
+`--report` adds run and step refs around normal output.
 
-## Events
+## Package-owned orchestration
 
-Every surface invocation is recorded in `~/.zinc/zinc.db` as an event. The event points at request, response, and selected-output packets.
+Packages may call Zinc with generated shapes:
+
+```bash
+cat generated.circuitry.yaml | zn run --report -
+```
+
+Zinc remains the runner. The package owns the loop.
+
+## Run navigation
+
+```bash
+zn run - in zinc://runs/<id>
+zn run - from zinc://steps/<id>
+zn set zinc://runs/<id>/current zinc://steps/<id>
+```
+
+`in` appends to a run. `from` forks from a step. `set` moves the run's current pointer.
+
+## History
+
+Zinc records:
+
+```text
+run  = execution thread
+step = one ready wave
+packet = YAML bytes
+```

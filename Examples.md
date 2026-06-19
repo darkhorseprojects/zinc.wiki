@@ -9,21 +9,18 @@ name: bash status
 in:
   - $command
 
-shell:
-  status:
-    surface: unix-bash.bash
-    in:
-      command: $command
-    out:
-      output: $output
-      exit: $exit
+status:
+  surface: unix-bash.bash
+  in:
+    command: $command
+  out:
+    output: $output
+    exit: $exit
 
 out:
   - $output
   - $exit
 ```
-
-Run it:
 
 ```bash
 zn run examples/bash-status.circuitry.yaml command="pwd"
@@ -39,14 +36,13 @@ name: bash status
 in:
   - $command
 
-shell:
-  status:
-    surface: unix-bash.bash
-    in:
-      command: $command
-    out:
-      output: $output
-      exit: $exit
+status:
+  surface: unix-bash.bash
+  in:
+    command: $command
+  out:
+    output: $output
+    exit: $exit
 
 out:
   - $output
@@ -55,16 +51,16 @@ out:
 
 # Bash status
 
-The body is for humans. Zinc runs the front matter.
+Human notes live here.
 ```
-
-Run it:
 
 ```bash
 zn run examples/bash-status.circuitry.md command="pwd"
 ```
 
-## Parallel ready wave
+Zinc runs the front matter. Circuitry never sees the Markdown body.
+
+## Ready wave
 
 ```yaml
 circuitry: "0.8.2"
@@ -74,33 +70,26 @@ in:
   - $a
   - $b
 
-batch:
-  left:
-    surface: unix-bash.bash
-    in:
-      command: $a
+left:
+  surface: unix-bash.bash
+  in:
     command: $a
-    out:
-      output: $left
-      exit: $left_exit
+  out:
+    output: $left
 
-  right:
-    surface: unix-bash.bash
-    in:
-      command: $b
+right:
+  surface: unix-bash.bash
+  in:
     command: $b
-    out:
-      output: $right
-      exit: $right_exit
+  out:
+    output: $right
 
-  final:
-    surface: unix-bash.bash
-    in:
-      left: $left
-    command: pwd
-    out:
-      output: $done
-      exit: $done_exit
+final:
+  surface: unix-bash.bash
+  in:
+    left: $left
+  out:
+    output: $done
 
 out:
   - $left
@@ -108,10 +97,4 @@ out:
   - $done
 ```
 
-Run it:
-
-```bash
-zn run /tmp/parallel-smoke.circuitry.yaml a="pwd" b="ls"
-```
-
-With `runtime.parallel: 4`, Zinc can run `left` and `right` in the same wave. `final` waits for `$left`.
+With `runtime.parallel: 4`, `left` and `right` may run together. `final` waits.
