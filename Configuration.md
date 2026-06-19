@@ -8,6 +8,8 @@ Zinc reads:
 ```
 
 ```yaml
-defaults:
-  surface: openai-responses.responses
+store:
+  packet_limit: 1048576
 ```
+
+Executable shape entries name their package surface explicitly with `surface`.
