@@ -1,7 +1,37 @@
 # Zinc
 
-Zinc advances ready Circuitry value-boundary mappings by following `surface` refs into package surfaces.
+Zinc is the host runtime for Circuitry shapes.
 
-Circuitry owns format and value boundaries. Zinc owns `packages`, `surface`, `preserve`, execution, and the Limbo database. Packages own behavior and return YAML fields.
+Circuitry describes value boundaries: `in`, `out`, grouping, and `$value` references. Zinc decides which of those boundaries become package surface calls, builds the YAML request, invokes the package, routes the returned YAML fields back into the run, and records what happened.
 
-Zinc records package installs and package surface invocations in `~/.zinc/zinc.db`.
+## Start here
+
+- [Shapes](Shapes) — YAML shapes, Markdown front matter, and executable `surface` entries.
+- [Packages](Packages) — package manifests, `neighbors`, and package-owned surfaces.
+- [Package Surfaces](Package-Surfaces) — what Zinc sends, what packages return, and how surfaces run.
+- [Configuration](Configuration) — runtime parallelism and per-package packet limits.
+- [Manifest Navigation](Manifest-Navigation) — reading installed package manifests and files through `zinc://`.
+- [Executor](Executor) — how Zinc advances ready entries and records history.
+
+## The boundary
+
+```text
+Circuitry  = YAML format + value boundaries
+Zinc      = package navigation + execution + history
+Packages  = behavior + settings + policy + response meaning
+```
+
+Zinc does not infer a default package surface. If an entry should run a package surface, the entry says so:
+
+```yaml
+answer:
+  surface: openai-responses.responses
+  in:
+    question: $question
+  out:
+    answer: $answer
+```
+
+## History
+
+Zinc stores package installs and surface invocations in `~/.zinc/zinc.db`. The database is history and package records, not live run state.
