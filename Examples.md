@@ -1,7 +1,7 @@
 # Examples
 
 ```yaml
-circuitry: "0.8.1"
+circuitry: "0.8.2"
 name: bash status
 
 in:

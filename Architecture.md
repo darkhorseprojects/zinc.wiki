@@ -6,8 +6,10 @@ Packages expose surfaces and return YAML fields.
 
 Zinc:
 
-- finds mappings with `surface`
+- reads Circuitry-discovered value-boundary mappings
+- follows `surface` refs to package surfaces
 - advances mappings whose inputs are available
-- keeps current values in memory
-- uses OS temp as cache
-- writes events and packets to Limbo
+- carries the active run values while execution advances
+- records package installs and surface invocations in Limbo
+
+`packages`, `surface`, and `preserve` are Zinc fields, not Circuitry fields.

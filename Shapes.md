@@ -2,7 +2,7 @@
 
 Zinc reads Circuitry files and uses Circuitry to confirm value flow.
 
-Any mapping with `surface` is executable by Zinc:
+Circuitry discovers mappings with `in` or `out`. Zinc executes a discovered mapping when its host fields include `surface`:
 
 ```yaml
 analysis:
@@ -16,4 +16,4 @@ analysis:
       answer: $answer
 ```
 
-`preserve` is Zinc policy. Circuitry preserves the field as host YAML.
+`surface` is Zinc navigation. `preserve` is Zinc storage policy. Circuitry preserves both as host YAML.
