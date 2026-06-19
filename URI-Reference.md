@@ -1,34 +1,12 @@
 # URI Reference
 
-Zinc reads store and package facts with `zinc://` paths.
+Package source is one URI.
 
-## Store paths
-
-| Path | Returns |
-| --- | --- |
-| `zinc://packages` | Installed package facts. |
-| `zinc://config` | Opaque config values. |
-
-## Package manifest paths
+Examples:
 
 ```text
-zinc://packages/<package>/manifest/<path>
-```
-
-Example:
-
-```text
-zinc://packages/openai-responses/manifest/surfaces/responses
-```
-
-## Package file paths
-
-```text
-zinc://packages/<package>/files/<relative/path>
-```
-
-Example:
-
-```text
+git+https://github.com/org/repo.git@tag//package
+file:///home/colin/dev/package
+zinc://packages/openai-responses
 zinc://packages/openai-responses/files/surfaces/responses.py
 ```
