@@ -23,7 +23,6 @@ There is no public Zinc command grammar and no hardcoded Zinc tool list.
 ```text
 context  prepared loop input
 cwd      current workspace
-store    active Zinc store path
 loop-dir directory containing the active turn.md
 python   configured Python interpreter for default source processes
 ```
