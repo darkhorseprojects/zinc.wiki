@@ -1,44 +1,28 @@
 # Zinc
 
-Zinc is the environment-native runtime for Circuitry.
+Zinc is a local, replaceable host for Circuitry turns.
 
-Circuitry defines the reusable work shape: YAML value boundaries, inputs, outputs, and `$value` references. Zinc runs that shape where the user is, through explicit package surfaces. Packages provide the extension surface and own behavior.
-
-## Start here
-
-- [Shapes](Shapes) — YAML shapes, Markdown front matter, and executable `surface` entries.
-- [Packages](Packages) — package manifests, `neighbors`, and package-owned surfaces.
-- [Package Surfaces](Package-Surfaces) — request/response contract.
-- [Executor](Executor) — ready waves, reports, and run navigation.
-- [URI Reference](URI-Reference) — `zinc://` reads for packages and history.
-- [Configuration](Configuration) — runtime parallelism and packet limits.
-- [Update](Update) — Zinc updates and package updates.
-
-## Boundary
+It stores packets and threads, builds context for source processes, streams source-process output, and records each Circuitry advance.
 
 ```text
-Circuitry = reusable YAML value boundaries
-Zinc     = environment-native execution + history
-Packages = extension surfaces + package-owned meaning
+Packet  = immutable byte record
+Thread  = stored conversation made from packet ranges
+Context = prepared loop input built from a Thread
 ```
 
-Zinc does not infer a default surface. Executable entries say what they run:
+The default agent directory is yours to edit. The installer prepares its Python environment.
 
-```yaml
-answer:
-  surface: openai-responses.responses
-  in:
-    question: $question
-  out:
-    answer: $answer
-```
+## Pages
 
-## History
-
-Zinc stores package records and run history in `~/.zinc/zinc.db`:
-
-```text
-runs
-steps
-packets
-```
+- [Architecture](Architecture)
+- [Configuration](Configuration)
+- [Packets and Threads](Packets-and-Threads)
+- [Context](Context)
+- [Continuation Loop](Continuation-Loop)
+- [Source Processes](Source-Processes)
+- [OpenAI Responses Adapter](OpenAI-Responses-Adapter)
+- [Shell Source Process](Shell-Source-Process)
+- [CLI](CLI)
+- [Install](Install)
+- [Troubleshooting](Troubleshooting)
+- [Examples](Examples)

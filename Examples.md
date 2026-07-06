@@ -1,100 +1,54 @@
 # Examples
 
-## YAML shape
-
-```yaml
-circuitry: "0.8.2"
-name: bash status
-
-in:
-  - $command
-
-status:
-  surface: unix-bash.bash
-  in:
-    command: $command
-  out:
-    output: $output
-    exit: $exit
-
-out:
-  - $output
-  - $exit
-```
+## Initialize editable Zinc home
 
 ```bash
-zn run examples/bash-status.circuitry.yaml command="pwd"
+python3 bin/install.py
+zn init
+zn up
 ```
 
-## Markdown shape
+This creates:
 
-```md
----
-circuitry: "0.8.2"
-name: bash status
-
-in:
-  - $command
-
-status:
-  surface: unix-bash.bash
-  in:
-    command: $command
-  out:
-    output: $output
-    exit: $exit
-
-out:
-  - $output
-  - $exit
----
-
-# Bash status
-
-Human notes live here.
+```text
+config.kdl
+zinc.db
+agent/turn.md
+agent/openai-responses.py
+agent/shell.py
 ```
+
+## Project-local Zinc
 
 ```bash
-zn run examples/bash-status.circuitry.md command="pwd"
+zn here
+ZINC_CONFIG="$PWD/.zinc/config.kdl" zn up
 ```
 
-Zinc runs the front matter. Circuitry never sees the Markdown body.
+Edit `.zinc/agent/turn.md` or replace source processes in `.zinc/agent/` for that project.
 
-## Ready wave
+## Returned Circuitry that uses shell.py
 
-```yaml
-circuitry: "0.8.2"
-name: parallel smoke
+A source process can return:
 
-in:
-  - $a
-  - $b
+```kdl
+circuitry "0.10.0"
 
-left:
-  surface: unix-bash.bash
-  in:
-    command: $a
-  out:
-    output: $left
-
-right:
-  surface: unix-bash.bash
-  in:
-    command: $b
-  out:
-    output: $right
-
-final:
-  surface: unix-bash.bash
-  in:
-    left: $left
-  out:
-    output: $done
-
-out:
-  - $left
-  - $right
-  - $done
+inspect source="$python" {
+  in {
+    args "./shell.py"
+    stdin {
+      cmd "git status --short"
+      cwd $cwd
+    }
+  }
+  out {
+    output $output
+    stderr $stderr
+    code $code
+    shell $shell
+  }
+}
 ```
 
-With `runtime.parallel: 4`, `left` and `right` may run together. `final` waits.
+Zinc runs it because it was returned as `circuitry`; `shell.py` is not called otherwise. The configured `python` path points at the installer-created environment for default Python source processes.

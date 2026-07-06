@@ -1,69 +1,26 @@
 # Architecture
 
-Zinc has three boundaries.
-
-## Circuitry
-
-Circuitry owns the reusable shape:
-
 ```text
-circuitry
-name
-about
-in
-out
-$value references
+Circuitry = document/source-process stepping
+Zinc      = packets, threads, context, UI, configured turn loop
 ```
 
-It defines value flow. It does not know packages, surfaces, runtime config, packet limits, or history.
+A Zinc turn is a Circuitry document, usually `agent/turn.md` in the editable Zinc home.
 
-## Zinc
+The default turn runs the configured `python` interpreter with `args "./openai-responses.py"`. That source process may return `response` to stop or `circuitry` to ask Zinc to run another Circuitry document and continue.
 
-Zinc owns environment-native execution:
+Zinc records packets and source results. It has no provider tool bridge, shell mediation layer, or separate command language.
 
-```text
-shape loading
-package records
-surface resolution
-process invocation
-YAML request construction
-YAML field routing
-runtime.parallel
-packet limits
-run history
-package install/update
-binary update
-```
-
-Zinc runs only explicit `surface` entries.
-
-## Packages
-
-Packages own extension behavior:
+## Data path
 
 ```text
-surfaces
-software
-settings
-policy
-prompts
-docs
-orchestration
-relationship semantics
+append packet
+update thread
+build context
+advance Circuitry
+record packets
+update thread
+build next context
 ```
 
-A package surface receives YAML and returns YAML.
-
-## Execution flow
-
-```text
-shape file
-  -> Circuitry parse
-  -> Zinc ready-wave executor
-  -> package surface request
-  -> package surface response
-  -> active run values
-  -> runs / steps / packets
-```
-
-Markdown files enter the same path after Zinc extracts YAML front matter.
+Circuitry decides readiness, starts source processes, and binds outputs. Zinc stores packets, serves the web UI, streams observations, and records what Circuitry advanced.
