@@ -10,7 +10,7 @@ Thread  = stored conversation made from packet ranges
 Context = prepared loop input built from a Thread
 ```
 
-The default agent directory is yours to edit. The installer prepares its Python environment.
+The default `turn.md` is yours to edit. There is no Python runtime or installer environment to prepare; the default turn calls the configured `completions` HTTP endpoint directly, and shell execution is a plain `$shell` source entry.
 
 ## Pages
 
@@ -20,8 +20,6 @@ The default agent directory is yours to edit. The installer prepares its Python 
 - [Context](Context)
 - [Continuation Loop](Continuation-Loop)
 - [Source Processes](Source-Processes)
-- [OpenAI Responses Adapter](OpenAI-Responses-Adapter)
-- [Shell Source Process](Shell-Source-Process)
 - [CLI](CLI)
 - [Install](Install)
 - [Troubleshooting](Troubleshooting)

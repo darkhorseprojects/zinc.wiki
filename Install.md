@@ -1,14 +1,12 @@
 # Install
 
-Zinc separates package files from editable user files.
-
-Package files contain the `zn` executable, web app assets, and default templates. The Zinc home contains `config.kdl`, `zinc.db`, and the editable `agent/` directory.
+Zinc separates package files from editable user files. There is no Python runtime, virtual environment, or dependency install step — `zn.js` and the web server are Bun/TypeScript throughout, and the only store engine is `@tursodatabase/database`.
 
 ```bash
-python3 bin/install.py
+bun bin/install.js
 ```
 
-The installer builds/copies the bundled web app, installs `zn`, copies default agent templates, creates `agent/.venv`, installs `agent/requirements.txt`, and rewrites default `.py` shebangs to the venv Python.
+The installer installs root and web dependencies, builds the web app (`vite build` for the client, `bun build` for the server), copies `zn.js` and the built web assets into `~/.local/lib/zinc`, and symlinks `~/.local/bin/zn` to it.
 
 Initialize the default home/store/config:
 
@@ -23,4 +21,4 @@ zn here
 ZINC_CONFIG="$PWD/.zinc/config.kdl" zn up
 ```
 
-`zn init` and `zn here` initialize store/config/home. They do not install dependencies; install does that.
+`zn init` and `zn here` initialize store/config/home only — they don't build or install anything. Run `bun bin/install.js` once before either.

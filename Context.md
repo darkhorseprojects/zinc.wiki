@@ -42,7 +42,7 @@ Large threads become a raw tail, head packet refs, and Fibonacci-spaced middle r
 
 The raw tail is the most recent `raw-context-bytes` of raw packet text. Head refs are sequential packet refs from the start of the thread, up to `raw-context-bytes` worth. Middle refs are Fibonacci-spaced between the head and the tail.
 
-These packet references save token overhead in the prompt context. To inspect a packet's full content, the model returns a `circuitry(kdl)` tool call executing `zn packet read --packet ID` (with `--range A:B` if specified).
+These packet references save token overhead in the prompt context. To inspect a packet's full content, the model returns `circuitry` KDL that runs `zn packet read --packet ID` (with `--range A:B` if specified).
 
 `zn packet read` returns exact packet bytes for those references, including packets whose database row holds an overflow pointer.
 

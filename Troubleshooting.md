@@ -1,16 +1,8 @@
 # Troubleshooting
 
-## Source process cannot import `kdl`
-
-Rerun the installer for the active Zinc installation. The installer creates `agent/.venv`, installs `agent/requirements.txt`, and rewrites default source-process shebangs.
-
-```bash
-python3 bin/install.py
-```
-
 ## No response appears
 
-Check the turn output packets. The adapter must bind at least one of:
+Check the turn output packets. The turn's `out` block must bind at least one of:
 
 ```text
 reasoning
@@ -18,12 +10,16 @@ response
 circuitry
 ```
 
-A turn ending with only `reasoning` is an error.
+A step ending with only `reasoning` keeps looping (by design); a turn that never produces `response` or `circuitry` at all is a document error — check `agent/turn.md`'s `out` block declares `circuitry ?circuitry` alongside `response`/`reasoning`, or the returned-circuitry path can never be recognized.
 
-## Shell command failed
+## Shell command rejected
 
-A failed shell command should still produce a packet with `code`, `output`, and `stderr`. A source-process failure means `shell.py` itself could not run or did not receive valid input.
+```text
+command 'rm' is not in the allowlist. Allowed: git, ls, grep, zn, npm, rm, mv
+```
+
+This means a returned-circuitry entry resolved its `source` to the configured `$shell`, and the first argument after `-c` didn't match a name in `allowlist` (config.kdl). The turn's own declared sources are never gated this way — only calls to `$shell` itself are checked.
 
 ## Web app does not start
 
-Run the installer again so the bundled web app is built and copied, then use `zn up` for the active config.
+Run `bun bin/install.js` again so the bundled web app is rebuilt and copied, then use `zn up` for the active config. Check `zn logs` for the server's own startup error.
