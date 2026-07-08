@@ -10,7 +10,7 @@ response
 circuitry
 ```
 
-A step ending with only `reasoning` keeps looping (by design); a turn that never produces `response` or `circuitry` at all is a document error — check `agent/turn.md`'s `out` block declares `circuitry ?circuitry` alongside `response`/`reasoning`, or the returned-circuitry path can never be recognized.
+A step ending with only `reasoning` keeps looping (by design). Zinc looks at the last terminal binding in source-output order, not at the order of fields in `out {}`. Check `agent/turn.md` declares `circuitry ?circuitry` alongside `response`/`reasoning`, or the returned-circuitry path can never be recognized.
 
 ## Shell command rejected
 
