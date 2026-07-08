@@ -12,15 +12,13 @@ Context is a string. Zinc passes it to Circuitry as `state.context`.
 
 Internal code uses `ThreadBody` for ordered packet ranges and `ThreadText` for editable text plus packet-range mapping. Those are implementation details, not public Zinc concepts.
 
-Small threads become full context:
+Small threads become raw text only:
 
 ```md
 # Raw thread
 
-<!-- packet=p1 author=user -->
 hello
 
-<!-- packet=p2 author=assistant -->
 hi
 ```
 
@@ -28,21 +26,20 @@ Large threads become a raw tail, head packet refs, and Fibonacci-spaced middle r
 
 ```md
 # Head packet refs
-- packet: pkt_...
-- packet: pkt_... range: 0:100
+- pkt_...
+- pkt_... 0:100
 
 # Middle packet refs
-- packet: pkt_...
-- packet: pkt_...
+- pkt_...
+- pkt_...
 
 # Raw tail
-<!-- packet=pkt_... author=assistant -->
 ...
 ```
 
 The raw tail is the most recent `raw-context-bytes` of raw packet text. Head refs are sequential packet refs from the start of the thread, up to `raw-context-bytes` worth. Middle refs are Fibonacci-spaced between the head and the tail.
 
-These packet references save token overhead in the prompt context. To inspect a packet's full content, the model returns `circuitry` KDL that runs `zn packet read --packet ID` (with `--range A:B` if specified).
+These packet references save token overhead in the prompt context. To inspect a packet's full content, the model returns `circuitry` KDL that runs `zn packet read --packet ID`.
 
 `zn packet read` returns exact packet bytes for those references, including packets whose database row holds an overflow pointer.
 
