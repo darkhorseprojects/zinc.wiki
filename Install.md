@@ -1,24 +1,19 @@
 # Install
 
-Zinc separates package files from editable user files. There is no Python runtime, virtual environment, or dependency install step — `zn.js` and the web server are Bun/TypeScript throughout, and the only store engine is `@tursodatabase/database`.
+Zinc requires Edge.js and npm.
 
-```bash
-bun bin/install.js
-```
-
-The installer installs root and web dependencies, builds the web app (`vite build` for the client, `bun build` for the server), copies `zn.js` and the built web assets into `~/.local/lib/zinc`, and symlinks `~/.local/bin/zn` to it.
-
-Initialize the default home/store/config:
-
-```bash
+```sh
+edge bin/install.js
 zn init
+zn up
 ```
 
-Project-local setup:
+The installer builds Zinc and Circuitry, copies the built Circuitry package into Zinc, and uses npm global installation under `~/.local` by default. It does not install source-tree symlinks. Set `ZINC_INSTALL_PREFIX` to choose another npm prefix. npm creates the platform command shim.
 
-```bash
-zn here
-ZINC_CONFIG="$PWD/.zinc/config.kdl" zn up
+Initialization installs `theme.kdl`, `turn.md`, and the bundled `definitions/compact.md` only when absent. Schema v8 is fresh-only; explicitly clean an older state before initialization.
+
+```sh
+edge bin/uninstall.js
 ```
 
-`zn init` and `zn here` initialize store/config/home only — they don't build or install anything. Run `bun bin/install.js` once before either.
+Uninstall removes program files. Configuration, databases, packets, and logs remain.

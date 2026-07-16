@@ -1,25 +1,17 @@
 # CLI
 
-```bash
-zn init [--config PATH]
-zn here
-zn up
-zn down
-zn logs [--lines N]
-zn status
-zn stores
-zn packet read --packet ID [--config PATH]
-zn thread list [--config PATH]
-zn thread read --thread ID [--config PATH]
-zn clean [--global] [--all]
+```text
+zn init [--config PATH]       initialize user state
+zn here                       initialize ./.zinc
+zn clean [--here]             remove ./.zinc (default)
+zn clean --user               remove selected user state
+zn clean --thread ID          remove a thread and collect unreachable packets
+zn clean --packet ID          remove one unretained packet
+zn up | down | status         control the host
+zn logs [--lines N]           read host logs
+zn stores                     list registered stores
+zn thread list                list current threads
+zn packet read --packet ID [--from N] [--to N]    write full bytes or a half-open structural range
 ```
 
-`zn init` creates the cross-platform editable Zinc home, store, and config. `zn here` creates project-local store/config in `./.zinc`.
-
-`zn up`, `zn down`, `zn logs`, and `zn status` manage the bundled Zinc web app for the active config. `zn up` starts the app and writes `web.pid` and `web.log` under `zinc-dir`. `zn down` stops that pid. `zn logs` prints the log. `zn status` reports whether the pid is running.
-
-`zn stores` lists the known store files from `stores.jsonl`.
-
-`zn packet read` and `zn thread list`/`read` open the configured store with `@tursodatabase/database` and print exact data — packet bytes as-is, thread rows as `id\ttitle\tupdated`.
-
-`zn clean` removes the local `.zinc` directory (default), the global Zinc home (`--global`), or everything including the installed binary (`--all`).
+For commands other than `clean`, `--config PATH` selects a config file. Bare `zn clean` is identical to `zn clean --here`; `--user` replaces the old cleanup `--config` target and uses `ZINC_CONFIG` or the default user config. Thread and packet cleanup use that selected user config and remain explicit targets. State cleanup stops the host and preserves external stores. Thread cleanup traces both visual and context heads. Packet cleanup refuses either current head, body references, and source-lineage references. Redirected output contains no ANSI styling. Packet reads write bytes directly.

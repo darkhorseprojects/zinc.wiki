@@ -1,25 +1,35 @@
 # Troubleshooting
 
-## No response appears
+## Host does not start
 
-Check the turn output packets. The turn's `out` block must bind at least one of:
-
-```text
-reasoning
-response
-circuitry
+```sh
+zn status
+zn logs
+edge --version
 ```
 
-A step ending with only `reasoning` keeps looping (by design). Zinc looks at the last terminal binding in source-output order, not at the order of fields in `out {}`. Check `agent/turn.md` declares `circuitry ?circuitry` alongside `response`/`reasoning`, or the returned-circuitry path can never be recognized.
+Check that `config.kdl`, `turn.md`, the configured shell, and completion URL exist.
 
-## Shell command rejected
+## `[DONE]` is not valid JSON
 
-```text
-command 'rm' is not in the allowlist. Allowed: git, ls, grep, zn, npm, rm, mv
-```
+The configured completion endpoint emits a provider sentinel. Use an endpoint that emits only codec-valid SSE data and closes the response at completion. Zinc and Circuitry do not interpret provider sentinels.
 
-This means a returned-circuitry entry resolved its `source` to the configured `$shell`, and the first argument after `-c` didn't match a name in `allowlist` (config.kdl). The turn's own declared sources are never gated this way — only calls to `$shell` itself are checked.
+## Unsupported store schema
 
-## Web app does not start
+Zinc performs no migration. Use the appropriate explicit `zn clean --here` or `zn clean --user`, then initialize fresh schema v8 state.
 
-Run `bun bin/install.js` again so the bundled web app is rebuilt and copied, then use `zn up` for the active config. Check `zn logs` for the server's own startup error.
+## Save conflict
+
+Another client committed a newer visual revision. Zinc preserves the dirty local document and does not merge it. Reload or copy the local work into the current document.
+
+## Compact event does not resolve
+
+Inspect `zn logs`, `turn.md`, and `definitions/compact.md`. The compaction result must classify every current context occurrence exactly once and in order. Keep/drop take one source; summaries take adjacent sources and non-empty Markdown.
+
+## Packet overflow mismatch
+
+Restore the named packet file from backup. Zinc refuses data whose size or retained tail differs.
+
+## Native database load failure
+
+Reinstall on the target machine so npm installs the matching Turso native dependency.

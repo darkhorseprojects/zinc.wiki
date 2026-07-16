@@ -1,26 +1,17 @@
 # Zinc
 
-Zinc is a local, replaceable host for Circuitry turns.
+Zinc is a local multiplayer writing surface backed by immutable packets and completed through Circuitry.
 
-It stores packets and threads, builds context for source processes, streams source-process output, and records each Circuitry advance.
+A complete visual thread and a compactable agent context share one source graph. Users edit the visual thread directly. Agent output enters both heads. Forced, threshold-based compaction changes context without removing visible history.
 
-```text
-Packet  = immutable byte record
-Thread  = stored conversation made from packet ranges
-Context = prepared loop input built from a Thread
-```
-
-The default `turn.md` is yours to edit. There is no Python runtime or installer environment to prepare; the default turn calls the configured `completions` HTTP endpoint directly, and shell execution is a plain `$shell` source entry.
-
-## Pages
+Derived visual packets expose direct source tags with in-block diff previews and exact source application. Forking creates an independent thread prefix. Markdown delimiters remain editable source characters and reveal in place around the cursor.
 
 - [Architecture](Architecture)
 - [Configuration](Configuration)
-- [Packets and Threads](Packets-and-Threads)
-- [Context](Context)
-- [Continuation Loop](Continuation-Loop)
-- [Source Processes](Source-Processes)
+- [Storage](Storage)
+- [Completions](Completions)
 - [CLI](CLI)
 - [Install](Install)
 - [Troubleshooting](Troubleshooting)
-- [Examples](Examples)
+
+Authors are unverified descriptions. Zinc has no accounts, authentication, automatic merge, CRDT, or history UI.

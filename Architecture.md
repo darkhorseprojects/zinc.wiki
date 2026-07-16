@@ -1,36 +1,16 @@
 # Architecture
 
 ```text
-Circuitry = document/source-process stepping
-Zinc      = packets, threads, context, UI, configured turn loop
+immutable packets ── visual head  ── stable block manifest ── Solid virtual rows
+                  └─ context head ── Circuitry turn          └─ per-block Lexical
 ```
 
-A Zinc turn is a Circuitry document, usually `agent/turn.md` in the editable Zinc home.
+Zinc owns immutable role-bearing packets, stable block manifests, visual/context heads, fork groups, completion events, and Store transactions. Solid owns thread rows, order, loading, metadata, gutters, and virtualization. Lexical owns editing and selection inside one loaded block.
 
-The default turn calls the configured `$completions` HTTP endpoint directly (Circuitry has native HTTP/SSE source support; no sidecar script is involved). That source entry may return `response` to stop the turn or `circuitry` to hand Zinc another Circuitry document to advance and continue.
+Web first receives a lightweight manifest, then loads visible block payloads in batches. A save sends the complete stable-ID order and only changed blocks. Save acknowledgements update manifest metadata without reopening editors. Clean offscreen editors detach; focused and dirty rows remain pinned.
 
-Zinc records packets and source results. It has no provider tool bridge, shell mediation layer, or separate command language. A single host policy gates the configured `$shell`: if `allowlist` is non-empty in config, shell invocations whose command head isn't listed are rejected before they spawn. Every other source (the turn's own declared sources, HTTP endpoints, nested Circuitry documents) is trusted and passes through untouched.
+Canonical Zinc packet formats project to ordinary rich text and specialized Equation, TSX preview, Reasoning, Shell, Recall, and Error nodes. PacketNode and MarkdownMarkerNode are not part of schema v8. Solid rows provide packet boundaries; ordinary TextNodes retain Markdown source characters.
 
-## Data path
+ZincHost derives role-aware Markdown directly from packet formats. It supplies data and events to Circuitry but no provider prompt. `turn.md` and definitions own provider requests and prompting. Raw context has no packet IDs or source annotations.
 
-```text
-append packet
-update thread
-build context
-advance Circuitry
-record packets
-update thread
-build next context
-```
-
-Circuitry decides readiness, starts source processes, and binds outputs. Zinc stores packets, serves the web UI, streams observations, and records what Circuitry advanced.
-
-## Turn outcome
-
-Only the *last* entry advanced in a step decides the outcome:
-
-```text
-last entry binds response  -> turn ends, response becomes the assistant packet
-last entry binds circuitry -> Zinc advances the returned document, then continues the turn
-otherwise (reasoning only) -> loop continues with updated context
-```
+The backend validates HTTP, serves theme variables and assets, and carries SSE. Zinc has no accounts, authentication, CRDT, merge engine, or hidden complete browser document.

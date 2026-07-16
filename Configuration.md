@@ -1,50 +1,43 @@
 # Configuration
 
-Zinc config is KDL, parsed with the same `kdljs` library Circuitry uses.
+`zn init` and `zn here` create `config.kdl` and `theme.kdl` together.
 
 ```kdl
-store "/path/to/zinc.db"
-turn "/path/to/agent/turn.md"
-zinc-dir "/path/to/zinc-home"
+store "zinc.db"
+turn "turn.md"
+theme "theme.kdl"
+url "localhost"
+port 5173
+author "anonymous"
+completions-url "http://127.0.0.1:30000/v1/responses"
+parallel 4
+context-tokens 32768
+compact-at 80
 raw-context-bytes 8192
 packet-overflow-bytes 65536
-completions-url "https://api.openai.com/v1/chat/completions"
 shell "sh"
+allowlist { git; rg; find; zn }
+```
 
-allowlist {
-  git
-  ls
-  grep
-  zn
-  danger {
-    rm
-    mv
-  }
+Relative store, turn, and theme paths resolve from the config directory. `author` is an unverified local description used for human packet writes. The browser cannot override it. `agent` and `system` are reserved.
+
+The theme file is strict KDL:
+
+```kdl
+theme {
+  background "#090d12"
+  surface "#0e1520"
+  text "#e4e9ef"
+  muted "#73808d"
+  accent "#5d8dff"
+  positive "#86efac"
+  negative "#fca5a5"
+  warning "#fbbf24"
+  info "#7dd3fc"
+  violet "#c4b5fd"
 }
 ```
 
-`turn` points at the editable Circuitry turn document. `zn init` writes it as `turn.md` in `zinc-dir`.
+Every field is required. Unknown, duplicate, missing, and non-hex colors fail startup. Browser borders, glass, syntax colors, diffs, tags, and focus states derive from this palette.
 
-`shell` is the executable the default turn seeds into Circuitry as `$shell`. It defaults to `sh` on Linux/macOS and `pwsh` on Windows; there is no Python interpreter to configure.
-
-`allowlist` gates only the configured `$shell`: a returned-circuitry entry whose source resolves to `$shell` has its command head (the argument after `-c`) checked against this list before it spawns. Nested blocks (like `danger`) are flattened — every leaf name is a permitted command head. An empty or absent allowlist permits everything. The turn's own declared sources, HTTP endpoints, and nested Circuitry documents are never gated.
-
-`raw-context-bytes`: byte budget for the raw tail section and head packet refs in assembled context.
-
-`packet-overflow-bytes`: maximum packet size stored inline in the store. Larger packets are written to an OS temp file; the packet row stores a tail and a pointer.
-
-`zn up`, `zn down`, `zn logs`, and `zn status` manage the bundled Zinc web app using `web.pid` and `web.log` in the Zinc home.
-
-Default homes:
-
-```text
-Linux:   ${XDG_CONFIG_HOME:-~/.config}/zinc
-macOS:   ~/Library/Application Support/Zinc
-Windows: %APPDATA%\Zinc
-```
-
-`zn here` creates project-local store/config in `./.zinc`.
-
-## Known stores
-
-`zn` and the web UI both track which store files exist in `stores.jsonl` under `zinc-dir` — a flat, append-only list of `{"path","name"}` lines, not a database. The packets/threads themselves always live in a `@tursodatabase/database` store file (the one engine used everywhere: CLI, server, and store).
+`compact-at` is an integer percentage from 1 to 100. `raw-context-bytes` is a hard complete-occurrence window. `packet-overflow-bytes` controls when packet bytes move to validated side files.
