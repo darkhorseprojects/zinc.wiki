@@ -1,17 +1,18 @@
 # Zinc
 
-Zinc is a local multiplayer writing surface backed by immutable packets and completed through Circuitry.
+Zinc is a local Agent built from five executable Markdown modules:
 
-A complete visual thread and a compactable agent context share one source graph. Users edit the visual thread directly. Agent output enters both heads. Forced, threshold-based compaction changes context without removing visible history.
+```text
+Agent
+Run
+Database
+Environment
+Builder
+```
 
-Derived visual packets expose direct source tags with in-block diff previews and exact source application. Forking creates an independent thread prefix. Markdown delimiters remain editable source characters and reveal in place around the cursor.
+User identity is supplied separately. Circuitry executes the modules as frozen Luau values. Database stores Slices and Trails; Environment wraps machine authority; Builder installs permanent Agents only after explicit user approval.
 
-- [Architecture](Architecture)
-- [Configuration](Configuration)
-- [Storage](Storage)
-- [Completions](Completions)
-- [CLI](CLI)
-- [Install](Install)
-- [Troubleshooting](Troubleshooting)
-
-Authors are unverified descriptions. Zinc has no accounts, authentication, automatic merge, CRDT, or history UI.
+- [Agents](Agents)
+- [Memory](Memory)
+- [Environment](Environment)
+- [Development](Development)
