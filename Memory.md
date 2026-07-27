@@ -1,29 +1,53 @@
 # Memory
 
-Database has two source tables:
+Zinc stores one history in `state/database.sqlite3`.
 
 ```text
-slices(idx, run, actor, data, overflow)
+runs(id, parent, actor, status, result, created)
+slices(idx, run, actor, data, overflow, search)
 trails(head, position, slice)
 ```
 
-Porter and trigram FTS tables are derived indexes.
+`runs.actor` is the opaque identity supplied for that invocation. Run status is `active`, `complete`, `merged`, `discarded`, or `failed`. Slices use internal role names such as `request`, `zinc`, and `circuitry`.
 
-One request, provider response, Circuitry result/error, or merge marker is one Slice. Values larger than `slice_bytes` spill exactly to an OS temporary file. The persisted reference plus retained UTF-8 tail fits the configured Slice limit. Database alone owns overflow transfer and deletion.
+SQLite foreign keys, `STRICT` tables, WAL mode, and full synchronous writes protect the stored shape. Porter and trigram FTS5 tables are derived indexes maintained by triggers.
 
-Before every provider request:
+## Slices and overflow
+
+Requests, provider responses, tool outputs, and merge markers are Slices. Zinc encodes each exact value with `dkjson`. Only string leaves enter `search`; object keys and numeric structure do not affect recall.
+
+If an encoded value exceeds `slice_bytes`, Zinc writes the exact JSON to `state/slice-<idx>.json`. The row keeps the spill path and a bounded valid UTF-8 tail. Recent and recalled context may use that tail. A current Run requires the exact value and fails with:
 
 ```text
-fresh snapshot
-  → complete current Run
-  → contiguous recent slices ≤ recent_bytes
-  → Porter recall, or trigram after a Porter miss
-  → configured Trail degrees with recency bias
-  → exact outbound body ≤ request_bytes
+current continuation payload is unavailable
 ```
 
-The query comes from the original request plus the latest response and tool outputs. Recalled history does not rewrite the query. Trail edges connect a response head to each Slice that produced it. `degrees = 2` can move from a matching Slice to a response and then to another Slice used for that response.
+if its spill file has disappeared.
 
-Similarity does not imply agreement. Explicit negative or opposing statements remain relevant when they share the subject terms.
+## Retrieval
 
-`request_bytes` does not include the provider response. That response is stored and affects the next request as mandatory continuation.
+Before a provider call, Zinc takes a fresh Slice snapshot and gathers:
+
+```text
+complete current Run
+bounded contiguous recent history
+Porter FTS candidates
+trigram FTS candidates after a Porter miss
+Trail neighbors within degrees
+```
+
+A recursive CTE starts from ranked FTS candidates. Trail weight halves at each edge. The active Run and already selected recent Slices are excluded from recall.
+
+The query frontier contains the original request, latest provider response, and tool outputs from that turn. Recalled memory does not become a new query by itself.
+
+## Request budget
+
+Current-Run items and actor/profile context are mandatory. Zinc drops recent items oldest first until the serialized provider request fits. It then admits recalled items one at a time while space remains.
+
+If mandatory content alone exceeds `request_bytes`, Zinc raises:
+
+```text
+mandatory provider request exceeds request_bytes
+```
+
+The defaults are `request_bytes = 32768`, `recent_bytes = 4096`, `slice_bytes = 32768`, and `degrees = 2`.
