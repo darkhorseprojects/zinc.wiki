@@ -1,45 +1,31 @@
 # Development
 
-Use sibling Circuitry and Zinc checkouts. Zinc's runtime dependencies must be installed for Lua 5.5:
+Zinc is a Portable Agents package, not a second runtime.
 
-```text
-lsqlite3       0.9.6
-LuaFileSystem  1.9.0
-Lua-cURLv3     0.3.13
-dkjson         2.10-1
-```
-
-Circuitry itself requires Zig 0.16.0, Lua 5.5.0, and system cmark-gfm.
+## Synthetic checks
 
 ```sh
-cd circuitry
-zig build test
-zig build -Doptimize=ReleaseSmall
-
-cd ../zinc
-export CIRCUITRY=../circuitry/zig-out/bin/circuitry
-for suite in database environment run lifecycle provider; do
+agent check --directory . --entry zinc.md
+python3 test/lines.py
+for suite in store memory llamacpp run environment builder format_discord integration concurrency; do
   python3 "test/$suite.py"
 done
-python3 bench/database.py
 ```
 
-The five independent suites cover WAL persistence, FTS and Trail recall, spill files, both exact errors, Environment path and command policy, anonymous open tools, private Database authority, opaque actors, child merge/discard, failure cleanup, direct entry invocation, request continuation, and the exact public API.
+## Quality checks
 
-The benchmark times 1,000 Slice appends and one Porter query inside a single Lua process.
+`test/memory_models.py` uses the real embedding and reranking models (`Qwen3-Embedding-0.6B` and `Qwen3-Reranker-0.6B`) for multi-hop retrieval, snapshot crowding, and cross-actor isolation.
 
-## Fixed module tree
+`test/lfm.py` and `test/lfm_children.py` run natural grounded tasks and multi-turn child executions against the pinned `LiquidAI/LFM2.5-2.6B-GGUF` server. Malformed calls fail normally; Zinc has no XML or output-repair layer.
 
-```text
-agent.md
-core/run.md
-core/database.md
-core/env.md
-core/builder.md
-```
+`bench/memory.py` builds 100,000 indexed Slices and reports build time plus median and p95 retrieval latency.
 
-These are Zinc's only executable Markdown modules. Each handwritten file stays at or below 300 physical lines. Their executable Teal stays below 670 nonblank lines in total, and each production function stays at or below 40 meaningful lines.
+## Release gates
 
-`user.example.md` is a profile template, not an executable module. Copy it to the installed Agent's `state/user.md`. Tests create temporary installed Agents and never write deployment state into the source checkout.
-
-Zinc does not vendor its Lua libraries. CI installs the pinned upstream versions, builds Circuitry, and runs the same five suites.
+- all synthetic and real-model tests pass;
+- production remains at or below 850 readable lines;
+- the 8192-token `llama-server` accepts contexts bounded by `context_bytes`;
+- dependency revisions and hashes match `dependencies.lock`;
+- README and wiki describe only current behavior;
+- the complete diff is reviewed before local commits;
+- no remote action is part of the release procedure.

@@ -1,18 +1,21 @@
 # Zinc
 
-Zinc is one local Agent with one SQLite history. Five executable Markdown modules define it:
+Zinc is a persistent local Agent implemented as a Portable Agents package. Portable Agents owns Markdown/Lua execution, module authority, allocator limits, worker deadlines, and package validation. Zinc owns durable Runs, hybrid Memory, the llama.cpp completion and tool loop, delegated Environment policy, Builder guidance, and final Discord-safe output.
 
-```text
-Agent        provider boundary and direct entry
-Run          durable Run lifecycle and public API
-Database     slices, trails, overflow, and retrieval
-Environment  constrained files, HTTP, shell, and profile access
-Builder      anonymous open tool execution
-```
+## Principles
 
-Circuitry supplies Markdown projection, module sealing, Lua 5.5, and the raw process boundary. Zinc supplies JSON, persistence, provider requests, identity, retrieval, tools, and machine policy.
+- Every request, provider output, tool result, merge, and final result is an immutable Slice.
+- Memory is selected completed history, isolated by actor and Run snapshot.
+- The complete active Run drives retrieval after each nonterminal iteration.
+- Generated work is evaluated within Portable Agents via `run_lua`.
+- Files, HTTP, and shell are explicit delegated capabilities, not an OS sandbox.
+- Only the final validated normal provider message is public.
+- Dependencies and models are provisioned separately and never downloaded at runtime.
 
-- [Agents](Agents)
+## Map
+
+- [Runs and Slices](Runs-and-Slices)
 - [Memory](Memory)
 - [Environment](Environment)
+- [Builder](Builder)
 - [Development](Development)

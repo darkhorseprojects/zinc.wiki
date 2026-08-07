@@ -1,53 +1,24 @@
 # Memory
 
-Zinc stores one history in `state/database.sqlite3`.
+Memory is a bounded projection of durable completed history.
 
-```text
-runs(id, parent, actor, status, result, created)
-slices(idx, run, actor, data, overflow, search)
-trails(head, position, slice)
-```
+## Index
 
-`runs.actor` is the opaque identity supplied for that invocation. Run status is `active`, `complete`, `merged`, `discarded`, or `failed`. Slices use internal role names such as `request`, `zinc`, and `circuitry`.
+After a Run completes or merges, Zinc indexes its request and final Zinc response. Each eligible Slice is indexed in `store`:
 
-SQLite foreign keys, `STRICT` tables, WAL mode, and full synchronous writes protect the stored shape. Porter and trigram FTS5 tables are derived indexes maintained by triggers.
+- an FTS5 entry;
+- a 1024-dimensional `sqlite-vec` embedding from the configured `Qwen3-Embedding-0.6B` model served via `llama-server`.
 
-## Slices and overflow
-
-Requests, provider responses, tool outputs, and merge markers are Slices. Zinc encodes each exact value with `dkjson`. Only string leaves enter `search`; object keys and numeric structure do not affect recall.
-
-If an encoded value exceeds `slice_bytes`, Zinc writes the exact JSON to `state/slice-<idx>.json`. The row keeps the spill path and a bounded valid UTF-8 tail. Recent and recalled context may use that tail. A current Run requires the exact value and fails with:
-
-```text
-current continuation payload is unavailable
-```
-
-if its spill file has disappeared.
+Vector rows carry actor and Slice snapshot metadata. Those boundaries are applied inside KNN search, before the nearest-neighbor limit.
 
 ## Retrieval
 
-Before a provider call, Zinc takes a fresh Slice snapshot and gathers:
+Hop zero uses the complete active Run as its frontier. After a nonterminal provider response or tool result, Zinc reruns retrieval from the updated Run, so generated source and exact errors can retrieve relevant history.
 
-```text
-complete current Run
-bounded contiguous recent history
-Porter FTS candidates
-trigram FTS candidates after a Porter miss
-Trail neighbors within degrees
-```
+Semantic, lexical, and recency signals contribute weighted reciprocal rank by distinct Slice. Repeated matching passages from one Slice cannot consume distinct-Slice rank positions. The strongest matched passage represents that Slice for an optional later hop.
 
-A recursive CTE starts from ranked FTS candidates. Trail weight halves at each edge. The active Run and already selected recent Slices are excluded from recall.
+Candidates from KNN search and recency queues are reranked using the configured `Qwen3-Reranker-0.6B` model through `/v1/rerank`.
 
-The query frontier contains the original request, latest provider response, and tool outputs from that turn. Recalled memory does not become a new query by itself.
+Final candidates are ordered by score, encoded size, and recency. Zinc greedily retains whole Slices only while the complete provider request fits `context_bytes`, then restores chronological order.
 
-## Request budget
-
-Current-Run items and actor/profile context are mandatory. Zinc drops recent items oldest first until the serialized provider request fits. It then admits recalled items one at a time while space remains.
-
-If mandatory content alone exceeds `request_bytes`, Zinc raises:
-
-```text
-mandatory provider request exceeds request_bytes
-```
-
-The defaults are `request_bytes = 32768`, `recent_bytes = 4096`, `slice_bytes = 32768`, and `degrees = 2`.
+`store_bytes` bounds the total historical Store JSON scanned backward from the tail; `context_bytes` bounds the total retrieved-memory JSON placed in a Run.
