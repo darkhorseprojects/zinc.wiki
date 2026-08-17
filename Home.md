@@ -1,21 +1,15 @@
 # Zinc
 
-Zinc is a persistent local Agent implemented as a Portable Agents package. Portable Agents owns Markdown/Lua execution, module authority, allocator limits, worker deadlines, and package validation. Zinc owns durable Runs, hybrid Memory, the llama.cpp completion and tool loop, delegated Environment policy, Builder guidance, and final Discord-safe output.
+Zinc is a Portable Agents package with flat durable results and episodic conversational retrieval. Portable Agents owns
+Lua authority, native registration, worker framing, deadlines, and process cleanup. Zinc owns the streamed item loop,
+generated `_ENV`, immediate completed-item persistence, chronological and semantic context lanes, unconditional FTS
+literal grounding, contextual Cygnet graph expansion, immutable-anchor Nemotron ranking, and registered host policy.
 
-## Principles
+Generated Lua discovers capabilities through native `package.loaded` and loads them through native `require`. Zinc does
+not contain Connector-specific capability names.
 
-- Every request, provider output, tool result, merge, and final result is an immutable Slice.
-- Memory is selected completed history, isolated by actor and Run snapshot.
-- The complete active Run drives retrieval after each nonterminal iteration.
-- Generated work is evaluated within Portable Agents via `run_lua`.
-- Files, HTTP, and shell are explicit delegated capabilities, not an OS sandbox.
-- Only the final validated normal provider message is public.
-- Dependencies and models are provisioned separately and never downloaded at runtime.
-
-## Map
-
-- [Runs and Slices](Runs-and-Slices)
-- [Memory](Memory)
-- [Environment](Environment)
-- [Builder](Builder)
-- [Development](Development)
+- [[Design]]
+- [[Host]]
+- [[Retrieval]]
+- [[Results]]
+- [[Development]]
