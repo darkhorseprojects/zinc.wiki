@@ -11,12 +11,12 @@ soon as the lane is full.
 
 ## Literal grounding
 
-The proposal service uses the same FTS5 `unicode61` tokenization as Store. It orders maximal request literals and
-request tokens before Cygnet additions, then emits at most `max_proposal_terms`. Unknown, ambiguous, unusual, named,
-recent, and technical values therefore remain useful without Cygnet. The response reports whether this ordered list was
-truncated.
+Store owns grounding with a temporary FTS5 `unicode61` tokenizer. It orders request literals and tokens before Cygnet
+additions, up to `max_proposal_terms`. Unknown, ambiguous, named, recent, and technical values therefore remain useful
+without Cygnet. If local terms fill the budget, Zinc skips the semantic request.
 
-Cygnet only adds terms. It never gates raw FTS literals or displaces them with semantic additions.
+Cygnet receives ordered tokens and underscore forms and returns semantic additions only. It never gates or replaces
+local terms.
 
 ## Cygnet attention
 
@@ -35,20 +35,19 @@ An attention of zero is uniform structural commonness. Positive values are less 
 common. Zinc activates a language/form pair when:
 
 ```text
-A_l(f) >= cygnet_attention_minimum
+A_l(f) >= semantic_attention_cutoff
 ```
 
-The initial default is zero. Attention filters forms, not senses. Every concept mapped from every activated form is a
-seed. If a longest form is rejected, shorter forms in that span remain eligible. All raw literals remain available to
-FTS regardless of attention.
+The default cutoff is zero. Only forms and lexicalizations in configured `semantic_language` participate. Attention
+filters forms, not senses. Every concept mapped from every activated form is a seed. If a longest form is rejected,
+shorter forms in that span remain eligible. Local terms remain available to FTS regardless of attention.
 
-## Semantic steps
+## Semantic depth
 
 Every sense concept of an activated form is in the depth-zero frontier. Same-concept lexicalizations are depth zero.
-`semantic_steps = 0` emits those lexicalizations without traversing edges. For each depth from one through
-`semantic_steps`, Zinc follows every enabled outgoing edge from the complete prior frontier
-and emits every target lexicalization in the matched form's language. A visited concept set per activated form/language
-terminates cycles.
+`semantic_depth = 0` emits those lexicalizations without traversing edges. At each later depth through
+`semantic_depth`, Zinc follows every enabled outgoing edge from the prior frontier. A visited concept set terminates
+cycles. Lexicalizations are yielded deterministically and traversal stops when the remaining term capacity is full.
 
 There is no sense selection, top-k edge selection, branch cap, family quota, or corpus recursion. Domain topic/region
 edges contribute to startup structural attention but do not emit vocabulary. `other`, `exemplifies`, and
@@ -59,12 +58,12 @@ actual records.
 
 Zinc performs exactly:
 
-1. one proposal request using the original request, `semantic_steps`, `cygnet_attention_minimum`, and
-   `max_proposal_terms`;
+1. Store grounding followed, when capacity remains, by one token-only proposal request using `semantic_language`,
+   `semantic_depth`, and `semantic_attention_cutoff`;
 2. one FTS5/BM25 Store query with `LIMIT max_retrieval_candidates`;
 3. chronological-lane duplicate removal;
 4. one pinned Nemotron rerank against the original request, using the largest candidate prefix whose exact JSON request
-   fits `max_rerank_request_bytes`;
+   fits `max_model_request_bytes`;
 5. one complete-record prefix pack that stops at the first non-fit.
 
 Ascending record ID breaks exact reranker score ties. Proposal, candidate, and reranker-prefix bounds are explicit.

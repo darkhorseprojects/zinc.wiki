@@ -19,7 +19,7 @@ immutable-anchor retrieval, host policy, SSE, model protocols, and real worker i
 Run the production proposal service against the pinned official source:
 
 ```sh
-python tools/proposals.py --cygnet /runtime/cygnet.db --port 8002 --concurrency 1
+python tools/proposals.py --cygnet /runtime/cygnet.db --port 8002 --concurrency 1 --maximum-request-bytes 1048576
 ```
 
 The service verifies Cygnet, computes relation-balanced structural mass and language normalization at startup, then
