@@ -3,10 +3,11 @@
 [`host.md`](https://github.com/darkhorseprojects/zinc/blob/main/host.md) is the user-authored host registration. It contains the capability guide, file roots, HTTP origins, inherited process variables, executable/argv commands, and a short Program cell:
 
 ```lua
+require("src.dependencies").activate(package.directory)
 return require("src.host").new(document.Host)
 ```
 
-`src.host` is explicitly authorized. `host.md` itself remains restricted and returns the narrower concrete capability registered as `host`.
+`src.dependencies` and `src.host` are explicitly authorized. `host.md` remains restricted. It activates Zinc's package-local Lua closure before opening Host, then returns the narrower concrete capability registered as `host`.
 
 ## Files
 

@@ -12,7 +12,7 @@ soon as the lane is full.
 ## Literal grounding
 
 Store owns grounding with a temporary FTS5 `unicode61` tokenizer. It orders request literals and tokens before Cygnet
-additions, up to `max_proposal_terms`. Unknown, ambiguous, named, recent, and technical values therefore remain useful
+additions, up to `max_semantic_terms`. Unknown, ambiguous, named, recent, and technical values therefore remain useful
 without Cygnet. If local terms fill the budget, Zinc skips the semantic request.
 
 Cygnet receives ordered tokens and underscore forms and returns semantic additions only. It never gates or replaces
@@ -20,8 +20,8 @@ local terms.
 
 ## Cygnet attention
 
-Request-time Cygnet does not choose a sense. The proposal service reads canonical Cygnet directly and computes a
-relation-balanced stationary concept distribution `g` at startup. For language `l`, concept `c`, and normalized form
+Request-time Cygnet does not choose a sense. The deterministic sidecar stores a relation-balanced stationary concept
+distribution `g`. For language `l`, concept `c`, and normalized form
 `f`, let `L_l(c)` be the number of forms for that concept in that language, `V_l` be the language vocabulary, and `Z_l`
 be the structural mass of concepts lexicalized in that language. Form probability and attention are computed for
 matched request forms:
@@ -58,7 +58,7 @@ actual records.
 
 Zinc performs exactly:
 
-1. Store grounding followed, when capacity remains, by one token-only proposal request using `semantic_language`,
+1. Store grounding followed, when capacity remains, by one direct Cygnet expansion using `semantic_language`,
    `semantic_depth`, and `semantic_attention_cutoff`;
 2. one FTS5/BM25 Store query with `LIMIT max_retrieval_candidates`;
 3. chronological-lane duplicate removal;
@@ -66,6 +66,6 @@ Zinc performs exactly:
    fits `max_model_request_bytes`;
 5. one complete-record prefix pack that stops at the first non-fit.
 
-Ascending record ID breaks exact reranker score ties. Proposal, candidate, and reranker-prefix bounds are explicit.
+Ascending record ID breaks exact reranker score ties. Semantic input, exact-form, expansion, candidate, and reranker-prefix bounds are explicit.
 Records are never chunked or silently shortened for reranking or context. There are no recursive frontiers, corpus
 vectors, recency multipliers, padding, skipping, or silent model-failure replacement.
