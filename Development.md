@@ -20,9 +20,7 @@ The Lua suite covers Store and actor-qualified FTS, concurrent writers, semantic
 `tools/cygnet_index.lua` deterministically derives `data/cygnet-index.db` from the pinned read-only `data/cygnet.db`:
 
 ```sh
-moon run build-cygnet -- \
-  data/cygnet.db data/cygnet-index.db \
-  aae2cdb1418c1435558584a91181e1cb94459f2506c16f2be4b00e81428deaff
+moon run build-cygnet
 ```
 
 The sidecar records the Cygnet source identity, relation-balanced concept mass, language normalization, vocabulary counts, and maximum form lengths. `src.cygnet` verifies the identity and performs request-time matching and graph expansion directly in Lua.
