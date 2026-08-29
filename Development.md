@@ -1,32 +1,9 @@
 # Development
 
-Zinc uses Moonstone 0.4.1 and Lua 5.5. Portable Agents 1.0.0 must be built in the sibling `../portable-agents` checkout. Moonstone owns Zinc's runtime modules, native builds, test tools, lock, and Ballad release graph.
+Lux locks Lua 5.5, lunajson, and the vendored `lsqlite3complete` package. SQLite enables FTS5 and omits loadable extensions.
 
-```sh
-moon sync --locked
-moon run format-check
-moon run lint
-moon run test
-moon run benchmark
-moon run agent-check
-moon run release
-moon run integration
-```
+The raw Cygnet release is an index-build input only. `tools/cygnet_index.lua` publishes one self-contained runtime database. Release jobs verify its source identity and checksum rather than rebuilding it on every platform.
 
-The Lua suite covers Store and actor-qualified FTS, concurrent writers, semantic bounds, direct Cygnet expansion, SSE framing, model protocols, retrieval packing, generated-state isolation, Host path and process policy, and package-local dependency activation. A real Cygnet benchmark must stay below 4 ms median for representative expansion. Live model qualification is separate because Zinc neither starts nor downloads model services.
+Deterministic tests cover SSE, SQLite, Cygnet, retrieval, and the run-loop state machine. Live conformance tests cover the pinned chat model, tool continuation, reranking, temporary and durable full-agent execution, parallel tools, and cancellation.
 
-## Cygnet
-
-`tools/cygnet_index.lua` deterministically derives `data/cygnet-index.db` from the pinned read-only `data/cygnet.db`:
-
-```sh
-moon run build-cygnet
-```
-
-The sidecar records the Cygnet source identity, relation-balanced concept mass, language normalization, vocabulary counts, and maximum form lengths. `src.cygnet` verifies the identity and performs request-time matching and graph expansion directly in Lua.
-
-## Distribution
-
-`partiture.lua` includes immutable Zinc source, both Cygnet databases, and only the runtime Lua modules Zinc imports. It rejects runtime state by construction: `store/`, SQLite WAL/SHM files, Moonstone state, test tools, and checkout metadata are absent. `moon run release` writes the deterministic Linux archive and `SHA256SUMS`; `moon run integration` runs that package with Portable Agents, a temporary package directory, invalid ambient Lua paths, and a Lua HTTP fixture.
-
-Native Windows support remains blocked until Moonstone, Lua 5.5, Portable Agents, Lua-cURL, LuaSQLite3, and luv pass together on Windows.
+A platform is supported only after the complete PA→Zinc path passes natively with locked offline resolution.
