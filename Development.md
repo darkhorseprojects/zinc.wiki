@@ -7,7 +7,7 @@ Run:
 ```sh
 /tmp/lux-install-042/bin/lx test
 lua tools/benchmark.lua
-agent check --directory . --entry zinc.md --lua-memory 96MiB --process-memory 512MiB --wall-time 2m
+agent check --directory . --entry zinc.md --lua-memory 96MiB
 ```
 
 The locked Lux closure must replay offline. Live qualification covers template rendering, tokenization, long context, chat, reranking, temporary and durable turns, history, retrieval, parallel tools, and correction.

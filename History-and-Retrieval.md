@@ -1,6 +1,6 @@
 # History and Retrieval
 
-`require("zinc.history")` is always available. `available()` distinguishes temporary and durable turns. Durable `read`, `around`, and nested `ask` are bound to the current actor and conversation start; generated code cannot select another actor.
+`require("zinc.history")` is always available. In temporary turns `read` and `around` return nil while `ask` rejects the call. Durable operations are bound to the current actor and conversation start; generated code cannot select another actor.
 
 Completed requests, reasoning, responses, calls, and tool outputs commit before their events. Oversized records retain a valid UTF-8 suffix according to `max_stored_record_bytes`.
 
