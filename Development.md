@@ -1,9 +1,13 @@
 # Development
 
-Lux locks Lua 5.5, lunajson, and the vendored `lsqlite3complete` package. SQLite enables FTS5 and omits loadable extensions.
+The physical tree uses `src/history.lua` for public `zinc.history` and `src/internal/*.lua` for private `zinc.internal.*`. Root `design.md` publishes `zinc.design` and its optional guide.
 
-The raw Cygnet release is an index-build input only. `tools/cygnet_index.lua` publishes one self-contained runtime database. Release jobs verify its source identity and checksum rather than rebuilding it on every platform.
+Run:
 
-Deterministic tests cover SSE, SQLite, Cygnet, retrieval, and the run-loop state machine. Live conformance tests cover the pinned chat model, tool continuation, reranking, temporary and durable full-agent execution, parallel tools, and cancellation.
+```sh
+/tmp/lux-install-042/bin/lx test
+lua tools/benchmark.lua
+agent check --directory . --entry zinc.md --lua-memory 96MiB --process-memory 512MiB --wall-time 2m
+```
 
-A platform is supported only after the complete PA→Zinc path passes natively with locked offline resolution.
+The locked Lux closure must replay offline. Live qualification covers template rendering, tokenization, long context, chat, reranking, temporary and durable turns, history, retrieval, parallel tools, and correction.

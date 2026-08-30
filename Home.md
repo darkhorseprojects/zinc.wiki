@@ -1,10 +1,10 @@
 # Zinc
 
-Zinc is a Portable Agents package with optional durable results, bounded retrieval, and parallel generated Lua tools.
+Zinc is a Portable Agents package with optional durable history, exact token accounting, Cygnet retrieval, and parallel generated Lua tools.
 
-Start the pinned model router, then run `zinc.md` with an actor argument. Set `config.store` to `false` for temporary work or a package-relative SQLite filename for durable conversation history.
+Generated code uses normal `require` and can inspect `package.loaded`. Zinc publishes `zinc.design` and `zinc.history`; implementation remains under `zinc.internal.*`.
 
 - [Configuration](Configuration)
 - [Models](Models)
-- [Results and Retrieval](Results-and-Retrieval)
+- [History and Retrieval](History-and-Retrieval)
 - [Development](Development)
