@@ -5,7 +5,7 @@ The physical tree uses `src/history.lua` for public `zinc.history` and `src/inte
 Run:
 
 ```sh
-/tmp/lux-install-042/bin/lx test
+lx test
 lua tools/benchmark.lua
 agent check --directory . --entry zinc.md --lua-memory 96MiB
 ```

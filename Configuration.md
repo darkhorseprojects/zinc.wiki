@@ -10,4 +10,4 @@
 - `retrieval`: independent token windows and semantic candidate settings.
 - `host`: file roots, HTTP origins, selected variables, and fixed commands.
 
-Package initialization parses Markdown explicitly, configures `pa.host`, initializes `zinc.internal.*`, loads public `zinc.design` and `zinc.history`, and returns the entry function. There is no trust list.
+Package initialization reads its parsed document from `pa.markdown()`, configures `pa.host`, initializes `zinc.internal.*`, loads public `zinc.design` and `zinc.history`, and returns the entry function. There is no trust list.
