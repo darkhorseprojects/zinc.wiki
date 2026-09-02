@@ -1,7 +1,9 @@
 # Models
 
-Chat compatibility requires `/v1/chat/completions`, `/apply-template`, `/tokenize`, Jinja tool calling, and `run_lua`. Reranker compatibility requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based indices.
+Chat compatibility requires `/v1/chat/completions`, `/apply-template`, `/tokenize`, Jinja tool calling, and the `run_lua` tool. Reranker compatibility requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based indices.
 
-Zinc renders the actual messages, tool schema, and generation prefix, then tokenizes that prompt exactly. Generation receives the remaining context after the configured minimum output reserve. Reranker passages are selected by exact tokenizer results.
+Zinc renders and tokenizes the actual messages, tool schema, and generation prefix. Generation receives the context left after the minimum output reserve.
 
-Model limits live in their model records. `models.ini` is the pinned deployment, while the explicit endpoint protocols define runtime compatibility.
+HTTP is blocking and bounded by the PA host grant. Zinc parses CRLF-normalized SSE events from the complete bounded response, limits each event, requires `[DONE]`, validates finish reasons, rejects duplicate tool IDs and malformed indices, and executes calls in model order. `parallel_tool_calls` is false.
+
+`models.ini` records the pinned deployment. Endpoint protocols define runtime compatibility.
