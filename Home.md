@@ -1,8 +1,8 @@
 # Zinc
 
-Zinc is a Portable Agents package with optional durable history, exact token accounting, and Cygnet retrieval. Model requests and generated tools are blocking and sequential.
+Zinc is a Portable Agents package with durable actor-isolated history, exact token accounting, Cygnet retrieval, sequential generated tools, and invocation-owned optional budgets.
 
-Generated code can inspect the sealed registry and require `zinc.design` or actor-bound `zinc.history`. Implementation remains under `zinc.internal.*`.
+Generated code receives a deterministic list of sealed modules and host authority, can inspect `package.loaded`, and can require `zinc.design`, actor-bound `zinc.history`, or mounted capabilities. Implementation remains private under `zinc.internal.*`.
 
 - [Configuration](Configuration)
 - [Models](Models)
