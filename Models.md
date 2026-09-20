@@ -1,9 +1,17 @@
 # Models
 
-Chat compatibility requires `/v1/chat/completions`, `/apply-template`, `/tokenize`, Jinja tool calling, and `run_lua`. Reranker compatibility requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based indices.
+Chat compatibility requires non-stream `/v1/chat/completions`, `/tokenize`, the embedded Jinja tool template, and the `run_lua` function tool. Reranking requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based result indices.
 
-Zinc renders and tokenizes the exact messages, capability-bearing system prompt, tool schema, and generation prefix. If `maximum_output_tokens` is supplied, prompt plus maximum must fit context. Otherwise generation receives the model’s remaining physical context.
+The official LFM2.5-2.6B generation settings are configured in `models.ini`:
 
-Each model HTTP call receives optional invocation timeout/request/response limits. Zinc validates dense tokenizer arrays, CRLF-normalized SSE boundaries, optional event bytes, exactly one `[DONE]`, no post-completion data, accepted finish reasons, dense nonnegative tool indices, unique nonempty IDs, strict `run_lua` arguments, and configured tool count when present. `parallel_tool_calls` is false and execution is sequential.
+```text
+temperature = 0.1
+top-k = 50
+repetition penalty = 1.1
+```
 
-`models.ini` records the pinned deployment. Endpoint protocols define runtime compatibility.
+Zinc does not render the chat template itself. The server applies its embedded template. A completion normalizes to reasoning, content, calls, and OpenAI wire calls. Calls take precedence over mixed content; content without calls completes; truncated and outputless completions fail.
+
+Every generated Lua source is tokenized before Store admission. Every accepted Eval result is tokenized and retained without a second quota check. Retrieval uses the same chat tokenizer for exact fitting.
+
+Parallel calls are submitted through one table-form `pa.eval`. Current PA returns `{ok,value}` for each source, preserving individual tracebacks and source order.

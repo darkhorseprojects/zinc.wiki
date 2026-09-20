@@ -1,21 +1,23 @@
 # Configuration
 
-`zinc.md` owns behavior and model facts. `host.md` owns authority.
+`package/zinc.md` owns model, Store, retrieval, quota, and runtime configuration. `package/presets/{unsafe,safe,no-host}.md` own operational instructions and capability definitions.
 
-Static model facts are endpoint, model identity, template/tokenizer endpoints, context size, and reranker passage capacity. Static memory facts are Store/Cygnet paths and semantic language/depth/attention behavior.
+Opaque config is strict UTF-8 JSON:
 
-`host.md` grants the package root, exact model origin, `rg` argv shape, explicit shell shape, cwd, and per-process child-to-Agent environment mappings. It defines no `ZINC_*` or `PA_*` variables and no operational defaults. Generated process calls use concrete canonical programs/argv and provide timeout and stdin/stdout/stderr limits.
+```json
+{
+  "version": 1,
+  "actor": "account:42",
+  "preset": "safe",
+  "quota": null,
+  "imports": {}
+}
+```
 
-`argv[1]` is the actor. Optional strict JSON in `argv[2]` may contain:
+All five fields are required and unknown fields fail. `quota` is `null` for the package default or a positive per-run override.
 
-- `maximum_model_calls`
-- `maximum_output_tokens`
-- `maximum_tool_calls`
-- `maximum_event_bytes`
-- `maximum_record_bytes`
-- optional HTTP timeout/request/response fields
-- optional chronological, semantic, grounding, form, and candidate retrieval fields
+The configured preset resolves `$HOME` as root `home` with read, write, and search operations. It defines exact HTTP actions for local model health and model-list routes. Edit its Lua table to change roots, operations, actions, signatures, adapters, or implementations. “Safe” means configured.
 
-Unknown or invalid fields fail. Missing fields are unbounded at Zinc’s layer. A supplied model-call counter is shared by root and nested requests.
+Unsafe accepts request-selected PA roots, HTTP coordinates, and absolute process executables. No-host adds no filesystem, HTTP, search, or process capability.
 
-Zinc ships `agent-connector.yaml` with a recommended policy and explicit runtime mapping but no Discord IDs. Connector serializes that YAML mapping only at the argv JSON boundary.
+Generated prompts list every resolved root, operation, HTTP action, nested Zinc target, Import, and Lua signature available in that call.

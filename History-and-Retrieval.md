@@ -1,7 +1,13 @@
 # History and retrieval
 
-`require("zinc.history")` is actor- and request-bound. `read`, `around`, and nested `ask` cannot select another actor or read records at/after the current request start. One optional model-call counter is shared by root and nested asks.
+Root input contains exactly `question`, `parent`, and `memory`. Actor, root preset, and quota come from trusted opaque config. Parent selects branch attachment. Memory independently selects the inclusive event boundary.
 
-Requests, reasoning, responses, calls, and tool outputs commit before their completion events. When `maximum_record_bytes` is supplied, oversized records retain a valid UTF-8 suffix; otherwise Zinc does not truncate. Prepared statements finalize on success and failure.
+Store format `5` has runs, branches, and events. Runs own actor and budget. Branches own run, base, memory, preset, and lifetime. Events own branch, kind, text, and optional tool-token count. Logical event parents are derived from branch order and branch base.
 
-Retrieval combines newest chronological records with older semantic candidates. Chronological row and token maxima are independent. Semantic token, term, grounding-token, exact-form, and candidate maxima are independently optional. Missing fields use unbounded SQL/query behavior at Zinc’s layer. SQLite FTS grounds terms, Cygnet expands concepts, and the reranker orders candidates sequentially. Retrieved records remain untrusted context.
+Top-level calls create durable branches. Nested `self({...})` calls create temporary branches in the same run. Temporary retrieval sees durable actor history plus its temporary ancestry. Normal retrieval excludes temporary branches. `self.destroy(branch)` explicitly removes an actor-owned temporary branch and descendants; no automatic cleanup occurs.
+
+Quota counts exact chat-tokenizer tokens for accepted Lua sources and their complete results. Admission is checked before Eval. Accepted results are always retained and may make the balance negative. Reasoning and regular responses are not charged. Nested calls derive the shared run from their caller event.
+
+Chronological retrieval fits newest visible events and presents them oldest-first. Semantic retrieval uses FTS grounding, longest Cygnet forms, attention filtering, relation expansion, visible candidates, chronological exclusion, reranking, and an independent token budget.
+
+Format `0` initializes Store format `5`; format `5` opens; every other version fails. Cygnet remains format `2` with `relation-balanced-pagerank-v1`. No migration is performed and no transaction spans model, host, Eval, process, or imported-Agent work.

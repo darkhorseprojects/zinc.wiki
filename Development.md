@@ -1,13 +1,15 @@
 # Development
 
-`src/history.lua` publishes `zinc.history`. Private runtime ownership remains `src/internal/model.lua`, `memory.lua`, and `run.lua`. Root `design.md` publishes `zinc.design`; root `host.md` publishes `zinc.host` without adding production Lua.
+Zinc's sole entry is `package/zinc.md`. `entry.lua`, `run.lua`, `model.lua`, `store.lua`, and `memory.lua` own the external boundary, execution, model protocol, durability, and retrieval respectively.
 
 ```sh
-lx test
-lua tools/benchmark.lua
-agent check --directory . --entry zinc.md --lua-memory 96MiB
+python3 tools/format_fences.py
+lx --lua-version 5.5 fmt --backend stylua --path package/src
+CFLAGS=-DSQLITE_ENABLE_FTS5 lx --lua-version 5.5 --max-jobs 1 build
+agent check package zinc
+lx --lua-version 5.5 lua tools/retrieval_smoke.lua
 ```
 
-Qualification covers capability discovery, failed tool results, template/tokenizer validation, bounded and unbounded SSE, output/tool/shared model-call budgets, sequential tools, actor isolation, statement finalization, independent retrieval limits, malformed completion, and Store ordering.
+Portable Agents is pinned to `d95476b7638480108175cd1b9026ee02559c1714` and must be built with `-Dsystem-lua=true`. Zinc uses native Eval values and per-source parallel diagnostics.
 
-The runtime line gate counts only `src/**/*.lua` and permits at most 549 nonblank lines. Markdown, tools, tests, vendor code, and generated data are excluded.
+Qualification covers exact prompts and whitelists, strict config, normalized Store ownership, actor isolation, independent coordinates, temporary branch ancestry and destruction, downgrade-only nested calls, concurrent Eval, exact tool-token quota, native Lua capabilities, Imports, model normalization, Cygnet retrieval, performance, and release closure.
