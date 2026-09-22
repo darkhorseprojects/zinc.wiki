@@ -2,7 +2,8 @@
 
 Chat compatibility requires non-stream `/v1/chat/completions`, `/tokenize`, the embedded Jinja tool template, and the `run_lua` function tool. Reranking requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based result indices.
 
-The official LFM2.5-2.6B generation settings are configured in `models.ini`:
+`models.ini` identifies the chat and reranker through `hf-repo` and `hf-file`; the router resolves them through the
+standard Hugging Face cache. The official LFM2.5-2.6B generation settings are:
 
 ```text
 temperature = 0.1
