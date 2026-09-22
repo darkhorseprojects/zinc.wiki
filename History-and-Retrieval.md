@@ -1,6 +1,9 @@
 # History and retrieval
 
-Root input contains exactly `question`, `parent`, and `memory`. Actor, root preset, and quota come from trusted opaque config. Parent selects branch attachment. Memory independently selects the inclusive event boundary.
+Root input is the raw UTF-8 question. Actor, root preset, quota, and optional coordinates come from strict opaque config.
+Without coordinates, Zinc selects the latest durable response owned by the actor as both parent and inclusive memory
+boundary. Configured `parent` and `memory` override that selection together; `parent: null` and `memory: 0` start without
+history.
 
 Store format `5` has runs, branches, and events. Runs own actor and budget. Branches own run, base, memory, preset, and lifetime. Events own branch, kind, text, and optional tool-token count. Logical event parents are derived from branch order and branch base.
 

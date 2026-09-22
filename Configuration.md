@@ -14,7 +14,9 @@ Opaque config is strict UTF-8 JSON:
 }
 ```
 
-All five fields are required and unknown fields fail. `quota` is `null` for the package default or a positive per-run override.
+These five fields are required and unknown fields fail. `quota` is `null` for the package default or a positive per-run
+override. Optional `parent` and `memory` fields must be supplied together; they select explicit actor-owned coordinates
+for one call. Without them, Zinc continues from the actor's latest durable response.
 
 The configured preset resolves `$HOME` as root `home` with read, write, and search operations. It defines exact HTTP actions for local model health and model-list routes. Edit its Lua table to change roots, operations, actions, signatures, adapters, or implementations. “Safe” means configured.
 
