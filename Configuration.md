@@ -1,6 +1,6 @@
 # Configuration
 
-`package/zinc.md` owns fixed Store/Cygnet paths, model origin, pre-decode byte limits, and the defaults for run, model, and retrieval behavior. The selected preset owns host capabilities and their exact Lua signatures.
+`package/zinc.md` owns fixed Store/Cygnet paths, the trusted model origin and API paths, pre-decode byte limits, and the defaults for run, model, and retrieval behavior. The selected preset owns host capabilities and their exact Lua signatures.
 
 Opaque config is strict UTF-8 JSON. Only `version`, `actor`, and `preset` are required:
 
@@ -18,7 +18,7 @@ Optional nested overrides merge with package defaults:
 }
 ```
 
-`models.chat` also accepts `name`, `maximum_tool_calls`, `maximum_tool_source_bytes`, `maximum_tool_argument_bytes`, and `maximum_response_bytes`. `models.rerank` accepts `name`, `passage_tokens`, and `query_tokens`. `retrieval.semantic` accepts `language`, `depth`, `attention_cutoff`, `terms`, `grounding_tokens`, and `exact_forms`. Unknown fields and invalid types fail. Zero retrieval limits disable their respective stages; run and model ceilings must be positive.
+`models.chat` accepts `name`, `thinking`, and the output/tool/response ceilings. `models.rerank` accepts `name`, `passage_tokens`, and `query_tokens`. To change model network destinations, edit the trusted `model.origin`, `model.chat.endpoint`/`tokenize`, and `model.rerank.endpoint`/`tokenize` fields in `package/zinc.md`. They default to llama-server's routes and are intentionally not opaque overrides: a caller cannot redirect private prompts or history. The safe preset's HTTP actions are separate capability grants and do not follow model-origin edits. `retrieval.semantic` accepts `language`, `depth`, `attention_cutoff`, `terms`, `grounding_tokens`, `exact_forms`, `candidates`, and `tokens`. Unknown fields and invalid types fail. Zero record/token/term/candidate limits can disable their respective retrieval work; run and model numeric ceilings must be positive.
 
 Optional `parent` and `memory` must be supplied together; they select explicit actor-owned coordinates. Without them, Zinc continues from the actor's latest completed durable result. `parent:null,memory:0` begins without history.
 

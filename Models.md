@@ -1,6 +1,6 @@
 # Models
 
-Chat compatibility requires non-stream `/v1/chat/completions`, `/tokenize`, the embedded Jinja tool template, and the `run_lua` function tool. Reranking requires `/v1/rerank`, `/tokenize`, finite scores, and unique zero-based result indices.
+Chat compatibility requires an OpenAI-style non-stream completion endpoint, tokenization, the embedded Jinja tool template, and the `run_lua` function tool. Reranking requires an endpoint returning finite scores and unique zero-based result indices, plus tokenization. Trusted `model.origin`, `model.chat.endpoint`/`tokenize`, and `model.rerank.endpoint`/`tokenize` live in `package/zinc.md`, defaulting to `/v1/chat/completions`, `/tokenize`, and `/v1/rerank` on one llama-server origin. They are not caller-supplied opaque overrides.
 
 `models.ini` identifies the chat and reranker through `hf-repo` and `hf-file`; the router resolves them through the
 standard Hugging Face cache. The official MiniCPM5-2B Q4_K_M generation settings are:
