@@ -7,18 +7,20 @@ external boundary, execution, model protocol, durability, and retrieval respecti
 python3 tools/format_fences.py
 lx --lua-version 5.5 fmt --backend stylua --path package/src
 CFLAGS=-DSQLITE_ENABLE_FTS5 lx --lua-version 5.5 --max-jobs 1 build
+mkdir -p package/native
+cp "$(find .lux/5.5 -path '*/lib/lsqlite3complete.so' -type f -print -quit)" package/native/
 agent check package zinc
 ```
 
 Portable Agents must be built with ABI-compatible dynamic Lua 5.5 through `-Dsystem-lua=true`. Zinc requires protocol
-1 and optional `pa.emit` support; CI pins commit `114e6fa5c395541e0ac2b435f38a2877c34d5cb9`. Root input is a raw UTF-8
+1, package-relative native module discovery, native `require()` Imports, and optional `pa.emit` support. Root input is a raw UTF-8
 question; root output and incremental emissions are Markdown.
 Direct final-only calls remain valid because emissions are disabled by `Agent.call`.
 
 The tracked `ac.yaml` defines the Connector policy. Run `agc connect .`, add a member, channel, or guild route, and start
 the model router with `llama-server --models-preset models.ini --port 8000`. Connector supplies the configured Discord
-Import and opaque config overlays. Zinc derives automatic continuation from the latest durable response owned by its
-configured actor; explicit `parent` and `memory` config fields override it.
+Import and opaque config overlays. Zinc derives automatic continuation from the latest completed durable result owned by its
+configured actor; explicit `parent` and `memory` config fields override it. No Lua loader variables are needed: pure Lua dependencies live in the PA Image and SQLite in `package/native/`.
 
 Qualification covers exact prompts and whitelists, strict config, normalized Store ownership, actor isolation,
 independent coordinates, temporary branch ancestry and destruction, downgrade-only nested calls, concurrent Eval,
