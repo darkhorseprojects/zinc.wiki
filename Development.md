@@ -13,8 +13,7 @@ agent check package zinc
 ```
 
 Portable Agents must be built with ABI-compatible dynamic Lua 5.5 through `-Dsystem-lua=true`. Zinc requires protocol
-1, package-relative native module discovery, native `require()` Imports, and optional `pa.emit` support. Root input is a raw UTF-8
-question; root output and incremental emissions are Markdown.
+1, package-relative native module discovery, native `require()` Imports, `pa.log`/`pa.emit_delta`, and bounded `pa.http` callbacks. Root input is a raw UTF-8 question; root output and streamed content/reasoning are Markdown. Operator stage logs carry sizes/timings, never prompt text.
 Direct final-only calls remain valid because emissions are disabled by `Agent.call`.
 
 The tracked `ac.yaml` defines the Connector policy. Run `agc connect .`, add a member, channel, or guild route, and start
@@ -24,5 +23,4 @@ configured actor; explicit `parent` and `memory` config fields override it. No L
 
 Qualification covers exact prompts and whitelists, strict config, normalized Store ownership, actor isolation,
 independent coordinates, temporary branch ancestry and destruction, downgrade-only nested calls, concurrent Eval,
-exact tool-token quota, native Lua capabilities, Imports, incremental Markdown ordering, model normalization, Cygnet
-retrieval, performance, and release closure.
+nonnegative tool-token quota and bounded result markers, native Lua capabilities, Imports, incremental Markdown ordering, SSE model/tool reconstruction, Cygnet retrieval, first-delta performance, and release closure. Use cloned Stores and local fake Discord REST; no live Discord calls are needed to qualify these paths.
