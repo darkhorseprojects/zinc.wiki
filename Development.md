@@ -11,7 +11,7 @@ agent check package zinc
 ```
 
 The source check compiles tracked modules; CI's Package step assembles and checks the full `dist/zinc/` release, including root-level `ac.yaml`, Cygnet data, locked Lua modules, and SQLite under `package/native/`. The same inline shell commands can be run locally when a complete Image is needed. Portable Agents must be built with ABI-compatible dynamic Lua 5.5 through `-Dsystem-lua=true`. Zinc requires protocol
-1, package-relative native module discovery, native `require()` Imports, `pa.log`/`pa.emit(bytes, "append")`, and bounded `pa.http` callbacks. Root input is a raw UTF-8 question; root output and streamed content/reasoning are Markdown. Operator stage logs carry sizes/timings, never prompt text.
+1, package-relative native module discovery, native `require()` Imports, `pa.log`/`pa.emit(bytes, "append")`, and bounded `pa.http` callbacks. Root input is a raw UTF-8 question, or a bounded image envelope from Connector. Root output and streamed content/reasoning are Markdown; an empty emission marks each completed assistant model turn. Operator stage logs carry sizes/timings, never prompt text.
 Direct final-only calls remain valid because emissions are disabled by `Agent.call`.
 
 The tracked `ac.yaml` defines the Connector policy. Run `agc connect .`, add a member, channel, or guild route, and start
