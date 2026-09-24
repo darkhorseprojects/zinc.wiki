@@ -16,7 +16,7 @@ Direct final-only calls remain valid because emissions are disabled by `Agent.ca
 
 The tracked `ac.yaml` defines the Connector policy. Run `agc connect .`, add a member, channel, or guild route, and start
 the model router with `llama-server --models-preset models.ini --port 8000`. Connector supplies the configured Discord
-Import and policy-allow-listed opaque config overlays. Zinc derives automatic continuation from the latest completed durable result owned by its
+Import and policy-allow-listed opaque config overlays. Zinc derives automatic continuation from the latest stored durable event owned by its
 configured actor; explicit `parent` and `memory` config fields override it. No Lua loader variables are needed: pure Lua dependencies live in the PA Image and SQLite in `package/native/`.
 
 Qualification covers exact prompts and whitelists, strict config, normalized Store ownership, actor isolation,
